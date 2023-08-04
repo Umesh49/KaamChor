@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/router.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,7 +10,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'KamChor',
+      title: 'KaamChor',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSwatch().copyWith(
           secondary: const Color.fromRGBO(80, 88, 108, 0),
@@ -21,6 +23,8 @@ class MyApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
+      initialRoute: "/startPage",
+      onGenerateRoute: RouteGenerator.generateRoute,
     );
   }
 }
