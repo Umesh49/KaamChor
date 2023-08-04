@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kaamchor/screens/widgets/start_page.dart';
+import 'package:kaamchor/start_page.dart';
 
 class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
