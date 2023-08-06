@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/sign_in_page.dart';
 import 'package:kaamchor/start_page.dart';
 
 class RouteGenerator {
@@ -13,7 +14,9 @@ class RouteGenerator {
   static Widget _getPage(routeName) {
     switch (routeName) {
       case '/startPage':
-        return StartPage();
+        return const StartPage();
+      case '/signinPage':
+        return const SignInPage();
       default:
         return _errorPage(routeName);
     }
