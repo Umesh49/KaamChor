@@ -10,7 +10,14 @@ class _SignInPageState extends State<SignInPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(),
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/1.png'),
+            fit: BoxFit.fitHeight,
+          ),
+        ),
+      ),
     );
   }
 }
