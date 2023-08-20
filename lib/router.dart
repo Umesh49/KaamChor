@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kaamchor/sign_in_page.dart';
-import 'package:kaamchor/start_page.dart';
+import 'package:kaamchor/accounts.dart';
+import 'package:kaamchor/sign_in.dart';
+import 'package:kaamchor/startPage.dart';
 
 class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -17,6 +18,8 @@ class RouteGenerator {
         return const StartPage();
       case '/signinPage':
         return const SignInPage();
+      case 'accountpage':
+        return AccountPage();
       default:
         return _errorPage(routeName);
     }
