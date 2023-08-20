@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
 class AccountPage extends StatelessWidget {
   const AccountPage({Key? key}) : super(key: key);
@@ -17,12 +18,13 @@ class AccountPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: 10),
             child: IconButton(
-                icon: Icon(Icons.mode_edit_outline_outlined), onPressed: () {}),
+                icon: const Icon(Icons.mode_edit_outline_outlined),
+                onPressed: () {}),
           ),
         ],
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -33,15 +35,15 @@ class AccountPage extends StatelessWidget {
               child: Expanded(
                 child: Row(
                   children: [
-                    CircleAvatar(
+                    const CircleAvatar(
                       radius: 60,
                       backgroundImage: AssetImage("assets/images/1.png"),
                     ),
-                    SizedBox(width: 20),
+                    const SizedBox(width: 20),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        const Text(
                           "Umesh Yadav",
                           style: TextStyle(
                             fontFamily: 'Roboto',
@@ -52,12 +54,30 @@ class AccountPage extends StatelessWidget {
                         ),
                         Row(
                           children: [
-                            Text(
+                            const Text(
                               "Customer Rating:",
                               style: TextStyle(
                                 color: Colors.black45,
                                 fontSize: 18,
                               ),
+                            ),
+                            RatingBar(
+                              initialRating: 4.5,
+                              direction: Axis.horizontal,
+                              allowHalfRating: true,
+                              itemCount: 5,
+                              itemSize: 18,
+                              ratingWidget: RatingWidget(
+                                full: const Icon(Icons.star,
+                                    color: Colors.amberAccent),
+                                half: const Icon(
+                                  Icons.star_half,
+                                  color: Colors.amberAccent,
+                                ),
+                                empty: const Icon(Icons.star_border,
+                                    color: Colors.black12),
+                              ),
+                              onRatingUpdate: (double value) {},
                             ),
                           ],
                         ),
@@ -67,7 +87,7 @@ class AccountPage extends StatelessWidget {
                 ),
               ),
             ),
-            ListTile(
+            const ListTile(
               leading: Icon(
                 Icons.email_outlined,
                 size: 26,
@@ -81,7 +101,7 @@ class AccountPage extends StatelessWidget {
                 ),
               ),
             ),
-            ListTile(
+            const ListTile(
               leading: Icon(
                 Icons.local_phone_outlined,
                 size: 26,
@@ -95,13 +115,13 @@ class AccountPage extends StatelessWidget {
                 ),
               ),
             ),
-            Divider(thickness: 2),
-            IntrinsicHeight(
+            const Divider(thickness: 2),
+            const IntrinsicHeight(
               child: Row(
                 children: [
                   Flexible(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      padding: EdgeInsets.symmetric(vertical: 5),
                       child: ListTile(
                         title: Text(
                           textAlign: TextAlign.center,
@@ -127,7 +147,7 @@ class AccountPage extends StatelessWidget {
                   ),
                   Flexible(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      padding: EdgeInsets.symmetric(vertical: 5),
                       child: ListTile(
                         title: Text(
                           textAlign: TextAlign.center,
@@ -146,13 +166,13 @@ class AccountPage extends StatelessWidget {
                 ],
               ),
             ),
-            Divider(thickness: 2),
-            SizedBox(height: 12),
+            const Divider(thickness: 2),
+            const SizedBox(height: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   const ListTile(
                     leading: Icon(
                       Icons.location_on_outlined,
@@ -167,10 +187,10 @@ class AccountPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 12,
                   ),
-                  ListTile(
+                  const ListTile(
                     leading: Icon(
                       Icons.handshake_outlined,
                       size: 45,
@@ -184,8 +204,8 @@ class AccountPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: 12),
-                  ListTile(
+                  const SizedBox(height: 12),
+                  const ListTile(
                     leading: Icon(
                       Icons.local_offer_outlined,
                       size: 45,
@@ -199,8 +219,8 @@ class AccountPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: 12),
-                  ListTile(
+                  const SizedBox(height: 12),
+                  const ListTile(
                     leading: Icon(
                       Icons.settings_outlined,
                       size: 45,
@@ -214,14 +234,14 @@ class AccountPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   ListTile(
-                    leading: Icon(
+                    leading: const Icon(
                       Icons.star_rate_outlined,
                       size: 45,
                       color: Color(0xFF94DAC1),
                     ),
-                    title: Text(
+                    title: const Text(
                       "Rate the App",
                       style: TextStyle(
                         fontSize: 18,
@@ -230,15 +250,15 @@ class AccountPage extends StatelessWidget {
                     ),
                     onTap: () {},
                   ),
-                  SizedBox(height: 12),
-                  Divider(thickness: 2),
+                  const SizedBox(height: 12),
+                  const Divider(thickness: 2),
                   ListTile(
-                    leading: Icon(
+                    leading: const Icon(
                       Icons.power_settings_new_outlined,
                       size: 45,
                       color: Colors.red,
                     ),
-                    title: Text(
+                    title: const Text(
                       "Logout",
                       style: TextStyle(
                         fontSize: 18,
