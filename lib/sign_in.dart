@@ -14,7 +14,6 @@ class _SignInPageState extends State<SignInPage> {
       body: Column(
         children: <Widget>[
           Expanded(
-            flex: 6,
             child: Container(
               decoration: const BoxDecoration(
                 image: DecorationImage(
@@ -24,8 +23,8 @@ class _SignInPageState extends State<SignInPage> {
               ),
             ),
           ),
-          Expanded(
-            flex: 4,
+          SizedBox(
+            height: 350,
             child: ClipRRect(
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(50),
@@ -51,7 +50,7 @@ class _SignInPageState extends State<SignInPage> {
                           child: const TextField(
                             decoration: InputDecoration(
                               contentPadding:
-                                  EdgeInsets.fromLTRB(20, 10, 20, 10),
+                                  EdgeInsets.fromLTRB(5, 10, 20, 10),
                               border: InputBorder.none,
                               hintText: "Email ID",
                               hintStyle: TextStyle(
@@ -113,16 +112,15 @@ class _SignInPageState extends State<SignInPage> {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(50),
                             ),
-                            backgroundColor: const Color(0xFFDCF3EB),
+                            backgroundColor: const Color(0xFFC0E9DB),
                           ),
-                          child: const Center(
+                          child: Center(
                             child: Text(
-                              'SignUp',
+                              'SignIn',
                               style: TextStyle(
                                 fontSize: 16,
-                                color: Color(0xFFE7BACA),
+                                color: Colors.teal[400],
                                 fontWeight: FontWeight.bold,
-                                fontStyle: FontStyle.italic,
                               ),
                             ),
                           ),
