@@ -41,21 +41,35 @@ class AccountPage extends StatelessWidget {
                     _buildTextIcon(
                       Icons.location_on_outlined,
                       "Manage Address",
+                      () {},
                     ),
                     const SizedBox(height: 12),
                     _buildTextIcon(
                       Icons.handshake_outlined,
                       "Register as Partner",
+                      () {},
                     ),
                     const SizedBox(height: 12),
-                    _buildTextIcon(Icons.local_offer_outlined, "Refer & Earn"),
+                    _buildTextIcon(
+                      Icons.local_offer_outlined,
+                      "Offers",
+                      () {},
+                    ),
+                    const SizedBox(height: 12),
+                    _buildTextIcon(
+                        Icons.group_add_outlined, "Refer & Earn", () {}),
                     const SizedBox(height: 12),
                     _buildTextIcon(
                       Icons.settings_outlined,
                       "Settings",
+                      () {},
                     ),
                     const SizedBox(height: 12),
-                    _buildTextIcon(Icons.star_rate, "Rate the app"),
+                    _buildTextIcon(
+                      Icons.star_rate,
+                      "Rate the app",
+                      () {},
+                    ),
                     const SizedBox(height: 12),
                     const Divider(thickness: 2),
                     ListTile(
@@ -207,10 +221,7 @@ Widget _buildStatInfo() {
 }
 
 //ListTile Icon and Text
-Widget _buildTextIcon(
-  IconData icon,
-  String text, //VoidCallback? onTap
-) {
+Widget _buildTextIcon(IconData icon, String text, VoidCallback? onTap) {
   return ListTile(
     leading: Icon(
       icon,
@@ -223,6 +234,6 @@ Widget _buildTextIcon(
         fontSize: 18,
       ),
     ),
-    onTap: () {},
+    onTap: onTap,
   );
 }
