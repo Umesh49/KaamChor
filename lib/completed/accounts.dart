@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
+import '../rating.dart';
+
 class AccountPage extends StatelessWidget {
   const AccountPage({Key? key}) : super(key: key);
 
@@ -52,8 +54,10 @@ class AccountPage extends StatelessWidget {
                     const SizedBox(height: 12),
                     _buildTextIcon(
                       Icons.local_offer_outlined,
-                      "Offers",
-                      () {},
+                      "Coupons & Offers",
+                      () {
+                        Navigator.pushNamed(context, '/couponsPage');
+                      },
                     ),
                     const SizedBox(height: 12),
                     _buildTextIcon(
@@ -68,7 +72,14 @@ class AccountPage extends StatelessWidget {
                     _buildTextIcon(
                       Icons.star_rate,
                       "Rate the app",
-                      () {},
+                      () {
+                        showModalBottomSheet(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return RatingPage();
+                          },
+                        );
+                      },
                     ),
                     const SizedBox(height: 12),
                     const Divider(thickness: 2),
@@ -105,7 +116,7 @@ Widget _buildProfileInfo() {
       children: [
         const CircleAvatar(
           radius: 60,
-          backgroundImage: AssetImage("assets/images/1.png"),
+          backgroundImage: AssetImage("assets/images/vectors/1.png"),
         ),
         const SizedBox(width: 20),
         Column(

@@ -3,7 +3,7 @@ import 'package:kaamchor/completed/accounts.dart';
 import 'package:kaamchor/completed/sign_in.dart';
 import 'package:kaamchor/completed/startPage.dart';
 
-import '../widget/offer_coupons.dart';
+import 'coupon_offer.dart';
 
 class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -23,7 +23,7 @@ class RouteGenerator {
       case '/accountPage':
         return AccountPage();
       case '/couponPage':
-        return OffersPage();
+        return CouponPage();
       default:
         return _errorPage(routeName);
     }
