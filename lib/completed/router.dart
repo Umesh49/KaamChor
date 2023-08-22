@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kaamchor/accounts.dart';
-import 'package:kaamchor/sign_in.dart';
-import 'package:kaamchor/startPage.dart';
+import 'package:kaamchor/completed/accounts.dart';
+import 'package:kaamchor/completed/sign_in.dart';
+import 'package:kaamchor/completed/startPage.dart';
+
+import '../widget/offer_coupons.dart';
 
 class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -18,8 +20,10 @@ class RouteGenerator {
         return const StartPage();
       case '/signinPage':
         return const SignInPage();
-      case 'accountpage':
+      case '/accountPage':
         return AccountPage();
+      case '/couponPage':
+        return OffersPage();
       default:
         return _errorPage(routeName);
     }
