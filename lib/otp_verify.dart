@@ -1,8 +1,59 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class OTP extends StatelessWidget {
+class OTP extends StatefulWidget {
   const OTP({Key? key}) : super(key: key);
+
+  @override
+  State<OTP> createState() => _OTPState();
+}
+
+class _OTPState extends State<OTP> {
+  int _timerCount = 30;
+  bool _isResendEnabled = false;
+  late Timer _timer;
+
+  void startTimer() {
+    _timer = Timer.periodic(
+      const Duration(seconds: 1),
+      (timer) {
+        setState(
+          () {
+            if (_timerCount > 0) {
+              _timerCount--;
+            } else {
+              _isResendEnabled = true;
+              _timer.cancel();
+            }
+          },
+        );
+      },
+    );
+  }
+
+  void resetTimer() {
+    setState(
+      () {
+        _timerCount = 30;
+        _isResendEnabled = false;
+      },
+    );
+    startTimer();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    startTimer();
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +84,7 @@ class OTP extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
             const Text(
               "We have sent the code verification to \n +91 86918XXXXX",
               textAlign: TextAlign.center,
@@ -44,41 +93,33 @@ class OTP extends StatelessWidget {
                 fontSize: 16,
               ),
             ),
-            const SizedBox(
-              height: 20,
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(4, (_) => const OTPTextField()),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                for (int i = 0; i < 4; i++) const OTPTextField(),
-              ],
-            ),
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "Resend code in ",
+                const Text(
+                  "Didn't receive code? Try again in ",
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     color: Colors.black54,
-                    fontFamily: 'RobotoSlab',
                   ),
                 ),
                 Text(
-                  " 30s",
+                  _isResendEnabled ? "0 s" : " $_timerCount s",
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
+                  style: const TextStyle(
+                    fontSize: 15,
                     color: Color(0xFF001FFF),
-                    fontFamily: 'RobotoSlab',
                   ),
                 ),
               ],
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
           ],
         ),
       ),
@@ -88,25 +129,24 @@ class OTP extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: _isResendEnabled ? resetTimer : null,
                 style: ElevatedButton.styleFrom(
                   elevation: 20,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8.0),
                   ),
                   foregroundColor: Colors.teal[300],
-                  backgroundColor: Colors.white,
+                  backgroundColor:
+                      _isResendEnabled ? Colors.white : Colors.grey,
                 ),
-                child: const Text(
-                  "Resend",
-                  style: TextStyle(fontSize: 16, height: 3.5),
+                child: Text(
+                  _isResendEnabled ? "Resend" : "Resend ($_timerCount)",
+                  style: const TextStyle(fontSize: 16, height: 3.5),
                 ),
               ),
             ),
           ),
-          const SizedBox(
-            height: 10,
-          ),
+          const SizedBox(height: 10),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -132,20 +172,16 @@ class OTP extends StatelessWidget {
   }
 }
 
-class OTPTextField extends StatefulWidget {
+class OTPTextField extends StatelessWidget {
   const OTPTextField({Key? key}) : super(key: key);
 
   @override
-  _OTPTextFieldState createState() => _OTPTextFieldState();
-}
-
-class _OTPTextFieldState extends State<OTPTextField> {
-  @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(10),
       child: Container(
-        width: 60,
+        width: 68,
+        height: 60,
         decoration: BoxDecoration(
           color: Colors.teal[300],
           borderRadius: BorderRadius.circular(10),
