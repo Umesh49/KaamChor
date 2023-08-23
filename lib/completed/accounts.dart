@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
-import '../rating.dart';
+import 'rating.dart';
 
 class AccountPage extends StatelessWidget {
   const AccountPage({Key? key}) : super(key: key);
@@ -56,7 +56,7 @@ class AccountPage extends StatelessWidget {
                       Icons.local_offer_outlined,
                       "Coupons & Offers",
                       () {
-                        Navigator.pushNamed(context, '/couponsPage');
+                        Navigator.pushNamed(context, '/couponPage');
                       },
                     ),
                     const SizedBox(height: 12),
@@ -95,7 +95,10 @@ class AccountPage extends StatelessWidget {
                           fontSize: 18,
                         ),
                       ),
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.of(context)
+                            .pushReplacementNamed('/signinPage');
+                      },
                     ),
                   ],
                 ),
