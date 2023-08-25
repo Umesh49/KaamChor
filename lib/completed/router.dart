@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kaamchor/completed/accounts.dart';
+import 'package:kaamchor/completed/otp_verify.dart';
 import 'package:kaamchor/completed/sign_in.dart';
 import 'package:kaamchor/completed/startPage.dart';
 
@@ -24,6 +25,9 @@ class RouteGenerator {
         return AccountPage();
       case '/couponPage':
         return CouponPage();
+      case '/otpPage':
+        return const OTP();
+
       default:
         return _errorPage(routeName);
     }
