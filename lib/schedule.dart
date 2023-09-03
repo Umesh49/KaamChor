@@ -33,94 +33,13 @@ class _SchedulePageState extends State<SchedulePage> {
       ),
       body: Column(
         children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: Text(
-              'When would you like your service?',
-              style: TextStyle(
-                fontSize: 20,
-              ),
-            ),
-          ),
-          SizedBox(
-            height: 100,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: 15,
-              itemBuilder: (context, index) {
-                final currentDate = _selectedDate.add(Duration(days: index));
-                final dateText = DateFormat('dd').format(currentDate);
-                final monthText = DateFormat('MMM').format(currentDate);
-                final dayText = DateFormat('E').format(currentDate);
-                final isSelected = index == selectedDateIndex;
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedDateIndex = index;
-                    });
-                  },
-                  child: Container(
-                    margin: const EdgeInsets.all(8.0),
-                    padding: const EdgeInsets.all(8.0),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? const Color(0xFFDCF3EB)
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          dateText,
-                          style: TextStyle(
-                            color: isSelected ? Colors.teal[400] : Colors.black,
-                            fontWeight: isSelected
-                                ? FontWeight.bold
-                                : FontWeight.normal,
-                          ),
-                        ),
-                        Text(
-                          monthText,
-                          style: TextStyle(
-                            color: isSelected ? Colors.teal[400] : Colors.black,
-                            fontWeight: isSelected
-                                ? FontWeight.bold
-                                : FontWeight.normal,
-                          ),
-                        ),
-                        Text(
-                          dayText,
-                          style: TextStyle(
-                            color: isSelected ? Colors.teal[400] : Colors.black,
-                            fontWeight: isSelected
-                                ? FontWeight.bold
-                                : FontWeight.normal,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-          const SizedBox(
-            height: 5,
-          ),
-          const Divider(
-            height: 2,
-            thickness: 2,
-          ),
-          Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: Text(
+          _buildSectionTitle("When would you like your service?", 20),
+          _buildDateSelection(),
+          const SizedBox(height: 5),
+          const Divider(height: 2, thickness: 2),
+          _buildSectionTitle(
               "At what time would you like the service provider to arrive?",
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 18,
-              ),
-            ),
-          ),
+              18),
           Column(
             children: [
               _buildTimeSlotRow(['7:00 - 10:00 ', '10:00 - 13:00 ']),
@@ -129,6 +48,81 @@ class _SchedulePageState extends State<SchedulePage> {
             ],
           ),
         ],
+      ),
+      bottomSheet: _buildBottomSheet(),
+    );
+  }
+
+  Widget _buildSectionTitle(String title, double fontSize) {
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Text(
+        title,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: fontSize,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDateSelection() {
+    return SizedBox(
+      height: 100,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: 15,
+        itemBuilder: (context, index) {
+          final currentDate = _selectedDate.add(Duration(days: index));
+          final dateText = DateFormat('dd').format(currentDate);
+          final monthText = DateFormat('MMM').format(currentDate);
+          final dayText = DateFormat('E').format(currentDate);
+          final isSelected = index == selectedDateIndex;
+          return GestureDetector(
+            onTap: () {
+              setState(() {
+                selectedDateIndex = index;
+              });
+            },
+            child: Container(
+              margin: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(8.0),
+              decoration: BoxDecoration(
+                color:
+                    isSelected ? const Color(0xFFDCF3EB) : Colors.transparent,
+                borderRadius: BorderRadius.circular(8.0),
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    dateText,
+                    style: TextStyle(
+                      color: isSelected ? Colors.teal[400] : Colors.black,
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.normal,
+                    ),
+                  ),
+                  Text(
+                    monthText,
+                    style: TextStyle(
+                      color: isSelected ? Colors.teal[400] : Colors.black,
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.normal,
+                    ),
+                  ),
+                  Text(
+                    dayText,
+                    style: TextStyle(
+                      color: isSelected ? Colors.teal[400] : Colors.black,
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.normal,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -174,6 +168,66 @@ class _SchedulePageState extends State<SchedulePage> {
           ),
         );
       }).toList(),
+    );
+  }
+
+  Widget _buildBottomSheet() {
+    return Container(
+      height: 80,
+      padding: const EdgeInsets.all(12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Total',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 20,
+                ),
+              ),
+              Text(
+                '100 Rs',
+                style: TextStyle(
+                  fontSize: 17,
+                ),
+              ),
+            ],
+          ),
+          ElevatedButton(
+            onPressed: () {},
+            style: ButtonStyle(
+              backgroundColor: MaterialStateProperty.all<Color>(Colors.teal),
+              shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            child: const Row(
+              children: [
+                Padding(
+                  padding: EdgeInsets.all(8.0),
+                  child: Text(
+                    "Checkout",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.arrow_forward,
+                  color: Colors.white,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
