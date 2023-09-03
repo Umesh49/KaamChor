@@ -33,8 +33,8 @@ class _SchedulePageState extends State<SchedulePage> {
       ),
       body: Column(
         children: <Widget>[
-          const Padding(
-            padding: EdgeInsets.all(10.0),
+          Padding(
+            padding: const EdgeInsets.all(10.0),
             child: Text(
               'When would you like your service?',
               style: TextStyle(
@@ -46,15 +46,12 @@ class _SchedulePageState extends State<SchedulePage> {
             height: 100,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: 7,
+              itemCount: 15,
               itemBuilder: (context, index) {
                 final currentDate = _selectedDate.add(Duration(days: index));
-                final formatterDate = DateFormat('dd');
-                final formatterMonth = DateFormat('MMM');
-                final formatterDay = DateFormat('E');
-                final dateText = formatterDate.format(currentDate);
-                final monthText = formatterMonth.format(currentDate);
-                final dayText = formatterDay.format(currentDate);
+                final dateText = DateFormat('dd').format(currentDate);
+                final monthText = DateFormat('MMM').format(currentDate);
+                final dayText = DateFormat('E').format(currentDate);
                 final isSelected = index == selectedDateIndex;
                 return GestureDetector(
                   onTap: () {
@@ -114,8 +111,71 @@ class _SchedulePageState extends State<SchedulePage> {
             height: 2,
             thickness: 2,
           ),
+          Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Text(
+              "At what time would you like the service provider to arrive?",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 18,
+              ),
+            ),
+          ),
+          Column(
+            children: [
+              _buildTimeSlotRow(['7:00 - 10:00 ', '10:00 - 13:00 ']),
+              _buildTimeSlotRow(['13:00 - 16:00', '16:00 - 19:00']),
+              _buildTimeSlotRow(['19:00 - 22:00', '22:00 - 1:00']),
+            ],
+          ),
         ],
       ),
     );
   }
+
+  Widget _buildTimeSlotRow(List<String> timeSlots) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: timeSlots.map((timeSlot) {
+        final isSelected = timeSlot == selectedTimeSlot;
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 4),
+          child: SizedBox(
+            width: 180,
+            height: 50,
+            child: ElevatedButton(
+              style: ButtonStyle(
+                backgroundColor: MaterialStateProperty.all<Color>(
+                  isSelected ? const Color(0xFFDCF3EB) : Colors.white,
+                ),
+                shape: MaterialStateProperty.all<OutlinedBorder>(
+                  RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.0),
+                  ),
+                ),
+              ),
+              onPressed: () {
+                setState(() {
+                  selectedTimeSlot = timeSlot;
+                });
+                navigateToNextPage(_selectedDate, selectedTimeSlot);
+              },
+              child: Center(
+                child: Text(
+                  timeSlot,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: isSelected ? Colors.teal[400] : Colors.black54,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  void navigateToNextPage(DateTime selectedDate, String selectedTimeSlot) {}
 }
