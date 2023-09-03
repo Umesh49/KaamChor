@@ -75,8 +75,13 @@ class AccountPage extends StatelessWidget {
                       () {
                         showModalBottomSheet(
                           context: context,
-                          builder: (BuildContext context) {
-                            return RatingPage();
+                          builder: (context) {
+                            return RatingPage(
+                              questionText:
+                                  "How satisfied are you with KaamChor?",
+                              onFeedbackSubmit: (feedback) {},
+                              extraText: '',
+                            );
                           },
                         );
                       },
