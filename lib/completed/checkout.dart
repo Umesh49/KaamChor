@@ -29,133 +29,15 @@ class _CheckoutPageState extends State<CheckoutPage> {
       ),
       body: Column(
         children: <Widget>[
-          Row(
-            children: [
-              Expanded(
-                child: ListTile(
-                  title: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Schedule Date",
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        "24",
-                        style: TextStyle(
-                          fontSize: 18,
-                        ),
-                      ),
-                    ],
-                  ),
-                  subtitle: Text(
-                    "Mar 2023",
-                    style: TextStyle(fontSize: 18, color: Colors.black54),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: ListTile(
-                  title: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        "Schedule time",
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        "24:00",
-                        style: TextStyle(
-                          fontSize: 18,
-                        ),
-                      ),
-                    ],
-                  ),
-                  subtitle: Text(
-                    "Mar 2023",
-                    textAlign: TextAlign.end,
-                    style: TextStyle(fontSize: 18, color: Colors.black54),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10),
-          ListTile(
-            title: Row(
-              children: [
-                Icon(Icons.map_outlined, size: 30),
-                Text(
-                  "Address",
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(left: 10),
-              child: Text(
-                "Sewree X Road, Badalaa West Mumbai 400022",
-                style: TextStyle(fontSize: 18, color: Colors.black54),
-              ),
-            ),
-            trailing: TextButton(
-              onPressed: () {},
-              child: Container(
-                height: 50,
-                width: 83,
-                child: Row(
-                  children: [
-                    Icon(Icons.edit, size: 20),
-                    Text(
-                      "Change",
-                      style: TextStyle(fontSize: 16),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SizedBox(height: 5),
-          ListTile(
-            title: Text(
-              "Promo",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            leading: const Icon(Icons.local_offer_outlined, size: 30),
-            trailing: TextButton(
-              onPressed: () {
-                // Handle the address change button click
-              },
-              child: Container(
-                height: 50,
-                width: 56,
-                child: Row(
-                  children: [
-                    Icon(Icons.add, size: 20),
-                    Text(
-                      "Add",
-                      style: TextStyle(fontSize: 16),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SizedBox(
+          _buildScheduleInfo(),
+          const SizedBox(height: 10),
+          _buildAddressInfo(),
+          const SizedBox(height: 5),
+          _buildPromoInfo(),
+          const SizedBox(
             height: 4,
           ),
+          // Additional Info ListTile
           const ListTile(
             title: Row(
               children: [
@@ -186,19 +68,150 @@ class _CheckoutPageState extends State<CheckoutPage> {
     );
   }
 
+  Widget _buildScheduleInfo() {
+    return const Row(
+      children: [
+        Expanded(
+          child: ListTile(
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Schedule Date",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  "24",
+                  style: TextStyle(
+                    fontSize: 18,
+                  ),
+                ),
+              ],
+            ),
+            subtitle: Text(
+              "Mar 2023",
+              style: TextStyle(fontSize: 18, color: Colors.black54),
+            ),
+          ),
+        ),
+        Expanded(
+          child: ListTile(
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  "Schedule time",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  "24:00",
+                  style: TextStyle(
+                    fontSize: 18,
+                  ),
+                ),
+              ],
+            ),
+            subtitle: Text(
+              "Mar 2023",
+              textAlign: TextAlign.end,
+              style: TextStyle(fontSize: 18, color: Colors.black54),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAddressInfo() {
+    return ListTile(
+      title: const Row(
+        children: [
+          Icon(Icons.map_outlined, size: 30),
+          Text(
+            "Address",
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+      subtitle: const Padding(
+        padding: EdgeInsets.only(left: 10),
+        child: Text(
+          "Sewree X Road, Badalaa West Mumbai 400022",
+          style: TextStyle(fontSize: 18, color: Colors.black54),
+        ),
+      ),
+      trailing: TextButton(
+        onPressed: () {
+          // Handle the address change button click
+        },
+        child: Container(
+          height: 50,
+          width: 83,
+          child: const Row(
+            children: [
+              Icon(Icons.edit, size: 20),
+              Text(
+                "Change",
+                style: TextStyle(fontSize: 16),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPromoInfo() {
+    return ListTile(
+      title: const Text(
+        "Promo",
+        style: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      leading: const Icon(Icons.local_offer_outlined, size: 30),
+      trailing: TextButton(
+        onPressed: () {},
+        child: Container(
+          height: 50,
+          width: 56,
+          child: const Row(
+            children: [
+              Icon(Icons.add, size: 20),
+              Text(
+                "Add",
+                style: TextStyle(fontSize: 16),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildBottomSheet() {
     return Container(
       height: 80,
-      width: double.infinity, // Set the width to fill the screen
+      width: double.infinity,
       padding: const EdgeInsets.all(12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
+          const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
+                padding: EdgeInsets.symmetric(horizontal: 2),
                 child: Text(
                   'Total',
                   style: TextStyle(
@@ -208,7 +221,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding: EdgeInsets.symmetric(horizontal: 4),
                 child: Text(
                   '100 Rs',
                   style: TextStyle(
@@ -228,7 +241,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 ),
               ),
             ),
-            child: Row(
+            child: const Row(
               children: [
                 Padding(
                   padding: EdgeInsets.all(8.0),
