@@ -5,30 +5,160 @@ class BookingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        Container(
-          decoration: const BoxDecoration(
-            color: Colors.black54,
-            borderRadius: BorderRadius.all(
-              Radius.circular(10),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          "Booking",
+          style: TextStyle(color: Colors.white),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.teal,
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 20),
+            child: Icon(
+              Icons.doorbell,
+              color: Colors.white,
             ),
           ),
-          margin: EdgeInsets.all(6),
-          padding: EdgeInsets.all(8),
-          child: Column(
+        ],
+      ),
+      body: ListView(
+        scrollDirection: Axis.vertical,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.tealAccent,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: Colors.black54),
+            ),
+            margin: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(5),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      height: 90,
+                      width: 90,
+                      margin: const EdgeInsets.all(6),
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5),
+                        image: const DecorationImage(
+                          image: AssetImage("assets/images/vectors/img.png"),
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                    ),
+                    buildStatus(),
+                  ],
+                ),
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.black54,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  margin: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    children: [
+                      buildRow("Address", "Bandra West Mumbai-400031"),
+                      const Divider(height: 2, thickness: 2),
+                      buildRow("Date & Time", "28 Aug 2022 22:44"),
+                      const Divider(height: 2, thickness: 2),
+                      buildRow("Customer", "Munna Bhai"),
+                      const Divider(height: 2, thickness: 2),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          buildButton('Accept'),
+                          buildButton('Decline'),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildStatus() {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              buildRow("Address", "Bandra West Mumbai-400031"),
-              const Divider(height: 2, thickness: 2),
-              buildRow("Date & Time", "28 Aug 2022 22:44"),
-              const Divider(height: 2, thickness: 2),
-              buildRow("Customer", "Munna Bhai"),
-              const Divider(height: 2, thickness: 2),
-              buildButtons(),
+              Row(
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.red.withOpacity(0.5),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    margin: const EdgeInsets.all(5),
+                    padding: const EdgeInsets.all(5),
+                    child: const Text(
+                      "Pending",
+                      style: TextStyle(
+                        fontSize: 17,
+                        color: Colors.red,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.teal.withOpacity(0.7),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    margin: const EdgeInsets.all(5),
+                    padding: const EdgeInsets.all(5),
+                    child: Text(
+                      "Package",
+                      style: const TextStyle(
+                          fontSize: 17, color: Colors.tealAccent),
+                    ),
+                  ),
+                ],
+              ),
+              const Column(
+                children: [
+                  Text(
+                    "#2911",
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.teal,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
-        ),
-      ],
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 2, horizontal: 5.0),
+            child: Text(
+              "Cleaning Home",
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 5.0),
+            child: const Text(
+              "300.00 Rs",
+              style: TextStyle(
+                fontSize: 18,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -55,16 +185,6 @@ class BookingPage extends StatelessWidget {
     );
   }
 
-  Widget buildButtons() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        buildButton('Accept'),
-        buildButton('Decline'),
-      ],
-    );
-  }
-
   Widget buildButton(String text) {
     return Expanded(
       child: Container(
@@ -75,13 +195,10 @@ class BookingPage extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.0),
         ),
         child: ElevatedButton(
-          style: ButtonStyle(
-            backgroundColor:
-                MaterialStateProperty.all<Color>(Colors.transparent),
-            shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-              RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12.0),
-              ),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.0),
             ),
           ),
           onPressed: () {},
