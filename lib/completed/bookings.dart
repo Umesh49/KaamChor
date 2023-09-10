@@ -245,7 +245,7 @@ class CustomDropDown extends StatefulWidget {
   const CustomDropDown({Key? key}) : super(key: key);
 
   @override
-  State<CustomDropDown> createState() => _CustomDropDownState();
+  _CustomDropDownState createState() => _CustomDropDownState();
 }
 
 class _CustomDropDownState extends State<CustomDropDown> {
@@ -262,7 +262,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
             borderRadius: BorderRadius.circular(15.0),
           ),
           focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.black, width: 2),
+            borderSide: BorderSide(color: Colors.black, width: 2),
             borderRadius: BorderRadius.circular(15.0),
           ),
           filled: true,
