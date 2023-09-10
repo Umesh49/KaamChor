@@ -8,6 +8,8 @@ class SP_HomePage extends StatefulWidget {
 }
 
 class _SP_HomePageState extends State<SP_HomePage> {
+  static const IconData currency_rupee_outlined =
+      IconData(0xf05db, fontFamily: 'MaterialIcons');
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -80,12 +82,21 @@ class _SP_HomePageState extends State<SP_HomePage> {
                     ),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15.0),
-                      child: Text(
-                        "10.00 Rs",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                        ),
+                      child: Row(
+                        children: [
+                          Text(
+                            "10.00",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                            ),
+                          ),
+                          Icon(
+                            currency_rupee_outlined,
+                            color: Colors.black,
+                            size: 16.0,
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -201,6 +212,9 @@ class TextIcon extends StatelessWidget {
 }
 
 class ChartWidget extends StatelessWidget {
+  static const IconData currency_rupee_outlined =
+      IconData(0xf05db, fontFamily: 'MaterialIcons');
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -213,22 +227,64 @@ class ChartWidget extends StatelessWidget {
           child: SfCartesianChart(
             primaryXAxis: CategoryAxis(
               majorGridLines: const MajorGridLines(width: 0),
-              axisLine: AxisLine(width: 2, color: Colors.white),
-              labelStyle: TextStyle(color: Colors.white),
+              axisLine: const AxisLine(width: 2, color: Colors.white),
+              labelStyle: const TextStyle(color: Colors.white),
             ),
             primaryYAxis: NumericAxis(
               numberFormat: NumberFormat.compact(),
               majorGridLines: const MajorGridLines(width: 1),
-              axisLine: AxisLine(width: 2, color: Colors.white),
-              labelStyle: TextStyle(color: Colors.white),
+              axisLine: const AxisLine(width: 2, color: Colors.white),
+              labelStyle: const TextStyle(color: Colors.white),
+            ),
+            tooltipBehavior: TooltipBehavior(
+              enable: true,
+              tooltipPosition: TooltipPosition.pointer,
+              builder: (dynamic data, dynamic point, dynamic series,
+                  int pointIndex, int seriesIndex) {
+                return Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white54,
+                    borderRadius: BorderRadius.circular(5.0),
+                  ),
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Container(
+                        width: 8.0,
+                        height: 8.0,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.tealAccent,
+                        ),
+                        margin: const EdgeInsets.only(right: 8.0),
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            '${data.value.toStringAsFixed(2)}',
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                          const Icon(
+                            currency_rupee_outlined,
+                            color: Colors.white,
+                            size: 16.0,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
             series: <ChartSeries>[
               SplineSeries<ChartData, String>(
                 dataSource: getChartData(),
                 xValueMapper: (ChartData data, _) => data.month,
                 yValueMapper: (ChartData data, _) => data.value,
-                name: 'Value',
+                name: 'Money',
                 color: Colors.black87,
+                markerSettings: const MarkerSettings(isVisible: true),
               ),
             ],
           ),
@@ -239,18 +295,12 @@ class ChartWidget extends StatelessWidget {
 
   List<ChartData> getChartData() {
     return [
-      ChartData('Jan', 0),
-      ChartData('Feb', 2500),
-      ChartData('Mar', 3500),
-      ChartData('Apr', 4500),
-      ChartData('May', 5500),
-      ChartData('Jun', 3500),
-      ChartData('Jul', 2500),
-      ChartData('Aug', 0),
-      ChartData('Sep', 9500),
-      ChartData('Oct', 10500),
-      ChartData('Nov', 11500),
-      ChartData('Dec', 12500),
+      ChartData('Jan', 1009),
+      ChartData('Feb', 21423),
+      ChartData('Mar', 3276),
+      ChartData('Apr', 2321),
+      ChartData('May', 12764),
+      ChartData('Jun', 7216),
     ];
   }
 }
