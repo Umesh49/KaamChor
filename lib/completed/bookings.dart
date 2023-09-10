@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 
 class BookingPage extends StatelessWidget {
   const BookingPage({Key? key}) : super(key: key);
@@ -84,132 +85,206 @@ class BookingPage extends StatelessWidget {
           ),
         ],
       ),
+      floatingActionButton: SpeedDial(
+        icon: Icons.filter_list,
+        activeIcon: Icons.close,
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+        children: [
+          SpeedDialChild(
+            child: const Icon(Icons.access_time),
+            backgroundColor: Colors.teal,
+            label: 'Pending',
+            onTap: () {},
+          ),
+          SpeedDialChild(
+            child: const Icon(Icons.check_circle),
+            backgroundColor: Colors.teal,
+            label: 'Completed',
+            onTap: () {},
+          ),
+          SpeedDialChild(
+            child: const Icon(Icons.cancel),
+            backgroundColor: Colors.teal,
+            label: 'Cancelled',
+            onTap: () {},
+          ),
+        ],
+      ),
     );
   }
+}
 
-  Widget buildStatus() {
-    return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.5),
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    margin: const EdgeInsets.all(5),
-                    padding: const EdgeInsets.all(5),
-                    child: const Text(
-                      "Pending",
-                      style: TextStyle(
-                        fontSize: 17,
-                        color: Colors.red,
-                      ),
-                    ),
+Widget buildStatus() {
+  return Expanded(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.red.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(5),
                   ),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.teal.withOpacity(0.7),
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    margin: const EdgeInsets.all(5),
-                    padding: const EdgeInsets.all(5),
-                    child: Text(
-                      "Package",
-                      style: const TextStyle(
-                          fontSize: 17, color: Colors.tealAccent),
-                    ),
-                  ),
-                ],
-              ),
-              const Column(
-                children: [
-                  Text(
-                    "#2911",
+                  margin: const EdgeInsets.all(5),
+                  padding: const EdgeInsets.all(5),
+                  child: const Text(
+                    "Pending",
                     style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.teal,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 17,
+                      color: Colors.red,
                     ),
                   ),
-                ],
-              ),
-            ],
-          ),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 2, horizontal: 5.0),
-            child: Text(
-              "Cleaning Home",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                ),
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.teal.withOpacity(0.7),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  margin: const EdgeInsets.all(5),
+                  padding: const EdgeInsets.all(5),
+                  child: const Text(
+                    "Package",
+                    style: TextStyle(fontSize: 17, color: Colors.tealAccent),
+                  ),
+                ),
+              ],
             ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 5.0),
-            child: const Text(
-              "300.00 Rs",
-              style: TextStyle(
-                fontSize: 18,
-              ),
+            const Column(
+              children: [
+                Text(
+                  "#2911",
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: Colors.teal,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget buildRow(String title, String content) {
-    return Padding(
-      padding: const EdgeInsets.all(4.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 18,
-            ),
-          ),
-          Text(
-            content,
-            style: const TextStyle(
-              fontSize: 18,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget buildButton(String text) {
-    return Expanded(
-      child: Container(
-        height: 60,
-        margin: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: const Color(0xFFC0E9DB),
-          borderRadius: BorderRadius.circular(12.0),
+          ],
         ),
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.transparent,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12.0),
-            ),
-          ),
-          onPressed: () {},
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: 2, horizontal: 5.0),
           child: Text(
-            text,
-            style: const TextStyle(
+            "Cleaning Home",
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 5.0),
+          child: const Text(
+            "300.00 Rs",
+            style: TextStyle(
               fontSize: 18,
-              fontWeight: FontWeight.bold,
             ),
           ),
         ),
+      ],
+    ),
+  );
+}
+
+Widget buildRow(String title, String content) {
+  return Padding(
+    padding: const EdgeInsets.all(4.0),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 18,
+          ),
+        ),
+        Text(
+          content,
+          style: const TextStyle(
+            fontSize: 18,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget buildButton(String text) {
+  return Expanded(
+    child: Container(
+      height: 60,
+      margin: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFC0E9DB),
+        borderRadius: BorderRadius.circular(12.0),
+      ),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+        ),
+        onPressed: () {},
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class CustomDropDown extends StatefulWidget {
+  const CustomDropDown({Key? key}) : super(key: key);
+
+  @override
+  State<CustomDropDown> createState() => _CustomDropDownState();
+}
+
+class _CustomDropDownState extends State<CustomDropDown> {
+  String dropdownValue = 'All';
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(8.0),
+      child: DropdownButtonFormField(
+        decoration: InputDecoration(
+          enabledBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.black, width: 2),
+            borderRadius: BorderRadius.circular(15.0),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Colors.black, width: 2),
+            borderRadius: BorderRadius.circular(15.0),
+          ),
+          filled: true,
+          fillColor: Colors.tealAccent,
+        ),
+        dropdownColor: Colors.tealAccent,
+        value: dropdownValue,
+        onChanged: (String? newValue) {
+          setState(() {
+            dropdownValue = newValue!;
+          });
+        },
+        items: <String>['All', 'Pending', 'Completed', 'Cancelled']
+            .map<DropdownMenuItem<String>>((String value) {
+          return DropdownMenuItem<String>(
+            value: value,
+            child: Text(
+              value,
+              style: const TextStyle(fontSize: 18),
+            ),
+          );
+        }).toList(),
       ),
     );
   }
