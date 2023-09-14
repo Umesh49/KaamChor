@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class CashBalance extends StatefulWidget {
   @override
@@ -67,6 +68,34 @@ class _CashBalanceState extends State<CashBalance> {
             ),
           ),
           const SizedBox(height: 20),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(
+              height: 50,
+              width: 485,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: dates.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.all(4.0),
+                    child: ElevatedButton(
+                      onPressed: () => setState(() => currentPageIndex = index),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: currentPageIndex == index
+                            ? Colors.teal
+                            : Colors.grey,
+                      ),
+                      child: Text(
+                        DateFormat('dd MMM').format(dates[index]),
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
           Expanded(
             child: ListView.builder(
               itemCount: cashEntries[currentPageIndex].length,
