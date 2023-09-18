@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../completed/rating.dart';
+
 class About extends StatelessWidget {
   const About({super.key});
   @override
@@ -27,7 +29,7 @@ class About extends StatelessWidget {
           Row(
             children: [
               _buildCard(
-                "Terms & Conditions",
+                "T&C",
                 Icons.book_outlined,
                 () {
                   Navigator.of(context).pushReplacementNamed('/termsPage');
@@ -63,10 +65,19 @@ class About extends StatelessWidget {
           Row(
             children: [
               _buildCard(
-                "Rate Us",
-                Icons.star_border,
+                "Rate the app",
+                Icons.star_rate,
                 () {
-                  Navigator.of(context).pushReplacementNamed('/');
+                  showModalBottomSheet(
+                    context: context,
+                    builder: (context) {
+                      return RatingPage(
+                        questionText: "How satisfied are you with KaamChor?",
+                        onFeedbackSubmit: (feedback) {},
+                        extraText: '',
+                      );
+                    },
+                  );
                 },
               ),
               Expanded(
