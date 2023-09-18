@@ -1,9 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../completed/rating.dart';
 
-class About extends StatelessWidget {
+class About extends StatefulWidget {
   const About({super.key});
+
+  @override
+  State<About> createState() => _AboutState();
+}
+
+class _AboutState extends State<About> {
+  Future<void> _launchHelpline() async {
+    final Uri launchUri = Uri(
+      scheme: 'tel',
+      path: '8691847468',
+    );
+    await launchUrl(launchUri);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,7 +54,7 @@ class About extends StatelessWidget {
                 "Privacy",
                 Icons.lock_outline,
                 () {
-                  Navigator.of(context).pushReplacementNamed('/');
+                  Navigator.of(context).pushReplacementNamed('/privacyPage');
                 },
               ),
             ],
@@ -49,15 +64,19 @@ class About extends StatelessWidget {
               _buildCard(
                 "Help & Support",
                 Icons.help_outline,
-                () {
-                  Navigator.of(context).pushReplacementNamed('/');
+                () async {
+                  String email = Uri.encodeComponent("umesh24703@gmail.com");
+                  String subject = Uri.encodeComponent("Help & Support");
+                  Uri mail = Uri.parse("mailto:$email?subject=$subject");
+                  if (await launchUrl(mail)) {
+                  } else {}
                 },
               ),
               _buildCard(
                 "Helpline Number",
                 Icons.phone,
                 () {
-                  Navigator.of(context).pushReplacementNamed('/');
+                  _launchHelpline();
                 },
               ),
             ],
