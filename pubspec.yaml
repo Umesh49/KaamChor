@@ -30,6 +30,7 @@ flutter:
     - assets/icons/
     - assets/logo/
     - assets/splashscreen/Intro.mp4
+    - assets/template/
 
 
 flutter_icons:
