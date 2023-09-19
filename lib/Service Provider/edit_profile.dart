@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'lang_skill.dart';
+
 class EditProfile extends StatefulWidget {
   const EditProfile({Key? key}) : super(key: key);
 
@@ -15,9 +17,7 @@ class _EditProfileState extends State<EditProfile> {
   final TextEditingController roadNameController = TextEditingController();
   final TextEditingController pincodeController = TextEditingController();
   final TextEditingController landmarkController = TextEditingController();
-  final TextEditingController languageController = TextEditingController();
-  final TextEditingController skillsController = TextEditingController();
-  final TextEditingController aboutController = TextEditingController();
+  TextEditingController aboutController = TextEditingController();
 
   String selectedCountry = 'Select';
   String selectedState = 'Select';
@@ -92,8 +92,6 @@ class _EditProfileState extends State<EditProfile> {
     roadNameController.dispose();
     pincodeController.dispose();
     landmarkController.dispose();
-    languageController.dispose();
-    skillsController.dispose();
     aboutController.dispose();
     super.dispose();
   }
@@ -221,7 +219,14 @@ class _EditProfileState extends State<EditProfile> {
                   ),
                 ),
               ),
-              const SizedBox(height: 20.0),
+              const SizedBox(
+                height: 128,
+                child: Language(),
+              ),
+              const SizedBox(
+                height: 128,
+                child: Skill(),
+              ),
               ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
