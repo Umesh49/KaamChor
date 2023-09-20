@@ -1,31 +1,93 @@
-import 'package:flutter/gestures.dart';
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
 
-class SignUpPage extends StatelessWidget {
-  const SignUpPage({Key? key}) : super(key: key);
+import 'constant/appbar.dart';
+import 'constant/color.dart';
+
+class UserRegister extends StatefulWidget {
+  const UserRegister({Key? key}) : super(key: key);
+
+  @override
+  State<UserRegister> createState() => _UserRegisterState();
+}
+
+class _UserRegisterState extends State<UserRegister> {
+  final TextEditingController fullNameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController phoneNumberController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
+
+  String? fullNameError;
+  String? emailError;
+  String? phoneNumberError;
+  String? passwordError;
+  String? confirmPasswordError;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          icon: const Icon(Icons.arrow_back),
+        backgroundColor: bgColor,
+        leading: buildBackButton(context),
+        title: Text(
+          "Create Account",
+          style: appBarTextStyle,
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
+      body: buildBody(),
+      bottomSheet: buildBottomSheet(),
+    );
+  }
+
+  Widget buildBottomSheet() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      color: Colors.teal,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Text(
+            "Already have an account? ",
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontFamily: 'RobotoSlab',
+            ),
+          ),
+          GestureDetector(
+            onTap: () {
+              Navigator.of(context).pushNamed('/userLogin');
+            },
+            child: const Text(
+              "Sign in",
+              style: TextStyle(
+                color: Color(0xFF001FFF),
+                fontFamily: 'RobotoSlab',
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildBody() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(30),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(
-              height: 20,
-            ),
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 30),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: const Text(
@@ -37,34 +99,53 @@ class SignUpPage extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 15),
             Expanded(
               child: Container(
-                color: Colors.white,
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    buildInputField("Full Name", Icons.person),
-                    const SizedBox(
-                      height: 10,
+                    buildInputField(
+                      "Full Name",
+                      Icons.person,
+                      fullNameController,
+                      TextInputType.text,
                     ),
-                    buildInputField("Email", Icons.email),
-                    const SizedBox(
-                      height: 10,
+                    const SizedBox(height: 10),
+                    buildInputField(
+                      "Email",
+                      Icons.email,
+                      emailController,
+                      TextInputType.emailAddress,
                     ),
-                    buildInputField("Phone number", Icons.phone),
-                    const SizedBox(
-                      height: 10,
+                    const SizedBox(height: 10),
+                    buildInputField(
+                      "Phone number",
+                      Icons.phone,
+                      phoneNumberController,
+                      TextInputType.phone,
                     ),
-                    buildInputField("Password", Icons.lock),
-                    const SizedBox(
-                      height: 10,
+                    const SizedBox(height: 10),
+                    buildInputField(
+                      "Password",
+                      Icons.lock,
+                      passwordController,
+                      TextInputType.text,
+                      isPassword: true,
                     ),
-                    buildInputField("Confirm Password", Icons.lock),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 10),
+                    buildInputField(
+                      "Confirm Password",
+                      Icons.lock,
+                      confirmPasswordController,
+                      TextInputType.text,
+                      isPassword: true,
+                    ),
+                    const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        buildSignInButton(),
+                        buildSignInButton(context),
                       ],
                     ),
                   ],
@@ -74,28 +155,47 @@ class SignUpPage extends StatelessWidget {
           ],
         ),
       ),
-      bottomSheet: SizedBox(
-        height: 30,
-        child: RichText(
-          text: TextSpan(
+    );
+  }
+
+  Widget buildSignInButton(BuildContext context) {
+    return Container(
+      height: 50,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [
+            Colors.tealAccent,
+            bgColor,
+          ],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+        ),
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: InkWell(
+        onTap: () {
+          if (validateInputs(context)) {
+            Navigator.of(context).pushNamed('/userHomepage');
+          }
+        },
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const TextSpan(
-                text: "Already have an account? ",
+              Text(
+                'Sign up',
                 style: TextStyle(
-                  color: Color.fromRGBO(49, 39, 79, .6),
-                  fontSize: 18,
-                  fontFamily: 'RobotoSlab',
-                ),
-              ),
-              TextSpan(
-                text: "Login",
-                style: const TextStyle(
-                  color: Color(0xFF001FFF),
-                  fontFamily: 'RobotoSlab',
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
+                  color: buttonColor,
                 ),
-                recognizer: TapGestureRecognizer()..onTap = () {},
+              ),
+              SizedBox(width: 8),
+              Icon(
+                Icons.arrow_forward_rounded,
+                size: 24,
+                color: buttonColor,
               ),
             ],
           ),
@@ -104,27 +204,39 @@ class SignUpPage extends StatelessWidget {
     );
   }
 
-  Widget buildInputField(String hintText, IconData icon) {
+  Widget buildInputField(
+    String hintText,
+    IconData icon,
+    TextEditingController controller,
+    TextInputType keyboardType, {
+    bool isPassword = false,
+  }) {
     return ClipRRect(
-      borderRadius: const BorderRadius.only(
-        topRight: Radius.circular(50),
-        bottomLeft: Radius.circular(50),
-      ),
+      borderRadius: BorderRadius.circular(30),
       child: Container(
         padding: const EdgeInsets.all(10),
-        color: const Color(0xFFDCF3EB),
+        color: bgColor,
         child: Row(
           children: [
             const SizedBox(width: 20),
-            Icon(icon),
+            Icon(
+              icon,
+              color: iconColor,
+            ),
             const SizedBox(width: 12),
             Expanded(
-              child: TextField(
+              child: TextFormField(
+                controller: controller,
+                keyboardType: keyboardType,
+                obscureText: isPassword,
+                style: const TextStyle(
+                  color: textFieldText,
+                ),
                 decoration: InputDecoration(
                   border: InputBorder.none,
                   hintText: hintText,
                   hintStyle: const TextStyle(
-                    color: Colors.grey,
+                    color: Colors.black54,
                   ),
                 ),
               ),
@@ -135,45 +247,111 @@ class SignUpPage extends StatelessWidget {
     );
   }
 
-  Widget buildSignInButton() {
-    return Container(
-      height: 50,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [
-            Color(0xFFebf4f5),
-            Color(0xFFb5c6e0),
-          ],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
-        borderRadius: BorderRadius.circular(30),
-      ),
-      child: InkWell(
-        onTap: () {},
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'SIGN IN',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF08023B),
-                ),
-              ),
-              SizedBox(width: 8),
-              Icon(
-                Icons.arrow_forward_rounded,
-                size: 24,
-                color: Color(0xFF08023B),
-              ),
-            ],
-          ),
-        ),
+  bool validateInputs(BuildContext context) {
+    fullNameError = null;
+    emailError = null;
+    phoneNumberError = null;
+    passwordError = null;
+    confirmPasswordError = null;
+
+    if (fullNameController.text.isEmpty) {
+      fullNameError = "Full Name is required";
+      _showSnackBar(
+        title: 'Validation Error',
+        message: fullNameError!,
+        contentType: ContentType.failure,
+        backgroundColor: Colors.red,
+      );
+      return false;
+    }
+
+    final emailRegex = RegExp(r'^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$');
+    if (emailController.text.isEmpty) {
+      emailError = "Email is required";
+      _showSnackBar(
+        title: 'Validation Error',
+        message: emailError!,
+        contentType: ContentType.failure,
+        backgroundColor: Colors.red,
+      );
+      return false;
+    } else if (!emailRegex.hasMatch(emailController.text)) {
+      emailError = "Invalid Email";
+      _showSnackBar(
+        title: 'Validation Error',
+        message: emailError!,
+        contentType: ContentType.failure,
+        backgroundColor: Colors.red,
+      );
+      return false;
+    }
+
+    if (phoneNumberController.text.isEmpty) {
+      phoneNumberError = "Phone Number is required";
+      _showSnackBar(
+        title: 'Validation Error',
+        message: phoneNumberError!,
+        contentType: ContentType.failure,
+        backgroundColor: Colors.red,
+      );
+      return false;
+    }
+
+    final passwordRegex = RegExp(
+        r'^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*()_+])[A-Za-z0-9!@#$%^&*()_+]{8,}$');
+    if (passwordController.text.isEmpty) {
+      passwordError = "Password is required";
+      _showSnackBar(
+        title: 'Validation Error',
+        message: passwordError!,
+        contentType: ContentType.failure,
+        backgroundColor: Colors.red,
+      );
+      return false;
+    } else if (!passwordRegex.hasMatch(passwordController.text)) {
+      passwordError =
+          "Password must contain at least 8 characters, including 1 uppercase, 1 lowercase, 1 special character, and 1 digit";
+      _showSnackBar(
+        title: 'Validation Error',
+        message: passwordError!,
+        contentType: ContentType.failure,
+        backgroundColor: Colors.red,
+      );
+      return false;
+    }
+
+    if (passwordController.text != confirmPasswordController.text) {
+      confirmPasswordError = "Passwords do not match";
+      _showSnackBar(
+        title: 'Validation Error',
+        message: confirmPasswordError!,
+        contentType: ContentType.failure,
+        backgroundColor: Colors.red,
+      );
+      return false;
+    }
+
+    return true;
+  }
+
+  void _showSnackBar({
+    required String title,
+    required String message,
+    required ContentType contentType,
+    required Color backgroundColor,
+  }) {
+    final snackBar = SnackBar(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: Colors.transparent,
+      content: AwesomeSnackbarContent(
+        title: title,
+        message: message,
+        contentType: contentType,
       ),
     );
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(snackBar);
   }
 }
