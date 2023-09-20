@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 
-class BookingPage extends StatelessWidget {
-  const BookingPage({Key? key}) : super(key: key);
+class ServiceBooking extends StatelessWidget {
+  const ServiceBooking({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,7 @@ class BookingPage extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(5),
                         image: const DecorationImage(
-                          image: AssetImage("assets/images/vectors/img.png"),
+                          image: AssetImage("assets/images/vectors/aadhar.png"),
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -93,19 +93,19 @@ class BookingPage extends StatelessWidget {
         children: [
           SpeedDialChild(
             child: const Icon(Icons.access_time),
-            backgroundColor: Colors.teal,
+            backgroundColor: Colors.white,
             label: 'Pending',
             onTap: () {},
           ),
           SpeedDialChild(
             child: const Icon(Icons.check_circle),
-            backgroundColor: Colors.teal,
+            backgroundColor: Colors.green,
             label: 'Completed',
             onTap: () {},
           ),
           SpeedDialChild(
             child: const Icon(Icons.cancel),
-            backgroundColor: Colors.teal,
+            backgroundColor: Colors.red,
             label: 'Cancelled',
             onTap: () {},
           ),
