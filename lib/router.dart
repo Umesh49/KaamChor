@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:kaamchor/Service%20Provider/bookings.dart';
-import 'package:kaamchor/Service%20Provider/cash_balance.dart';
-import 'package:kaamchor/Service%20Provider/earnings.dart';
-import 'package:kaamchor/Service%20Provider/history.dart';
-import 'package:kaamchor/Service%20Provider/homepage.dart';
-import 'package:kaamchor/Service%20Provider/notification.dart';
+import 'package:kaamchor/Service%20Provider/account/about.dart';
+import 'package:kaamchor/Service%20Provider/account/privacy_policy.dart';
+import 'package:kaamchor/Service%20Provider/account/service_address.dart';
+import 'package:kaamchor/Service%20Provider/account/terms_conditions.dart';
+import 'package:kaamchor/Service%20Provider/home/bookings.dart';
+import 'package:kaamchor/Service%20Provider/home/cash_balance.dart';
+import 'package:kaamchor/Service%20Provider/home/earnings.dart';
+import 'package:kaamchor/Service%20Provider/home/history.dart';
+import 'package:kaamchor/Service%20Provider/home/homepage.dart';
+import 'package:kaamchor/Service%20Provider/home/notification.dart';
 import 'package:kaamchor/User/user_login.dart';
 import 'package:kaamchor/User/user_register.dart';
 import 'package:kaamchor/completed/accounts.dart';
 import 'package:kaamchor/splash_screen.dart';
 import 'package:kaamchor/start_page.dart';
 
+import 'Service Provider/account/edit_profile.dart';
 import 'completed/coupon_offer.dart';
 import 'otp_verify.dart';
 
@@ -49,6 +54,16 @@ class RouteGenerator {
         return CouponPage();
       case '/spHomePage':
         return SpHomePage();
+      case '/editProfile':
+        return EditProfile();
+      case '/serviceAddress':
+        return ServiceAddress();
+      case '/privacyPage':
+        return PrivacyPolicy();
+      case '/termsPage':
+        return TermsCondition();
+      case '/aboutPage':
+        return const About();
       case '/otpPage':
         return const OTP();
       default:
