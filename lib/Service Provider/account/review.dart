@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class Review extends StatelessWidget {
   const Review({Key? key}) : super(key: key);
@@ -9,20 +11,15 @@ class Review extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: buildBackButton(context),
         title: const Text(
-          "Review",
+          "My Review",
           style: TextStyle(color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 20),
-            child: Icon(
-              Icons.doorbell,
-              color: Colors.white,
-            ),
-          ),
+        backgroundColor: appBarColor,
+        actions: [
+          buildBell(context),
         ],
       ),
       body: ListView(

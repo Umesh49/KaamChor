@@ -80,3 +80,52 @@ const TextStyle profileNameTextStyle = TextStyle(
   fontWeight: FontWeight.bold,
   color: profileNameTextStyleColor,
 );
+
+const TextStyle documentTextTitle = TextStyle(
+  fontSize: 18,
+  fontWeight: FontWeight.bold,
+  color: documentTextColor,
+);
+
+//service address
+const TextStyle timeTextStyle = TextStyle(
+  fontSize: 16,
+);
+
+const TextStyle statusTextStyle = TextStyle(
+  fontSize: 14,
+  fontWeight: FontWeight.bold,
+  color: statusTextColor,
+);
+
+const TextStyle addressTextStyle = TextStyle(
+  fontSize: 18,
+  fontWeight: FontWeight.bold,
+  color: addressText,
+);
+//notification
+const TextStyle notiTitleTextStyle = TextStyle(
+  fontSize: 18,
+  fontWeight: FontWeight.bold,
+);
+const TextStyle notiSubTitleTextStyle = TextStyle(color: Colors.black54);
+
+//wallet
+const TextStyle walletTitle = TextStyle(fontSize: 18, color: Colors.grey);
+const TextStyle walletSubTitle = TextStyle(fontSize: 14, color: Colors.grey);
+const TextStyle amountStyle = TextStyle(
+  fontSize: 18,
+  color: amountTextColor,
+  fontWeight: FontWeight.bold,
+);
+
+//cash balance
+
+const TextStyle balanceTitleStyle = TextStyle(
+  color: Colors.white, // White text color
+  fontSize: 24,
+  fontWeight: FontWeight.bold,
+);
+
+const TextStyle balanceAmountStyle = TextStyle(
+    fontSize: 20, color: balanceTitleTextColor, fontWeight: FontWeight.bold);

@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/color.dart';
+
+import '../../constant/body.dart';
 
 class ServiceAddress extends StatelessWidget {
   const ServiceAddress({super.key});
@@ -7,24 +11,13 @@ class ServiceAddress extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: const Text(
+        leading: buildBackButton(context),
+        title: Text(
           'Service Address',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+          style: appBarTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
+        backgroundColor: appBarColor,
       ),
       body: ListView(
         scrollDirection: Axis.vertical,
@@ -51,7 +44,6 @@ class ServiceAddress extends StatelessWidget {
           ),
         ],
       ),
-      backgroundColor: Colors.white,
     );
   }
 
@@ -68,7 +60,7 @@ class ServiceAddress extends StatelessWidget {
           children: [
             Container(
               decoration: const BoxDecoration(
-                color: Colors.teal,
+                color: addressBoxColor,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(10),
                   bottomRight: Radius.circular(10),
@@ -77,11 +69,7 @@ class ServiceAddress extends StatelessWidget {
               padding: const EdgeInsets.all(12.0),
               child: Text(
                 'Address: $address',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
+                style: addressTextStyle,
               ),
             ),
             const SizedBox(height: 8),
@@ -93,9 +81,7 @@ class ServiceAddress extends StatelessWidget {
                 children: [
                   Text(
                     'Time: $time',
-                    style: const TextStyle(
-                      fontSize: 16,
-                    ),
+                    style: timeTextStyle,
                   ),
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -106,14 +92,7 @@ class ServiceAddress extends StatelessWidget {
                       color: _getStatusColor(status),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text(
-                      status,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
+                    child: Text(status, style: statusTextStyle),
                   ),
                 ],
               ),

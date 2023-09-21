@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/body.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class WalletHistory extends StatelessWidget {
   const WalletHistory({super.key});
@@ -7,11 +10,12 @@ class WalletHistory extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
+        leading: buildBackButton(context),
+        title: Text(
           "Wallet History",
-          style: TextStyle(color: Colors.white),
+          style: appBarTextStyle,
         ),
-        backgroundColor: Colors.teal,
+        backgroundColor: appBarColor,
       ),
       body: ListView(
         scrollDirection: Axis.vertical,
@@ -31,7 +35,7 @@ class WalletHistory extends StatelessWidget {
                     "Transfer",
                     "24 Jul, 2003",
                     "2000",
-                    Icons.currency_rupee_outlined,
+                    rupee,
                   ),
                 ],
               ),
@@ -46,10 +50,11 @@ class WalletHistory extends StatelessWidget {
 class BuildRow extends StatelessWidget {
   final String title;
   final String subtitle;
-  final String date;
+  final String amount;
   final IconData? iconData;
 
-  const BuildRow(this.title, this.subtitle, this.date, this.iconData);
+  const BuildRow(this.title, this.subtitle, this.amount, this.iconData,
+      {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -65,11 +70,11 @@ class BuildRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(fontSize: 18, color: Colors.grey),
+                    style: walletTitle,
                   ),
                   Text(
                     subtitle,
-                    style: const TextStyle(fontSize: 14, color: Colors.grey),
+                    style: walletSubTitle,
                   ),
                 ],
               ),
@@ -78,16 +83,12 @@ class BuildRow extends StatelessWidget {
           Row(
             children: [
               Text(
-                date,
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: Colors.teal,
-                  fontWeight: FontWeight.bold,
-                ),
+                amount,
+                style: amountStyle,
               ),
               Icon(
                 iconData,
-                color: Colors.teal, // Icon color
+                color: amountTextColor,
               ),
             ],
           ),

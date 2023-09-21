@@ -50,3 +50,39 @@ const Color profileTitleTextStyleColor = Colors.teal;
 //Change Password
 const Color changePassForColor = Colors.white;
 const Color changePassBackColor = Colors.teal;
+
+//Documents
+const Color documentTextColor = Colors.teal;
+const Color documentCardColor = Colors.white;
+const Color documentForColor = Colors.white;
+const Color documentBackColor = Colors.teal;
+
+//Edit Profile
+const Color editCircleColor = bgColor;
+const Color changeProfileTextColor = Colors.teal;
+const Color editForColor = Colors.white;
+const Color editBackColor = Colors.teal;
+
+//langSkillss
+
+Color? langskillsBox = Colors.teal[400];
+const Color langskillsBoxText = Colors.white;
+const Color langAddText = Colors.teal;
+const Color langAlertForeColor = Colors.white;
+const Color langAlertBackColor = Colors.teal;
+const Color alertTextBoxFillColor = Colors.teal;
+Color? alertBoxInsideFillColor = Colors.teal[50];
+const Color alertBoxTitleColor = Colors.teal;
+const Color alertBoxFocusColor = Colors.teal;
+
+//service address
+const Color addressBoxColor = Colors.teal;
+const Color statusTextColor = Colors.white;
+const Color addressText = Colors.white;
+
+//wallet
+const Color walletTextIconColor = Colors.teal;
+const Color amountTextColor = Colors.teal;
+
+//cash balance
+const Color balanceTitleTextColor = Colors.teal;

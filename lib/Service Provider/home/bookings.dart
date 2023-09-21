@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/body.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class ServiceBooking extends StatelessWidget {
   const ServiceBooking({Key? key}) : super(key: key);
@@ -8,20 +11,14 @@ class ServiceBooking extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           "Booking",
-          style: TextStyle(color: Colors.white),
+          style: appBarTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 20),
-            child: Icon(
-              Icons.doorbell,
-              color: Colors.white,
-            ),
-          ),
+        backgroundColor: appBarColor,
+        actions: [
+          buildBell(context),
         ],
       ),
       body: ListView(
@@ -158,11 +155,7 @@ Widget buildStatus() {
               children: [
                 Text(
                   "#2911",
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Colors.teal,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: bodyTitleStyle,
                 ),
               ],
             ),
@@ -172,16 +165,14 @@ Widget buildStatus() {
           padding: EdgeInsets.symmetric(vertical: 2, horizontal: 5.0),
           child: Text(
             "Cleaning Home",
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            style: titleTextStyle,
           ),
         ),
         Container(
           padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 5.0),
           child: const Text(
             "300.00 Rs",
-            style: TextStyle(
-              fontSize: 18,
-            ),
+            style: bodyTextStyle,
           ),
         ),
       ],
@@ -197,15 +188,11 @@ Widget buildRow(String title, String content) {
       children: [
         Text(
           title,
-          style: const TextStyle(
-            fontSize: 18,
-          ),
+          style: bodyTextStyle,
         ),
         Text(
           content,
-          style: const TextStyle(
-            fontSize: 18,
-          ),
+          style: bodyTextStyle,
         ),
       ],
     ),
@@ -231,10 +218,7 @@ Widget buildButton(String text) {
         onPressed: () {},
         child: Text(
           text,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
+          style: boldTextStyle,
         ),
       ),
     ),
@@ -245,7 +229,7 @@ class CustomDropDown extends StatefulWidget {
   const CustomDropDown({Key? key}) : super(key: key);
 
   @override
-  _CustomDropDownState createState() => _CustomDropDownState();
+  State<CustomDropDown> createState() => _CustomDropDownState();
 }
 
 class _CustomDropDownState extends State<CustomDropDown> {
@@ -262,7 +246,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
             borderRadius: BorderRadius.circular(15.0),
           ),
           focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: Colors.black, width: 2),
+            borderSide: const BorderSide(color: Colors.black, width: 2),
             borderRadius: BorderRadius.circular(15.0),
           ),
           filled: true,
@@ -281,7 +265,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
             value: value,
             child: Text(
               value,
-              style: const TextStyle(fontSize: 18),
+              style: bodyTextStyle,
             ),
           );
         }).toList(),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class Language extends StatefulWidget {
   const Language({Key? key}) : super(key: key);
@@ -54,7 +55,7 @@ class _LanguageState extends State<Language> {
               child: const Text(
                 'Add Known Language',
                 style: TextStyle(
-                  color: Colors.teal,
+                  color: langAddText,
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
                 ),
@@ -119,7 +120,7 @@ class _SkillState extends State<Skill> {
             child: const Text(
               'Add Essential Skill',
               style: TextStyle(
-                color: Colors.teal,
+                color: langAddText,
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
@@ -154,7 +155,7 @@ class _InputDialogState extends State<InputDialog> {
       title: Text(
         widget.title,
         style: const TextStyle(
-          color: Colors.teal,
+          color: alertBoxTitleColor,
         ),
       ),
       content: Container(
@@ -163,19 +164,19 @@ class _InputDialogState extends State<InputDialog> {
           controller: _textFieldController,
           decoration: InputDecoration(
             hintText: widget.title.toLowerCase(),
-            fillColor: Colors.teal[50],
+            fillColor: alertBoxInsideFillColor,
             filled: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: const BorderSide(
-                color: Colors.teal,
+                color: alertTextBoxFillColor,
                 width: 1.0,
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: const BorderSide(
-                color: Colors.teal,
+                color: alertBoxFocusColor,
                 width: 2.0,
               ),
             ),
@@ -199,13 +200,13 @@ class _InputDialogState extends State<InputDialog> {
           child: Container(
             padding: const EdgeInsets.all(12.0),
             decoration: BoxDecoration(
-              color: Colors.teal,
+              color: langAlertForeColor,
               borderRadius: BorderRadius.circular(8.0),
             ),
             child: const Text(
               'Save',
               style: TextStyle(
-                color: Colors.white,
+                color: langAlertBackColor,
               ),
             ),
           ),
@@ -235,13 +236,13 @@ class ItemList extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 4.0),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.teal[400],
+                    color: langskillsBox,
                     borderRadius: BorderRadius.circular(16.0),
                   ),
                   padding: const EdgeInsets.all(16.0),
                   child: Text(
                     items[index],
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: langskillsBoxText),
                   ),
                 ),
               ),

@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+
+import '../../constant/body.dart';
+import '../../constant/color.dart';
 
 class Document extends StatelessWidget {
   const Document({super.key});
@@ -7,24 +11,13 @@ class Document extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: const Text(
+        leading: buildBackButton(context),
+        title: Text(
           'Document',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+          style: appBarTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
+        backgroundColor: appBarColor,
       ),
       body: ListView(
         children: [
@@ -52,6 +45,7 @@ Widget _buildDocumentCard(String title, String imagePath) {
     padding: const EdgeInsets.all(8.0),
     child: Card(
       elevation: 4,
+      color: documentCardColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10.0),
       ),
@@ -74,17 +68,13 @@ Widget _buildDocumentCard(String title, String imagePath) {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.teal,
-                  ),
+                  style: documentTextTitle,
                 ),
                 ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.teal,
+                    foregroundColor: documentForColor,
+                    backgroundColor: documentBackColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10.0),
                     ),

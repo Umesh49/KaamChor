@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+
+import '../../constant/body.dart';
+import '../../constant/color.dart';
 
 class Notifications extends StatelessWidget {
   const Notifications({super.key});
@@ -7,20 +11,12 @@ class Notifications extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        title: const Text(
+        leading: buildBackButton(context),
+        title: Text(
           "Notifications",
-          style: TextStyle(
-            color: Colors.white,
-          ),
+          style: appBarTextStyle,
         ),
-        backgroundColor: Colors.teal,
+        backgroundColor: appBarColor,
         actions: const [
           Padding(
             padding: EdgeInsets.only(
@@ -28,7 +24,7 @@ class Notifications extends StatelessWidget {
             ),
             child: Icon(
               Icons.filter_list_outlined,
-              color: Colors.white,
+              color: appBarIcons,
             ),
           ),
         ],
@@ -58,16 +54,10 @@ class Notifications extends StatelessWidget {
                   const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        "Booking Confirmed",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      Text("Booking Confirmed", style: notiTitleTextStyle),
                       Text(
                         "Raju will be notified about the booking.",
-                        style: TextStyle(color: Colors.black54),
+                        style: notiSubTitleTextStyle,
                       ),
                     ],
                   ),

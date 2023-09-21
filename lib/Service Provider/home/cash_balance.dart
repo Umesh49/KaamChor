@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/body.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class CashBalance extends StatefulWidget {
+  const CashBalance({super.key});
+
   @override
-  _CashBalanceState createState() => _CashBalanceState();
+  State<CashBalance> createState() => _CashBalanceState();
 }
 
 class _CashBalanceState extends State<CashBalance> {
@@ -43,31 +48,51 @@ class _CashBalanceState extends State<CashBalance> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           "Cash Balance",
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: appBarTextStyle,
         ),
+        backgroundColor: appBarColor,
         centerTitle: true,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
-        ),
+        leading: buildBackButton(context),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           const SizedBox(height: 16),
-          Padding(
+          Container(
+            height: 100,
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Text(
-              'Cash Earned: ₹${cashAmounts[currentPageIndex].toStringAsFixed(2)}',
-              style: const TextStyle(
-                  fontSize: 36,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.teal),
+            color: Colors.teal, // Teal background color
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Cash Earned: \n ₹${cashAmounts[currentPageIndex].toStringAsFixed(2)}',
+                  style: balanceTitleStyle,
+                ),
+                ClipOval(
+                  child: ElevatedButton(
+                    onPressed: () {}, // Add functionality here
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.teal,
+                      backgroundColor: Colors.white, // Teal button text color
+                      shape: CircleBorder(
+                        side: BorderSide(style: BorderStyle.solid),
+                      ),
+                      minimumSize:
+                          Size(120, 120), // Adjust the button size as needed
+                    ),
+                    child: const Text(
+                      'Withdraw', // Customize button text
+                      style: boldTextStyle,
+                    ),
+                  ),
+                )
+              ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 10),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: SizedBox(
@@ -83,7 +108,7 @@ class _CashBalanceState extends State<CashBalance> {
                       onPressed: () => setState(() => currentPageIndex = index),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: currentPageIndex == index
-                            ? Colors.teal
+                            ? balanceTitleTextColor
                             : Colors.grey,
                       ),
                       child: Text(
@@ -101,21 +126,23 @@ class _CashBalanceState extends State<CashBalance> {
               itemCount: cashEntries[currentPageIndex].length,
               itemBuilder: (context, index) {
                 final entry = cashEntries[currentPageIndex][index];
-                return ListTile(
-                  title: Text(
-                    'Customer: ${entry.customerName}',
-                    style: const TextStyle(fontSize: 18),
-                  ),
-                  subtitle: Text(
-                    'Time: ${entry.time}',
-                    style: const TextStyle(fontSize: 16),
-                  ),
-                  trailing: Text(
-                    '₹${entry.amount.toStringAsFixed(2)}',
-                    style: const TextStyle(
-                        fontSize: 20,
-                        color: Colors.teal,
-                        fontWeight: FontWeight.bold),
+                return Card(
+                  elevation: 4.0,
+                  margin:
+                      const EdgeInsets.symmetric(vertical: 4.0, horizontal: 12),
+                  child: ListTile(
+                    title: Text(
+                      'Customer: ${entry.customerName}',
+                      style: notiTitleTextStyle,
+                    ),
+                    subtitle: Text(
+                      'Time: ${entry.time}',
+                      style: notiSubTitleTextStyle,
+                    ),
+                    trailing: Text(
+                      '₹${entry.amount.toStringAsFixed(2)}',
+                      style: balanceAmountStyle,
+                    ),
                   ),
                 );
               },

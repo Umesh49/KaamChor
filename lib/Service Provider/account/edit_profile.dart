@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/color.dart';
 
 import 'lang_skill.dart';
 
@@ -100,24 +102,13 @@ class _EditProfileState extends State<EditProfile> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: const Text(
+        leading: buildBackButton(context),
+        title: Text(
           'Edit Profile',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+          style: appBarTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
+        backgroundColor: appBarColor,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -261,7 +252,7 @@ Widget buildProfilePicture() {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(
-              color: Colors.teal,
+              color: editCircleColor,
               width: 3.0,
             ),
           ),
@@ -276,7 +267,7 @@ Widget buildProfilePicture() {
           child: const Text(
             'Change Profile Photo',
             style: TextStyle(
-              color: Colors.teal,
+              color: changeProfileTextColor,
               fontWeight: FontWeight.bold,
             ),
           ),

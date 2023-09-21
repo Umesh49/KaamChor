@@ -72,7 +72,7 @@ class BuildRow extends StatelessWidget {
   final String content;
   final IconData? iconData;
 
-  const BuildRow(this.title, this.content, this.iconData);
+  const BuildRow(this.title, this.content, this.iconData, {super.key});
 
   @override
   Widget build(BuildContext context) {
