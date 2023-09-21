@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/body.dart';
+import 'package:kaamchor/constant/color.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../completed/rating.dart';
@@ -23,18 +26,10 @@ class _AboutState extends State<About> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: const Text(
+        leading: buildBackButton(context),
+        title: Text(
           "About",
-          style: TextStyle(color: Colors.white),
+          style: appBarTextStyle,
         ),
         centerTitle: true,
         backgroundColor: Colors.teal,
@@ -115,6 +110,7 @@ Widget _buildCard(String title, IconData icon, VoidCallback? onTap) {
     child: GestureDetector(
       onTap: onTap,
       child: Card(
+        color: aboutCardColor,
         margin: const EdgeInsets.all(10),
         elevation: 3,
         shape: RoundedRectangleBorder(
@@ -127,17 +123,13 @@ Widget _buildCard(String title, IconData icon, VoidCallback? onTap) {
             children: [
               Icon(
                 icon,
-                color: Colors.teal,
+                color: aboutIcon,
                 size: 36.0,
               ),
               const SizedBox(height: 8.0),
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: Colors.teal,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: aboutTextStyle,
               ),
             ],
           ),

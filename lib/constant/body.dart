@@ -7,7 +7,7 @@ const TextStyle bodyTextStyle = TextStyle(
 );
 
 const TextStyle boldTextStyle = TextStyle(
-  fontSize: 18,
+  fontSize: 19,
   fontWeight: FontWeight.bold,
   fontFamily: 'Serif',
 );
@@ -25,6 +25,11 @@ const TextStyle bodyTitleStyle = TextStyle(
   fontSize: 22,
 );
 
+const IconData rupee = IconData(
+  0xf05db,
+  fontFamily: 'MaterialIcons',
+);
+
 //Service provider HomePage
 const TextStyle titleTextStyle = TextStyle(
   fontWeight: FontWeight.bold,
@@ -39,7 +44,17 @@ const TextStyle subtitleTextStyle = TextStyle(
   fontSize: 16,
 );
 
-const IconData rupee = IconData(
-  0xf05db,
-  fontFamily: 'MaterialIcons',
+//About Page
+const TextStyle aboutTextStyle = TextStyle(
+  fontSize: 18,
+  color: aboutTextColor,
+  fontWeight: FontWeight.bold,
 );
+
+//Terms and Condition
+const TextStyle termsTitleText = TextStyle(
+  fontWeight: FontWeight.bold,
+  fontSize: 16.0,
+);
+
+//

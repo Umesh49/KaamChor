@@ -34,3 +34,8 @@ const Color toolTipBoxColor = Colors.white54;
 const Color toolTipColorDot = Colors.tealAccent;
 const Color curveLineColor = Colors.black54;
 const Color circleMarkerColor = Colors.tealAccent;
+
+//About
+const Color aboutIcon = Colors.teal;
+const Color aboutTextColor = Colors.teal;
+const Color aboutCardColor = Colors.white;
