@@ -24,7 +24,7 @@ class _SpHomePageState extends State<SpHomePage> {
           style: appBarTextStyle,
         ),
         actions: [
-          buildBell(),
+          buildBell(context),
         ],
       ),
       body: SingleChildScrollView(
@@ -49,24 +49,29 @@ class _SpHomePageState extends State<SpHomePage> {
                   color: cardColor,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(left: 20),
-                          child: CircleAvatar(
-                            child: Icon(Icons.confirmation_num_sharp),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushNamed(context, '/todaysEarning');
+                      },
+                      child: const Row(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.only(left: 20),
+                            child: CircleAvatar(
+                              child: Icon(Icons.confirmation_num_sharp),
+                            ),
                           ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.only(left: 15.0),
-                          child: Text("Todays Earning", style: bodyTextStyle),
-                        ),
-                      ],
+                          Padding(
+                            padding: EdgeInsets.only(left: 15.0),
+                            child: Text("Todays Earning", style: bodyTextStyle),
+                          ),
+                        ],
+                      ),
                     ),
-                    Padding(
+                    const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15.0),
                       child: Row(
                         children: [
@@ -83,33 +88,42 @@ class _SpHomePageState extends State<SpHomePage> {
                 ),
               ),
             ),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 TextIcon(
                   text: "1108",
                   title: "Total Booking",
                   icon: Icons.calendar_today,
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/bookings');
+                  },
                 ),
-                TextIcon(
+                const TextIcon(
                   text: "38",
                   title: "Total Service",
                   icon: Icons.settings,
                 ),
               ],
             ),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 TextIcon(
                   text: "12345",
                   title: "Monthly Wage",
                   icon: Icons.attach_money,
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/monthlyWage');
+                  },
                 ),
                 TextIcon(
                   text: "123456",
-                  title: "Wallet",
+                  title: "Wallet History",
                   icon: Icons.account_balance_wallet,
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/wallet');
+                  },
                 ),
               ],
             ),
@@ -139,11 +153,14 @@ class TextIcon extends StatelessWidget {
   final String text;
   final String title;
   final IconData icon;
+  final VoidCallback? onPressed;
 
   const TextIcon({
+    super.key,
     required this.text,
     required this.title,
     required this.icon,
+    this.onPressed,
   });
 
   @override
@@ -151,30 +168,33 @@ class TextIcon extends StatelessWidget {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 9),
-        child: Container(
-          padding: const EdgeInsets.all(10.0),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Row(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(text, style: titleTextStyle),
-                  Text(title, style: subtitleTextStyle),
-                ],
-              ),
-              const Spacer(),
-              CircleAvatar(
-                backgroundColor: circleColor,
-                child: Icon(
-                  icon,
-                  color: circleIcon,
+        child: GestureDetector(
+          onTap: onPressed,
+          child: Container(
+            padding: const EdgeInsets.all(10.0),
+            decoration: BoxDecoration(
+              color: cardColor,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(text, style: titleTextStyle),
+                    Text(title, style: subtitleTextStyle),
+                  ],
                 ),
-              ),
-            ],
+                const Spacer(),
+                CircleAvatar(
+                  backgroundColor: circleColor,
+                  child: Icon(
+                    icon,
+                    color: circleIcon,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
