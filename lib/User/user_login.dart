@@ -1,13 +1,13 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-class SignInPage extends StatefulWidget {
-  const SignInPage({super.key});
+class UserLogin extends StatefulWidget {
+  const UserLogin({super.key});
   @override
-  State<SignInPage> createState() => _SignInPageState();
+  State<UserLogin> createState() => _UserLoginState();
 }
 
-class _SignInPageState extends State<SignInPage> {
+class _UserLoginState extends State<UserLogin> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,7 +17,7 @@ class _SignInPageState extends State<SignInPage> {
             child: Container(
               decoration: const BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage('assets/images/vectors/1.png'),
+                  image: AssetImage('assets/vector/image.png'),
                   fit: BoxFit.cover,
                 ),
               ),
