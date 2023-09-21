@@ -20,7 +20,9 @@ import 'package:kaamchor/splash_screen.dart';
 import 'package:kaamchor/start_page.dart';
 
 import 'Service Provider/account/edit_profile.dart';
+import 'Service Provider/payments.dart';
 import 'completed/coupon_offer.dart';
+import 'navigationbar.dart';
 import 'otp_verify.dart';
 
 class RouteGenerator {
@@ -71,7 +73,7 @@ class RouteGenerator {
       case '/otpPage':
         return const OTP();
       case '/spProfilePage':
-        return ProfilePage();
+        return ServiceProfile();
       case '/serviceAddress':
         return ServiceAddress();
       case '/offersPage':
@@ -82,6 +84,10 @@ class RouteGenerator {
         return ChangePass();
       case '/documentPage':
         return Document();
+      case '/payments':
+        return Payments();
+      case '/navBar':
+        return NavBar();
       // case 'taxesPage':
       //   return Taxes();
       default:
