@@ -2,31 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
-class SP_HomePage extends StatefulWidget {
+import '../constant/appbar.dart';
+import '../constant/body.dart';
+import '../constant/color.dart';
+
+class SpHomePage extends StatefulWidget {
+  const SpHomePage({super.key});
+
   @override
-  State<SP_HomePage> createState() => _SP_HomePageState();
+  State<SpHomePage> createState() => _SpHomePageState();
 }
 
-class _SP_HomePageState extends State<SP_HomePage> {
-  static const IconData currency_rupee_outlined =
-      IconData(0xf05db, fontFamily: 'MaterialIcons');
+class _SpHomePageState extends State<SpHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
+        backgroundColor: bgColor,
+        title: Text(
           "Service Provider Home",
-          style: TextStyle(color: Colors.white),
+          style: appBarTextStyle,
         ),
-        backgroundColor: Colors.teal,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 20),
-            child: Icon(
-              Icons.doorbell,
-              color: Colors.white,
-            ),
-          ),
+        actions: [
+          buildBell(),
         ],
       ),
       body: SingleChildScrollView(
@@ -35,26 +33,20 @@ class _SP_HomePageState extends State<SP_HomePage> {
             const ListTile(
               title: Text(
                 "Hello, Umesh Yadav",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 22,
-                ),
+                style: bodyTitleStyle,
               ),
               subtitle: Text(
                 "Welcome Back!",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                  color: Colors.black54,
-                ),
+                style: boldTextStyle,
               ),
             ),
+            const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15.0),
               child: Container(
                 height: 60,
                 decoration: BoxDecoration(
-                  color: Colors.teal,
+                  color: cardColor,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Row(
@@ -70,13 +62,7 @@ class _SP_HomePageState extends State<SP_HomePage> {
                         ),
                         Padding(
                           padding: EdgeInsets.only(left: 15.0),
-                          child: Text(
-                            "Todays Earning",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
-                            ),
-                          ),
+                          child: Text("Todays Earning", style: bodyTextStyle),
                         ),
                       ],
                     ),
@@ -84,15 +70,9 @@ class _SP_HomePageState extends State<SP_HomePage> {
                       padding: EdgeInsets.symmetric(horizontal: 15.0),
                       child: Row(
                         children: [
-                          Text(
-                            "10.00",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
-                            ),
-                          ),
+                          Text("10.00", style: bodyTextStyle),
                           Icon(
-                            currency_rupee_outlined,
+                            rupee,
                             color: Colors.black,
                             size: 16.0,
                           ),
@@ -107,38 +87,43 @@ class _SP_HomePageState extends State<SP_HomePage> {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 TextIcon(
-                    text: "1108",
-                    title: "Total Booking",
-                    icon: Icons.calendar_today),
+                  text: "1108",
+                  title: "Total Booking",
+                  icon: Icons.calendar_today,
+                ),
                 TextIcon(
-                    text: "38", title: "Total Service", icon: Icons.settings),
+                  text: "38",
+                  title: "Total Service",
+                  icon: Icons.settings,
+                ),
               ],
             ),
             const Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 TextIcon(
-                    text: "12345",
-                    title: "Monthly Earning",
-                    icon: Icons.attach_money),
+                  text: "12345",
+                  title: "Monthly Wage",
+                  icon: Icons.attach_money,
+                ),
                 TextIcon(
-                    text: "123456",
-                    title: "Wallet",
-                    icon: Icons.account_balance_wallet),
+                  text: "123456",
+                  title: "Wallet",
+                  icon: Icons.account_balance_wallet,
+                ),
               ],
             ),
             Column(
               children: [
                 const Text(
-                  "Monthy revence in Rupees",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                  ),
+                  "Monthly revenue in Rupees",
+                  style: bodyTitleStyle,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                      vertical: 10.0, horizontal: 15),
+                    vertical: 10.0,
+                    horizontal: 15,
+                  ),
                   child: ChartWidget(),
                 ),
               ],
@@ -169,38 +154,24 @@ class TextIcon extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(10.0),
           decoration: BoxDecoration(
-            color: Colors.teal,
+            color: cardColor,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    text,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 23,
-                      color: Colors.tealAccent,
-                    ),
-                  ),
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 17,
-                    ),
-                  ),
+                  Text(text, style: titleTextStyle),
+                  Text(title, style: subtitleTextStyle),
                 ],
               ),
               const Spacer(),
               CircleAvatar(
-                backgroundColor: Colors.white,
+                backgroundColor: circleColor,
                 child: Icon(
                   icon,
-                  color: Colors.teal,
+                  color: circleIcon,
                 ),
               ),
             ],
@@ -212,9 +183,6 @@ class TextIcon extends StatelessWidget {
 }
 
 class ChartWidget extends StatelessWidget {
-  static const IconData currency_rupee_outlined =
-      IconData(0xf05db, fontFamily: 'MaterialIcons');
-
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -222,19 +190,19 @@ class ChartWidget extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16.0),
         child: Container(
-          width: 1000,
-          color: Colors.teal,
+          width: 600,
+          color: chartColor,
           child: SfCartesianChart(
             primaryXAxis: CategoryAxis(
               majorGridLines: const MajorGridLines(width: 0),
-              axisLine: const AxisLine(width: 2, color: Colors.white),
-              labelStyle: const TextStyle(color: Colors.white),
+              axisLine: const AxisLine(width: 2, color: horizontalLineColor),
+              labelStyle: const TextStyle(color: horizontalTextColor),
             ),
             primaryYAxis: NumericAxis(
               numberFormat: NumberFormat.compact(),
               majorGridLines: const MajorGridLines(width: 1),
-              axisLine: const AxisLine(width: 2, color: Colors.white),
-              labelStyle: const TextStyle(color: Colors.white),
+              axisLine: const AxisLine(width: 2, color: verticalLineColor),
+              labelStyle: const TextStyle(color: verticalTextColor),
             ),
             tooltipBehavior: TooltipBehavior(
               enable: true,
@@ -243,7 +211,7 @@ class ChartWidget extends StatelessWidget {
                   int pointIndex, int seriesIndex) {
                 return Container(
                   decoration: BoxDecoration(
-                    color: Colors.white54,
+                    color: toolTipBoxColor,
                     borderRadius: BorderRadius.circular(5.0),
                   ),
                   padding: const EdgeInsets.all(8.0),
@@ -255,7 +223,7 @@ class ChartWidget extends StatelessWidget {
                         height: 8.0,
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.tealAccent,
+                          color: toolTipColorDot,
                         ),
                         margin: const EdgeInsets.only(right: 8.0),
                       ),
@@ -263,11 +231,11 @@ class ChartWidget extends StatelessWidget {
                         children: [
                           Text(
                             '${data.value.toStringAsFixed(2)}',
-                            style: const TextStyle(color: Colors.white),
+                            style: const TextStyle(color: spSubTitleColor),
                           ),
                           const Icon(
-                            currency_rupee_outlined,
-                            color: Colors.white,
+                            rupee,
+                            color: spSubTitleColor,
                             size: 16.0,
                           ),
                         ],
@@ -283,8 +251,11 @@ class ChartWidget extends StatelessWidget {
                 xValueMapper: (ChartData data, _) => data.month,
                 yValueMapper: (ChartData data, _) => data.value,
                 name: 'Money',
-                color: Colors.black87,
-                markerSettings: const MarkerSettings(isVisible: true),
+                color: curveLineColor,
+                markerSettings: const MarkerSettings(
+                  isVisible: true,
+                  color: circleMarkerColor,
+                ),
               ),
             ],
           ),
