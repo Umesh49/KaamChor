@@ -11,12 +11,13 @@ class ServiceProfile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: Container(),
         backgroundColor: appBarColor,
-        leading: buildBackButton(context),
         title: Text(
           "Profile",
           style: appBarTextStyle,
         ),
+        centerTitle: true,
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 5.0),

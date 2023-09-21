@@ -18,6 +18,7 @@ class _SpHomePageState extends State<SpHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: Container(),
         backgroundColor: bgColor,
         title: Text(
           "Service Provider Home",

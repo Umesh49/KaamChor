@@ -86,3 +86,10 @@ const Color amountTextColor = Colors.teal;
 
 //cash balance
 const Color balanceTitleTextColor = Colors.teal;
+
+//NavBarColor
+class NavBarColor {
+  static const Color activeColor = Colors.teal;
+  static const Color inactiveColor = Colors.blueGrey;
+  static const Color navBgcolor = Colors.white;
+}

@@ -11,6 +11,7 @@ class ServiceBooking extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: Container(),
         title: Text(
           "Booking",
           style: appBarTextStyle,

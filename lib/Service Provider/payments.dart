@@ -15,6 +15,7 @@ class _PaymentsState extends State<Payments> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: Container(),
         title: Text(
           "Payments",
           style: appBarTextStyle,

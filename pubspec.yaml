@@ -13,10 +13,11 @@ dependencies:
   intl: ^0.18.1
   syncfusion_flutter_charts: ^23.1.36
   flutter_speed_dial: ^7.0.0
-#  bottom_navy_bar: ^6.0.0
+  bottom_navy_bar: ^6.0.0
   video_player: ^2.7.1
   url_launcher: ^6.1.14
   awesome_snackbar_content: ^0.1.3
+  http: ^1.1.0
 
 dev_dependencies:
   flutter_test:
@@ -32,6 +33,7 @@ flutter:
     - assets/logo/
     - assets/splashscreen/Intro.mp4
     - assets/template/
+    - assets/vector/
 
 
 flutter_icons:
