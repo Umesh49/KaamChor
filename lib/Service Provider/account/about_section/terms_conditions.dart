@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/body.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class TermsCondition extends StatelessWidget {
   const TermsCondition({super.key});
@@ -7,21 +10,13 @@ class TermsCondition extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: const Text(
+        leading: buildBackButton(context),
+        title: Text(
           "Terms and Conditions",
-          style: TextStyle(color: Colors.white),
+          style: appBarTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
+        backgroundColor: appBarColor,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -30,15 +25,12 @@ class TermsCondition extends StatelessWidget {
           children: [
             const Text(
               "Last updated: 26-09-2023",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 16.0,
-              ),
+              style: bodyTitleStyle,
             ),
             const SizedBox(height: 16.0),
             const Text(
               "Welcome to KaamChor (the 'Service'). By accessing or using the Service, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, please do not use the Service.",
-              style: TextStyle(fontSize: 16.0),
+              style: bodyTextStyle,
             ),
             const SizedBox(height: 16.0),
             _buildSection(
@@ -90,25 +82,22 @@ class TermsCondition extends StatelessWidget {
       ),
     );
   }
-}
 
-Widget _buildSection(String title, String content) {
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        title,
-        style: const TextStyle(
-          fontWeight: FontWeight.bold,
-          fontSize: 16.0,
+  Widget _buildSection(String title, String content) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: termsTitleText,
         ),
-      ),
-      const SizedBox(height: 16.0),
-      Text(
-        content,
-        style: const TextStyle(fontSize: 16.0),
-      ),
-      const SizedBox(height: 16.0),
-    ],
-  );
+        const SizedBox(height: 16.0),
+        Text(
+          content,
+          style: bodyTextStyle,
+        ),
+        const SizedBox(height: 16.0),
+      ],
+    );
+  }
 }
