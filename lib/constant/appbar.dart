@@ -20,3 +20,19 @@ IconButton buildBackButton(BuildContext context) {
     ),
   );
 }
+
+Widget buildBell() {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 20),
+    child: Container(
+      width: 30,
+      height: 30,
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage("assets/icons/bell.png"),
+          fit: BoxFit.fitHeight,
+        ),
+      ),
+    ),
+  );
+}

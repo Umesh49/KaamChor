@@ -1,12 +1,36 @@
 import 'package:flutter/material.dart';
 
+//background
 const Color bgColor = Color(0xFF86EDC2);
-const Color buttonColor = Colors.white;
-const Color iconColor = Colors.white;
 
+//textBox
+const Color texBoxTextColor = Colors.black;
+const Color textBoxColor = bgColor;
+
+//appBar
+const Color appBarColor = bgColor;
 const Color appBarText = Colors.white;
 const Color appBarIcons = Colors.white;
-const Color textBoxColor = bgColor;
-const Color appBarColor = bgColor;
 
-const Color textFieldText = Colors.black;
+//icon
+const Color iconColor = Colors.white;
+
+//button
+const Color buttonColor = Colors.teal;
+const Color buttonTextColor = Colors.white;
+
+//Service provider Homepage
+const Color cardColor = Colors.teal;
+const Color circleIcon = Colors.teal;
+const Color circleColor = Colors.white;
+const Color chartColor = Colors.teal;
+const Color spTitleColor = Colors.tealAccent;
+const Color spSubTitleColor = Colors.white;
+const Color horizontalTextColor = Colors.white;
+const Color horizontalLineColor = Colors.white;
+const Color verticalTextColor = Colors.white;
+const Color verticalLineColor = Colors.white;
+const Color toolTipBoxColor = Colors.white54;
+const Color toolTipColorDot = Colors.tealAccent;
+const Color curveLineColor = Colors.black54;
+const Color circleMarkerColor = Colors.tealAccent;

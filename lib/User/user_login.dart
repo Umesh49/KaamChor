@@ -1,13 +1,27 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/body.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class UserLogin extends StatefulWidget {
   const UserLogin({super.key});
+
   @override
   State<UserLogin> createState() => _UserLoginState();
 }
 
 class _UserLoginState extends State<UserLogin> {
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  bool isPasswordVisible = false;
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,8 +31,8 @@ class _UserLoginState extends State<UserLogin> {
             child: Container(
               decoration: const BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage('assets/vector/image.png'),
-                  fit: BoxFit.cover,
+                  image: AssetImage('assets/vector/repair.gif'),
+                  fit: BoxFit.fitHeight,
                 ),
               ),
             ),
@@ -37,7 +51,7 @@ class _UserLoginState extends State<UserLogin> {
               topLeft: Radius.circular(50.0),
               topRight: Radius.circular(50.0),
             ),
-            color: Colors.white,
+            color: Colors.white60,
           ),
           child: Padding(
             padding: const EdgeInsets.all(20),
@@ -53,16 +67,14 @@ class _UserLoginState extends State<UserLogin> {
                   ),
                   child: Container(
                     padding: const EdgeInsets.all(10),
-                    color: const Color(0xFFDCF3EB),
-                    child: const TextField(
-                      decoration: InputDecoration(
+                    color: textBoxColor,
+                    child: TextField(
+                      controller: emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: const InputDecoration(
                         contentPadding: EdgeInsets.fromLTRB(5, 10, 20, 10),
                         border: InputBorder.none,
                         hintText: "Email ID",
-                        hintStyle: TextStyle(
-                          color: Colors.grey,
-                          fontFamily: 'RobotoSlab',
-                        ),
                       ),
                     ),
                   ),
@@ -74,15 +86,28 @@ class _UserLoginState extends State<UserLogin> {
                   ),
                   child: Container(
                     padding: const EdgeInsets.all(10),
-                    color: const Color(0xFFDCF3EB),
-                    child: const TextField(
+                    color: textBoxColor,
+                    child: TextFormField(
+                      controller: passwordController,
+                      keyboardType: TextInputType.text,
+                      obscureText: !isPasswordVisible,
                       decoration: InputDecoration(
-                        contentPadding: EdgeInsets.fromLTRB(20, 10, 20, 10),
+                        contentPadding:
+                            const EdgeInsets.fromLTRB(20, 10, 10, 10),
                         border: InputBorder.none,
                         hintText: "Password",
-                        hintStyle: TextStyle(
-                          color: Colors.grey,
-                          fontFamily: 'RobotoSlab',
+                        suffixIcon: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              isPasswordVisible = !isPasswordVisible;
+                            });
+                          },
+                          child: Icon(
+                            isPasswordVisible
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                            color: Colors.black54,
+                          ),
                         ),
                       ),
                     ),
@@ -96,9 +121,7 @@ class _UserLoginState extends State<UserLogin> {
                   child: InkWell(
                     child: Text(
                       "Forgot Password?",
-                      style: TextStyle(
-                        fontFamily: 'RobotoSlab',
-                      ),
+                      style: bodyTextStyle,
                     ),
                   ),
                 ),
@@ -112,21 +135,19 @@ class _UserLoginState extends State<UserLogin> {
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/userHomePage');
+                    },
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(50),
                       ),
-                      backgroundColor: const Color(0xFFC0E9DB),
+                      backgroundColor: buttonColor,
                     ),
-                    child: Center(
+                    child: const Center(
                       child: Text(
-                        'SignIn',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.teal[400],
-                          fontWeight: FontWeight.bold,
-                        ),
+                        'Sign in',
+                        style: bodyTextStyle,
                       ),
                     ),
                   ),
@@ -141,17 +162,18 @@ class _UserLoginState extends State<UserLogin> {
                         const TextSpan(
                           text: "Don't have an account? ",
                           style: TextStyle(
-                            color: Color.fromRGBO(49, 39, 79, .6),
+                            color: Color.fromRGBO(49, 39, 79, 6),
                             fontFamily: 'RobotoSlab',
+                            fontSize: 16,
                           ),
                         ),
                         TextSpan(
                           text: "Create account",
-                          style: const TextStyle(
-                            color: Color(0xFF001FFF),
-                            fontFamily: 'RobotoSlab',
-                          ),
-                          recognizer: TapGestureRecognizer()..onTap = () {},
+                          style: urlTextStyle,
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              Navigator.pushNamed(context, '/userRegister');
+                            },
                         ),
                       ],
                     ),

@@ -2,6 +2,7 @@ import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
 
 import '../constant/appbar.dart';
+import '../constant/body.dart';
 import '../constant/color.dart';
 
 class UserRegister extends StatefulWidget {
@@ -25,6 +26,20 @@ class _UserRegisterState extends State<UserRegister> {
   String? passwordError;
   String? confirmPasswordError;
 
+  void _sendToLogin(BuildContext context) {
+    Navigator.of(context).pushNamed('/userLogin');
+  }
+
+  @override
+  void dispose() {
+    fullNameController.dispose();
+    emailController.dispose();
+    phoneNumberController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,41 +52,28 @@ class _UserRegisterState extends State<UserRegister> {
         ),
       ),
       body: buildBody(),
-      bottomSheet: buildBottomSheet(),
-    );
-  }
-
-  Widget buildBottomSheet() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      color: Colors.teal,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text(
-            "Already have an account? ",
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontFamily: 'RobotoSlab',
+      bottomSheet: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        color: Colors.teal,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              "Already have an account? ",
+              style: bodyTextStyle,
             ),
-          ),
-          GestureDetector(
-            onTap: () {
-              Navigator.of(context).pushNamed('/userLogin');
-            },
-            child: const Text(
-              "Sign in",
-              style: TextStyle(
-                color: Color(0xFF001FFF),
-                fontFamily: 'RobotoSlab',
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+            GestureDetector(
+              onTap: () {
+                Navigator.of(context).pushNamed('/userLogin');
+              },
+              child: const Text(
+                "Sign in",
+                style: urlTextStyle,
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -83,25 +85,46 @@ class _UserRegisterState extends State<UserRegister> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(30),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.5),
+              spreadRadius: 2,
+              blurRadius: 5,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 30),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: const Text(
-                "Create Account",
-                style: TextStyle(
-                  fontSize: 28,
-                  fontFamily: 'Serif',
-                  fontWeight: FontWeight.bold,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(30),
+          child: Column(
+            children: [
+              SizedBox(
+                height: 12,
+                child: Container(
+                  color: Colors.teal,
                 ),
               ),
-            ),
-            const SizedBox(height: 15),
-            Expanded(
-              child: Container(
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                color: Colors.teal,
+                child: const Text(
+                  "Begin Your KaamChor Journey by Registering Your Account",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontFamily: 'Serif',
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 12,
+                child: Container(
+                  color: Colors.teal,
+                ),
+              ),
+              Container(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
@@ -141,7 +164,7 @@ class _UserRegisterState extends State<UserRegister> {
                       TextInputType.text,
                       isPassword: true,
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 20),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -151,8 +174,8 @@ class _UserRegisterState extends State<UserRegister> {
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -160,7 +183,6 @@ class _UserRegisterState extends State<UserRegister> {
 
   Widget buildSignInButton(BuildContext context) {
     return Container(
-      height: 50,
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [
@@ -172,30 +194,36 @@ class _UserRegisterState extends State<UserRegister> {
         ),
         borderRadius: BorderRadius.circular(30),
       ),
-      child: InkWell(
-        onTap: () {
+      child: ElevatedButton(
+        onPressed: () {
           if (validateInputs(context)) {
-            Navigator.of(context).pushNamed('/userHomepage');
+            _sendToLogin(context);
           }
         },
+        style: ElevatedButton.styleFrom(
+          backgroundColor: buttonColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+        ),
         child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          padding: EdgeInsets.all(8.0),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Sign up',
+                "Sign up",
                 style: TextStyle(
+                  color: buttonTextColor,
+                  fontFamily: 'Serif',
                   fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: buttonColor,
                 ),
               ),
-              SizedBox(width: 8),
+              SizedBox(width: 2),
               Icon(
                 Icons.arrow_forward_rounded,
                 size: 24,
-                color: buttonColor,
+                color: iconColor,
               ),
             ],
           ),
@@ -229,9 +257,7 @@ class _UserRegisterState extends State<UserRegister> {
                 controller: controller,
                 keyboardType: keyboardType,
                 obscureText: isPassword,
-                style: const TextStyle(
-                  color: textFieldText,
-                ),
+                style: bodyTextStyle,
                 decoration: InputDecoration(
                   border: InputBorder.none,
                   hintText: hintText,
@@ -295,6 +321,15 @@ class _UserRegisterState extends State<UserRegister> {
         backgroundColor: Colors.red,
       );
       return false;
+    } else if (phoneNumberController.text.length != 10) {
+      phoneNumberError = "Phone Number must have exactly 10 digits";
+      _showSnackBar(
+        title: 'Validation Error',
+        message: phoneNumberError!,
+        contentType: ContentType.failure,
+        backgroundColor: Colors.red,
+      );
+      return false;
     }
 
     final passwordRegex = RegExp(
@@ -343,6 +378,7 @@ class _UserRegisterState extends State<UserRegister> {
     final snackBar = SnackBar(
       behavior: SnackBarBehavior.floating,
       backgroundColor: Colors.transparent,
+      elevation: 0,
       content: AwesomeSnackbarContent(
         title: title,
         message: message,
