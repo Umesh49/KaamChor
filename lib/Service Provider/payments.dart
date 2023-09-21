@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/body.dart';
 
 class Payments extends StatefulWidget {
   const Payments({Key? key}) : super(key: key);
@@ -8,9 +9,6 @@ class Payments extends StatefulWidget {
 }
 
 class _PaymentsState extends State<Payments> {
-  static const IconData currencyRupeeOutlined =
-      IconData(0xf05db, fontFamily: 'MaterialIcons');
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,7 +51,7 @@ class _PaymentsState extends State<Payments> {
                   horizontalDivider(),
                   buildRow("Payment Method", "Wallet", null),
                   horizontalDivider(),
-                  buildRow("Amount", "10", currencyRupeeOutlined),
+                  buildRow("Amount", "10", rupee),
                 ],
               ),
             ),

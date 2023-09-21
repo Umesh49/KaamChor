@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../completed/rating.dart';
+import '../../completed/rating.dart';
 
 class About extends StatefulWidget {
   const About({super.key});

@@ -50,7 +50,7 @@ class Notifications extends StatelessWidget {
                       color: Colors.black54,
                       shape: BoxShape.circle,
                       image: DecorationImage(
-                        image: AssetImage("assets/images/vectors/img.png"),
+                        image: AssetImage("assets/images/vectors/aadhar.png"),
                         fit: BoxFit.cover,
                       ),
                     ),

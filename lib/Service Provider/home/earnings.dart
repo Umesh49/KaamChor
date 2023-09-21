@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../constant/body.dart';
+
 class EarningList extends StatelessWidget {
   const EarningList({Key? key});
 
   @override
   Widget build(BuildContext context) {
-    const IconData currencyRupeeOutlined =
-        IconData(0xf05db, fontFamily: 'MaterialIcons');
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -51,7 +51,7 @@ class EarningList extends StatelessWidget {
                       ),
                       child: const Column(
                         children: [
-                          BuildRow("Amount", "1000", currencyRupeeOutlined),
+                          BuildRow("Amount", "1000", rupee),
                           BuildRow("Date", "24 Jul, 2003", null),
                         ],
                       ),

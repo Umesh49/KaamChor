@@ -47,7 +47,7 @@ class ProfilePage extends StatelessWidget {
                   child: CircleAvatar(
                     radius: screenHeight * 0.2,
                     backgroundImage:
-                        const AssetImage("assets/images/vectors/img.png"),
+                        const AssetImage("assets/images/vectors/aadhar.png"),
                   ),
                 ),
                 const SizedBox(height: 16),
