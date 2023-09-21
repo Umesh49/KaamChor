@@ -57,4 +57,26 @@ const TextStyle termsTitleText = TextStyle(
   fontSize: 16.0,
 );
 
-//
+//Profile
+const TextStyle profileTextStyle = TextStyle(
+  fontSize: 18,
+  fontWeight: FontWeight.bold,
+  color: profileSubtitleTextColor,
+);
+
+const TextStyle profileTitleTextStyle = TextStyle(
+  fontWeight: FontWeight.bold,
+  fontSize: 20,
+  color: profileTitleTextStyleColor,
+);
+
+const TextStyle profileNumTextStyle = TextStyle(
+  fontSize: 16,
+  fontWeight: FontWeight.bold,
+  color: profileNumTextStyleColor,
+);
+const TextStyle profileNameTextStyle = TextStyle(
+  fontSize: 24,
+  fontWeight: FontWeight.bold,
+  color: profileNameTextStyleColor,
+);

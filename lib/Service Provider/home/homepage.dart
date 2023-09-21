@@ -181,7 +181,7 @@ class TextIcon extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(text, style: titleTextStyle),
+                    Text(text, style: profileNameTextStyle),
                     Text(title, style: subtitleTextStyle),
                   ],
                 ),

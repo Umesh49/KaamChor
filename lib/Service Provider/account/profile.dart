@@ -1,220 +1,171 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/color.dart';
+
+import '../../constant/body.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({Key? key});
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.teal,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: const Text(
+        backgroundColor: appBarColor,
+        leading: buildBackButton(context),
+        title: Text(
           "Profile",
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: appBarTextStyle,
         ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 5.0),
             child: IconButton(
-              icon: const Icon(Icons.mode_edit),
-              onPressed: () {},
+              icon: const Icon(
+                Icons.mode_edit,
+                color: appBarIcons,
+              ),
+              onPressed: () {
+                Navigator.pushNamed(context, '/editProfile');
+              },
             ),
           ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Column(
-              children: [
-                Container(
-                  height: screenHeight * 0.2,
-                  width: screenHeight * 0.2,
-                  child: CircleAvatar(
-                    radius: screenHeight * 0.2,
-                    backgroundImage:
-                        const AssetImage("assets/images/vectors/aadhar.png"),
-                  ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              buildProfileInfo(),
+              const Divider(),
+              buildSection("General", [
+                dataContainer(
+                  Icons.document_scanner,
+                  "Verify Your ID",
+                  () {
+                    Navigator.pushNamed(context, '/documentPage');
+                  },
                 ),
-                const SizedBox(height: 16),
-                const Text(
-                  "Umesh Yadav",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                    color: Colors.teal,
-                  ),
+                dataContainer(
+                  Icons.lock,
+                  "Change Password",
+                  () {
+                    Navigator.pushNamed(context, '/changePass');
+                  },
                 ),
-                const Text(
-                  "+91 8691847468",
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black54,
-                  ),
+              ]),
+              const Divider(),
+              buildSection("Financial", [
+                dataContainer(
+                  Icons.money,
+                  "Taxes",
+                  () {
+                    Navigator.pushNamed(context, '/taxesPage');
+                  },
                 ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.tealAccent,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            "Provider Type:",
-                            style: TextStyle(
-                              color: Colors.black54,
-                            ),
-                          ),
-                          SizedBox(width: 4),
-                          Text(
-                            "Individual",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Text(
-                            "My Commission:",
-                            style: TextStyle(
-                              color: Colors.black54,
-                            ),
-                          ),
-                          SizedBox(width: 4),
-                          Text(
-                            "20%",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  Container(
-                    height: screenWidth * 0.2,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.teal,
-                    ),
-                    child: CircleAvatar(
-                      backgroundColor: Colors.teal,
-                      radius: screenWidth * 0.06,
-                      child: const Icon(
-                        Icons.local_offer_outlined,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            Container(
-              decoration: const BoxDecoration(
-                color: Colors.teal,
-                borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(10),
-                  topLeft: Radius.circular(10),
+                dataContainer(
+                  Icons.history,
+                  "Wallet History",
+                  () {
+                    Navigator.pushNamed(context, '/wallet');
+                  },
                 ),
-              ),
-              child: Column(
-                children: [
-                  dataContainer(
-                    Icons.document_scanner,
-                    "Verify Your ID",
-                    () {},
-                  ),
-                  dataContainer(
-                    Icons.money,
-                    "Taxes",
-                    () {},
-                  ),
-                  dataContainer(
-                    Icons.history,
-                    "Wallet History",
-                    () {},
-                  ),
-                  dataContainer(
-                    Icons.lock,
-                    "Change Password",
-                    () {},
-                  ),
-                  dataContainer(
-                    Icons.info,
-                    "About",
-                    () {},
-                  ),
-                  dataContainer(
-                    Icons.notifications,
-                    "Notifications",
-                    () {
-                      // Handle Notifications
-                    },
-                  ),
-                  dataContainer(
-                    Icons.local_offer,
-                    "Offers",
-                    () {
-                      // Handle Offers
-                    },
-                  ),
-                  dataContainer(
-                    Icons.location_on,
-                    "Service Address",
-                    () {},
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: TextButton(
-                onPressed: () {},
-                child: const Text(
-                  "Logout",
-                  style: TextStyle(
-                    color: Colors.teal,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 20,
-                  ),
+              ]),
+              const Divider(),
+              buildSection("Notifications", [
+                dataContainer(
+                  Icons.notifications,
+                  "Notifications",
+                  () {
+                    Navigator.pushNamed(context, '/notifications');
+                  },
                 ),
-              ),
-            )
-          ],
+              ]),
+              const Divider(),
+              buildSection("Offers", [
+                dataContainer(
+                  Icons.local_offer,
+                  "Offers",
+                  () {
+                    Navigator.pushNamed(context, '/offersPage');
+                  },
+                ),
+              ]),
+              const Divider(),
+              buildSection("Service Address", [
+                dataContainer(
+                  Icons.location_on,
+                  "Service Address",
+                  () {
+                    Navigator.pushNamed(context, '/serviceAddress');
+                  },
+                ),
+              ]),
+              const Divider(),
+              buildSection("Settings", [
+                dataContainer(
+                  Icons.info_sharp,
+                  "About",
+                  () {
+                    Navigator.pushNamed(context, '/aboutPage');
+                  },
+                ),
+              ]),
+            ],
+          ),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.pushNamed(context, '/splashScreen');
+        },
+        backgroundColor: Colors.red,
+        elevation: 10,
+        shape: const CircleBorder(),
+        child: const Icon(
+          Icons.logout,
+          color: Colors.white,
         ),
       ),
     );
   }
+}
+
+Widget buildProfileInfo() {
+  return Container(
+    height: 200,
+    child: const Column(
+      children: [
+        Expanded(
+          child: CircleAvatar(
+            radius: 100,
+            backgroundImage: AssetImage(
+              "assets/images/vectors/aadhar.png",
+            ),
+          ),
+        ),
+        SizedBox(height: 16),
+        Text("Umesh Yadav", style: profileNameTextStyle),
+        Text("+91 8691847468", style: profileNumTextStyle),
+      ],
+    ),
+  );
+}
+
+Widget buildSection(String sectionTitle, List<Widget> items) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        sectionTitle,
+        style: profileTitleTextStyle,
+      ),
+      const SizedBox(height: 8),
+      Column(children: items),
+    ],
+  );
 }
 
 Widget dataContainer(
@@ -233,27 +184,20 @@ Widget dataContainer(
             children: [
               Icon(
                 icons,
-                color: Colors.white,
+                color: profileIconColor,
                 size: 28,
               ),
               const SizedBox(
                 width: 12,
               ),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
+              Text(title, style: profileTextStyle),
             ],
           ),
           const Column(
             children: [
               Icon(
                 Icons.arrow_forward_ios,
-                color: Colors.white,
+                color: profileIconColor,
                 size: 28,
               ),
             ],

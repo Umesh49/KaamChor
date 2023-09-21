@@ -39,3 +39,10 @@ const Color circleMarkerColor = Colors.tealAccent;
 const Color aboutIcon = Colors.teal;
 const Color aboutTextColor = Colors.teal;
 const Color aboutCardColor = Colors.white;
+
+//Profile
+const Color profileIconColor = Colors.tealAccent;
+const Color profileNameTextStyleColor = bgColor;
+const Color profileNumTextStyleColor = Colors.black54;
+const Color profileSubtitleTextColor = Colors.black;
+const Color profileTitleTextStyleColor = Colors.teal;
