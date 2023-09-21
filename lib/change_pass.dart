@@ -1,5 +1,7 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class ChangePass extends StatefulWidget {
   const ChangePass({super.key});
@@ -64,7 +66,6 @@ class _ChangePassState extends State<ChangePass> {
         title: 'Empty Password Field',
         message: 'Please fill in all password fields.',
         contentType: ContentType.failure,
-        // Specify the content type
         backgroundColor: Colors.red,
         textColor: Colors.white,
       );
@@ -129,24 +130,13 @@ class _ChangePassState extends State<ChangePass> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: const Text(
+        leading: buildBackButton(context),
+        title: Text(
           'Change Password',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+          style: appBarTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
+        backgroundColor: appBarColor,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -157,7 +147,7 @@ class _ChangePassState extends State<ChangePass> {
               'Password should be at least 8 characters long, contain at least 1 special character, 1 uppercase letter, 1 lowercase letter, and 1 digit.',
               style: TextStyle(
                 color: Colors.black54,
-                fontSize: 14.0,
+                fontSize: 16.0,
               ),
             ),
             const SizedBox(height: 16.0),
@@ -197,23 +187,19 @@ class _ChangePassState extends State<ChangePass> {
                     _changePassword();
                   },
                   style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.teal,
+                    foregroundColor: changePassForColor,
+                    backgroundColor: changePassBackColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30.0),
                     ),
+                    minimumSize: const Size(150, 50),
                   ),
-                  child: const Row(
-                    children: [
-                      Text(
-                        'Change Password',
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                          fontSize: 16.0,
-                        ),
-                      ),
-                      Icon(Icons.arrow_forward_outlined),
-                    ],
+                  child: const Text(
+                    'Change Password',
+                    textAlign: TextAlign.right,
+                    style: TextStyle(
+                      fontSize: 16.0,
+                    ),
                   ),
                 ),
               ],

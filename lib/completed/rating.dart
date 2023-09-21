@@ -6,7 +6,7 @@ class RatingPage extends StatelessWidget {
   final String extraText;
   final Function(String feedback) onFeedbackSubmit;
 
-  RatingPage({
+  const RatingPage({
     super.key,
     required this.questionText,
     required this.onFeedbackSubmit,
@@ -27,7 +27,7 @@ class RatingPage extends StatelessWidget {
           Text(
             questionText,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
             ),
@@ -36,7 +36,7 @@ class RatingPage extends StatelessWidget {
               ? Text(
                   extraText,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 17,
                   ),
                 )

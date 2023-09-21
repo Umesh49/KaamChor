@@ -46,3 +46,7 @@ const Color profileNameTextStyleColor = bgColor;
 const Color profileNumTextStyleColor = Colors.black54;
 const Color profileSubtitleTextColor = Colors.black;
 const Color profileTitleTextStyleColor = Colors.teal;
+
+//Change Password
+const Color changePassForColor = Colors.white;
+const Color changePassBackColor = Colors.teal;

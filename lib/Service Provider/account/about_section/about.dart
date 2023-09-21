@@ -32,7 +32,7 @@ class _AboutState extends State<About> {
           style: appBarTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
+        backgroundColor: appBarColor,
       ),
       body: ListView(
         children: [

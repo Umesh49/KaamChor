@@ -79,104 +79,110 @@ class _UserRegisterState extends State<UserRegister> {
   }
 
   Widget buildBody() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(30),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey.withOpacity(0.5),
-              spreadRadius: 2,
-              blurRadius: 5,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(30),
-          child: Column(
-            children: [
-              SizedBox(
-                height: 12,
-                child: Container(
-                  color: Colors.teal,
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                color: Colors.teal,
-                child: const Text(
-                  "Begin Your KaamChor Journey by Registering Your Account",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontFamily: 'Serif',
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(30),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.5),
+                    spreadRadius: 2,
+                    blurRadius: 5,
+                    offset: const Offset(0, 3),
                   ),
-                ),
+                ],
               ),
-              SizedBox(
-                height: 12,
-                child: Container(
-                  color: Colors.teal,
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.all(20),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
                 child: Column(
                   children: [
-                    buildInputField(
-                      "Full Name",
-                      Icons.person,
-                      fullNameController,
-                      TextInputType.text,
+                    SizedBox(
+                      height: 12,
+                      child: Container(
+                        color: Colors.teal,
+                      ),
                     ),
-                    const SizedBox(height: 10),
-                    buildInputField(
-                      "Email",
-                      Icons.email,
-                      emailController,
-                      TextInputType.emailAddress,
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      color: Colors.teal,
+                      child: const Text(
+                        "Begin Your KaamChor Journey by Registering Your Account",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontFamily: 'Serif',
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: 10),
-                    buildInputField(
-                      "Phone number",
-                      Icons.phone,
-                      phoneNumberController,
-                      TextInputType.phone,
+                    SizedBox(
+                      height: 12,
+                      child: Container(
+                        color: Colors.teal,
+                      ),
                     ),
-                    const SizedBox(height: 10),
-                    buildInputField(
-                      "Password",
-                      Icons.lock,
-                      passwordController,
-                      TextInputType.text,
-                      isPassword: true,
-                    ),
-                    const SizedBox(height: 10),
-                    buildInputField(
-                      "Confirm Password",
-                      Icons.lock,
-                      confirmPasswordController,
-                      TextInputType.text,
-                      isPassword: true,
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        buildSignInButton(context),
-                      ],
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        children: [
+                          buildInputField(
+                            "Full Name",
+                            Icons.person,
+                            fullNameController,
+                            TextInputType.text,
+                          ),
+                          const SizedBox(height: 10),
+                          buildInputField(
+                            "Email",
+                            Icons.email,
+                            emailController,
+                            TextInputType.emailAddress,
+                          ),
+                          const SizedBox(height: 10),
+                          buildInputField(
+                            "Phone number",
+                            Icons.phone,
+                            phoneNumberController,
+                            TextInputType.phone,
+                          ),
+                          const SizedBox(height: 10),
+                          buildInputField(
+                            "Password",
+                            Icons.lock,
+                            passwordController,
+                            TextInputType.text,
+                            isPassword: true,
+                          ),
+                          const SizedBox(height: 10),
+                          buildInputField(
+                            "Confirm Password",
+                            Icons.lock,
+                            confirmPasswordController,
+                            TextInputType.text,
+                            isPassword: true,
+                          ),
+                          const SizedBox(height: 20),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              buildSignInButton(context),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
