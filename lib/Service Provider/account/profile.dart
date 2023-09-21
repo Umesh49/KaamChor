@@ -4,8 +4,8 @@ import 'package:kaamchor/constant/color.dart';
 
 import '../../constant/body.dart';
 
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+class ServiceProfile extends StatelessWidget {
+  const ServiceProfile({super.key});
 
   @override
   Widget build(BuildContext context) {

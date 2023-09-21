@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class PendingData {
   final String bookingId;
@@ -53,22 +55,12 @@ class StatusPending extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: const Text(
+        leading: buildBackButton(context),
+        title: Text(
           'Pending',
-          style: TextStyle(
-            color: Colors.white,
-          ),
+          style: appBarTextStyle,
         ),
-        backgroundColor: Colors.teal,
+        backgroundColor: appBarColor,
         actions: <Widget>[
           TextButton(
             onPressed: () {},

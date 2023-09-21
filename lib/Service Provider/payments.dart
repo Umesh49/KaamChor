@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
 import 'package:kaamchor/constant/body.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class Payments extends StatefulWidget {
   const Payments({Key? key}) : super(key: key);
@@ -13,20 +15,14 @@ class _PaymentsState extends State<Payments> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           "Payments",
-          style: TextStyle(color: Colors.white),
+          style: appBarTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 20),
-            child: Icon(
-              Icons.doorbell,
-              color: Colors.white,
-            ),
-          ),
+        backgroundColor: appBarColor,
+        actions: [
+          buildBell(context),
         ],
       ),
       body: ListView(
