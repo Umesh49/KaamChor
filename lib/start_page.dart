@@ -17,17 +17,17 @@ class _StartPageState extends State<StartPage> {
     {
       'title': "Welcome to KaamChor",
       'subtitle': "Discover the ultimate app for repair services",
-      'imageUrl': 'assets/images/1.png',
+      'imageUrl': 'assets/vector/checkup.gif',
     },
     {
       'title': "Fed up with searching for repair services?",
       'subtitle': "KaamChor has the solution for you!",
-      'imageUrl': 'assets/images/2.jpg',
+      'imageUrl': 'assets/vector/clean.gif',
     },
     {
       'title': "No more rejections!",
       'subtitle': "Join KaamChor for guaranteed success!",
-      'imageUrl': 'assets/images/3.jpg',
+      'imageUrl': 'assets/vector/repair_guyz.gif',
     },
   ];
 
@@ -63,7 +63,10 @@ class _StartPageState extends State<StartPage> {
 
   @override
   Widget build(BuildContext context) {
+    const buttonColor = Color(0xFF86EDC2);
+
     return Scaffold(
+      backgroundColor: Colors.white,
       body: PageView.builder(
         controller: _pageController,
         itemCount: _items.length,
@@ -74,61 +77,74 @@ class _StartPageState extends State<StartPage> {
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage(_items[index]['imageUrl']!),
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fitWidth,
                 ),
               ),
               padding: const EdgeInsets.all(16.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _items[index]['title']!,
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      shadows: [
-                        Shadow(
-                          offset: const Offset(2.0, 2.0),
-                          blurRadius: 6.0,
-                          color: Colors.black.withOpacity(0.3),
-                        ),
-                      ],
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 130.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      _items[index]['title']!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontFamily: 'Serif',
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                        shadows: [
+                          Shadow(
+                            offset: Offset(2.0, 2.0),
+                            blurRadius: 6.0,
+                            color: Colors.black.withOpacity(0.3),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8.0),
-                  Text(
-                    _items[index]['subtitle']!,
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.white,
-                      shadows: [
-                        Shadow(
-                          offset: const Offset(2.0, 2.0),
-                          blurRadius: 6.0,
-                          color: Colors.black.withOpacity(0.3),
-                        ),
-                      ],
+                    const SizedBox(height: 8.0),
+                    Text(
+                      _items[index]['subtitle']!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontFamily: 'Serif',
+                        color: Colors.black,
+                        shadows: [
+                          Shadow(
+                            offset: Offset(2.0, 2.0),
+                            blurRadius: 6.0,
+                            color: Colors.black.withOpacity(0.3),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );
         },
       ),
       floatingActionButton: Container(
+        width: 70.0,
+        height: 70.0,
         decoration: const BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.white60,
+          color: buttonColor,
         ),
         child: IconButton(
-            icon: const Image(
-              image: AssetImage("assets/icons/right_arrow.png"),
-              height: 50,
-            ),
-            onPressed: () {}),
+          icon: const Icon(
+            Icons.arrow_forward_outlined,
+            size: 35,
+          ),
+          onPressed: () {
+            Navigator.of(context).pushReplacementNamed('/selectionPage');
+          },
+          color: Colors.white,
+        ),
       ),
     );
   }

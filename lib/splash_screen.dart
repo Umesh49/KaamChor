@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
-import 'Service Provider/profile.dart';
-
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
 
@@ -32,9 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
         _showWhitePadding = false;
       });
       Future.delayed(const Duration(milliseconds: 160), () {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => const ProfilePage()),
-        );
+        Navigator.of(context).pushReplacementNamed('/startPage');
       });
     });
   }
