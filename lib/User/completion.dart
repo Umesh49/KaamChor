@@ -47,18 +47,18 @@ class _CompletionPageState extends State<CompletionPage> {
                 ),
               ),
             ),
-            ListTile(
-              leading: const Icon(Icons.calendar_month),
-              title: const Text(
+            const ListTile(
+              leading: Icon(Icons.calendar_month),
+              title: Text(
                 "19-March-2022  20:00",
                 style: TextStyle(
                   fontSize: 18,
                 ),
               ),
             ),
-            ListTile(
-              leading: const Icon(Icons.location_on),
-              title: const Text(
+            const ListTile(
+              leading: Icon(Icons.location_on),
+              title: Text(
                 "Sewree X Road Wadala West",
                 style: TextStyle(
                   fontSize: 16,
@@ -80,7 +80,8 @@ class _CompletionPageState extends State<CompletionPage> {
               builder: (context) {
                 return RatingPage(
                   questionText: "Thank you",
-                  extraText: "How satisfied are you with Umesh?",
+                  extraText:
+                      "How was your repair service experience with Umesh?",
                   onFeedbackSubmit: (feedback) {
                     Navigator.pop(context);
                   },

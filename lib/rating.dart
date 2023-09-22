@@ -7,119 +7,146 @@ class RatingPage extends StatelessWidget {
   final Function(String feedback) onFeedbackSubmit;
 
   const RatingPage({
-    super.key,
+    Key? key,
     required this.questionText,
     required this.onFeedbackSubmit,
     required this.extraText,
-  });
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height * 0.48;
-
-    return Container(
-      height: screenHeight,
-      width: double.infinity,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          Text(
-            questionText,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
+    return SingleChildScrollView(
+      child: ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(20.0),
+          topRight: Radius.circular(20.0),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              height: 8,
+              color: Colors.tealAccent,
             ),
-          ),
-          extraText.isNotEmpty
-              ? Text(
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
+              margin: const EdgeInsets.symmetric(vertical: 8.0),
+              color: Colors.tealAccent,
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8),
+                child: Text(
+                  questionText,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontFamily: 'serif',
+                  ),
+                ),
+              ),
+            ),
+            Container(
+              height: 20,
+              color: Colors.tealAccent,
+            ),
+            if (extraText.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Text(
                   extraText,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontSize: 17,
+                    fontSize: 20,
+                    fontFamily: 'serif',
                   ),
-                )
-              : Container(),
-          const SizedBox(height: 12),
-          RatingBar.builder(
-            initialRating: 0,
-            minRating: 1,
-            direction: Axis.horizontal,
-            allowHalfRating: false,
-            itemCount: 5,
-            itemSize: 60,
-            itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-            itemBuilder: (context, index) {
-              IconData iconData;
-              switch (index) {
-                case 0:
-                  iconData = Icons.sentiment_very_dissatisfied;
-                  break;
-                case 1:
-                  iconData = Icons.sentiment_dissatisfied;
-                  break;
-                case 2:
-                  iconData = Icons.sentiment_neutral;
-                  break;
-                case 3:
-                  iconData = Icons.sentiment_satisfied;
-                  break;
-                case 4:
-                  iconData = Icons.sentiment_very_satisfied;
-                  break;
-                default:
-                  iconData = Icons.sentiment_neutral;
-              }
-              return Icon(
-                iconData,
-                color: Colors.amber,
-              );
-            },
-            onRatingUpdate: (rating) {},
-          ),
-          const SizedBox(height: 6),
-          const Padding(
-            padding: EdgeInsets.all(10.0),
-            child: TextField(
-              maxLines: 5,
-              decoration: InputDecoration(
-                hintText: "Write your feedback here...",
-                border: OutlineInputBorder(),
+                ),
+              ),
+            const SizedBox(height: 10),
+            Center(
+              child: RatingBar.builder(
+                initialRating: 0,
+                minRating: 1,
+                direction: Axis.horizontal,
+                allowHalfRating: false,
+                itemCount: 5,
+                itemSize: 60,
+                itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
+                itemBuilder: (context, index) {
+                  IconData iconData;
+                  switch (index) {
+                    case 0:
+                      iconData = Icons.sentiment_very_dissatisfied;
+                      break;
+                    case 1:
+                      iconData = Icons.sentiment_dissatisfied;
+                      break;
+                    case 2:
+                      iconData = Icons.sentiment_neutral;
+                      break;
+                    case 3:
+                      iconData = Icons.sentiment_satisfied;
+                      break;
+                    case 4:
+                      iconData = Icons.sentiment_very_satisfied;
+                      break;
+                    default:
+                      iconData = Icons.sentiment_neutral;
+                  }
+                  return Icon(
+                    iconData,
+                    color: Colors.amber,
+                  );
+                },
+                onRatingUpdate: (rating) {},
               ),
             ),
-          ),
-          const SizedBox(height: 10),
-          Container(
-            height: 70,
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: ElevatedButton(
-              style: ButtonStyle(
-                elevation: MaterialStateProperty.all(12),
-                backgroundColor:
-                    MaterialStateProperty.all<Color>(const Color(0xFFC0E9DB)),
-                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                  RoundedRectangleBorder(
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: TextField(
+                maxLines: 3,
+                decoration: InputDecoration(
+                  hintText: "Write your feedback here...",
+                  border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.0),
                   ),
                 ),
               ),
-              child: Text(
-                "Submit",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.teal[400],
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  elevation: 12,
+                  backgroundColor: Colors.teal[400],
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.0),
+                  ),
+                ),
+                onPressed: () {
+                  onFeedbackSubmit("User's feedback");
+                  Navigator.of(context).pop();
+                },
+                child: const Padding(
+                  padding:
+                      EdgeInsets.symmetric(vertical: 12.0, horizontal: 24.0),
+                  child: Text(
+                    "Submit",
+                    style: TextStyle(
+                      fontSize: 24,
+                      color: Colors.white,
+                      fontFamily: 'Serif',
+                    ),
+                  ),
                 ),
               ),
-              onPressed: () {
-                onFeedbackSubmit("User's feedback");
-                Navigator.of(context).pop();
-              },
             ),
-          ),
-        ],
+            const SizedBox(
+              height: 10,
+            )
+          ],
+        ),
       ),
     );
   }

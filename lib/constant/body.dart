@@ -49,12 +49,14 @@ const TextStyle aboutTextStyle = TextStyle(
   fontSize: 18,
   color: aboutTextColor,
   fontWeight: FontWeight.bold,
+  fontFamily: 'Serif',
 );
 
 //Terms and Condition
 const TextStyle termsTitleText = TextStyle(
   fontWeight: FontWeight.bold,
   fontSize: 16.0,
+  fontFamily: 'Serif',
 );
 
 //Profile
@@ -62,70 +64,96 @@ const TextStyle profileTextStyle = TextStyle(
   fontSize: 18,
   fontWeight: FontWeight.bold,
   color: profileSubtitleTextColor,
+  fontFamily: 'Serif',
 );
 
 const TextStyle profileTitleTextStyle = TextStyle(
   fontWeight: FontWeight.bold,
   fontSize: 20,
   color: profileTitleTextStyleColor,
+  fontFamily: 'Serif',
 );
 
 const TextStyle profileNumTextStyle = TextStyle(
   fontSize: 16,
   fontWeight: FontWeight.bold,
   color: profileNumTextStyleColor,
+  fontFamily: 'Serif',
 );
 const TextStyle profileNameTextStyle = TextStyle(
   fontSize: 24,
   fontWeight: FontWeight.bold,
   color: profileNameTextStyleColor,
+  fontFamily: 'Serif',
 );
 
 const TextStyle documentTextTitle = TextStyle(
   fontSize: 18,
   fontWeight: FontWeight.bold,
   color: documentTextColor,
+  fontFamily: 'Serif',
 );
 
 //service address
 const TextStyle timeTextStyle = TextStyle(
   fontSize: 16,
+  fontFamily: 'Serif',
 );
 
 const TextStyle statusTextStyle = TextStyle(
   fontSize: 14,
   fontWeight: FontWeight.bold,
   color: statusTextColor,
+  fontFamily: 'Serif',
 );
 
 const TextStyle addressTextStyle = TextStyle(
   fontSize: 18,
   fontWeight: FontWeight.bold,
   color: addressText,
+  fontFamily: 'Serif',
 );
 //notification
 const TextStyle notiTitleTextStyle = TextStyle(
   fontSize: 18,
   fontWeight: FontWeight.bold,
+  fontFamily: 'Serif',
 );
-const TextStyle notiSubTitleTextStyle = TextStyle(color: Colors.black54);
+const TextStyle notiSubTitleTextStyle = TextStyle(
+  color: Colors.black54,
+  fontFamily: 'Serif',
+);
 
 //wallet
-const TextStyle walletTitle = TextStyle(fontSize: 18, color: Colors.grey);
-const TextStyle walletSubTitle = TextStyle(fontSize: 14, color: Colors.grey);
+const TextStyle walletTitle = TextStyle(
+  fontSize: 18,
+  color: Colors.grey,
+  fontFamily: 'Serif',
+);
+const TextStyle walletSubTitle = TextStyle(
+  fontSize: 14,
+  color: Colors.grey,
+  fontFamily: 'Serif',
+);
 const TextStyle amountStyle = TextStyle(
   fontSize: 18,
   color: amountTextColor,
   fontWeight: FontWeight.bold,
+  fontFamily: 'Serif',
 );
 
 //cash balance
 
 const TextStyle balanceTitleStyle = TextStyle(
-  color: Colors.white, // White text color
+  color: Colors.white,
   fontSize: 24,
   fontWeight: FontWeight.bold,
+  fontFamily: 'Serif',
 );
 
 const TextStyle balanceAmountStyle = TextStyle(
-    fontSize: 20, color: balanceTitleTextColor, fontWeight: FontWeight.bold);
+  fontSize: 20,
+  color: balanceTitleTextColor,
+  fontWeight: FontWeight.bold,
+  fontFamily: 'Serif',
+);
