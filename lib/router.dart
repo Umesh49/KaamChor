@@ -3,6 +3,7 @@ import 'package:kaamchor/Service%20Provider/account/document.dart';
 import 'package:kaamchor/Service%20Provider/account/offers.dart';
 import 'package:kaamchor/Service%20Provider/account/profile.dart';
 import 'package:kaamchor/Service%20Provider/account/service_address.dart';
+import 'package:kaamchor/Service%20Provider/account/taxes.dart';
 import 'package:kaamchor/Service%20Provider/home/bookings.dart';
 import 'package:kaamchor/Service%20Provider/home/cash_balance.dart';
 import 'package:kaamchor/Service%20Provider/home/earnings.dart';
@@ -107,8 +108,8 @@ class RouteGenerator {
         return ReferralHistory();
       case '/userBooking':
         return UserBooking();
-      // case 'taxesPage':
-      //   return Taxes();
+      case '/taxesPage':
+        return TaxesPage();
       default:
         return _errorPage(routeName);
     }
