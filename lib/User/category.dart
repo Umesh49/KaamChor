@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class CategoryPage extends StatelessWidget {
   const CategoryPage({Key? key}) : super(key: key);
@@ -7,16 +9,15 @@ class CategoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
+        title: Text(
+          "Categories",
+          style: appBarTextStyle,
         ),
-        title: const Text("Categories"),
+        centerTitle: true,
+        backgroundColor: appBarColor,
       ),
       body: GridView.count(
-        crossAxisCount: 4,
+        crossAxisCount: 3,
         scrollDirection: Axis.vertical,
         shrinkWrap: true,
         padding: const EdgeInsets.all(16.0),
@@ -78,7 +79,7 @@ class CategoryItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(6.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -90,16 +91,12 @@ class CategoryItemWidget extends StatelessWidget {
                 backgroundColor: Colors.black,
                 padding: EdgeInsets.zero,
               ),
-              child: SizedBox(
-                width: 80,
-                height: 80,
-                child: CircleAvatar(
-                  backgroundColor: Colors.white,
-                  radius: 36,
-                  child: Image.asset(
-                    imageAsset,
-                    fit: BoxFit.contain,
-                  ),
+              child: CircleAvatar(
+                backgroundColor: Colors.white,
+                radius: 60,
+                child: Image.asset(
+                  imageAsset,
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
@@ -112,6 +109,7 @@ class CategoryItemWidget extends StatelessWidget {
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: Colors.black,
+              fontFamily: 'Serif',
             ),
           ),
         ],

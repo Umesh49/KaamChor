@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'color.dart';
 
 TextStyle appBarTextStyle = const TextStyle(
-  color: appBarText,
-  fontSize: 20,
+  fontFamily: 'Serif',
   fontWeight: FontWeight.bold,
+  fontSize: 24,
+  color: appBarText,
 );
 
 IconButton buildBackButton(BuildContext context) {

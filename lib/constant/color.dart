@@ -7,6 +7,9 @@ const Color bgColor = Color(0xFF86EDC2);
 const Color texBoxTextColor = Colors.black;
 const Color textBoxColor = bgColor;
 
+//Body Icon
+
+const Color bodyIconColor = Colors.teal;
 //appBar
 const Color appBarColor = bgColor;
 const Color appBarText = Colors.white;

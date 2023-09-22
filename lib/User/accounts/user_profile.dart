@@ -1,27 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/color.dart';
 
-import '../rating.dart';
-
-class AccountPage extends StatelessWidget {
-  const AccountPage({Key? key}) : super(key: key);
+class UserProfile extends StatelessWidget {
+  const UserProfile({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
+        leading: Container(),
+        centerTitle: true,
+        title: Text(
+          "Profile",
+          style: appBarTextStyle,
         ),
+        backgroundColor: appBarColor,
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 5.0),
+            padding: const EdgeInsets.only(right: 8.0),
             child: IconButton(
-              icon: const Icon(Icons.mode_edit_outline_outlined),
-              onPressed: () {},
+              icon: const Icon(
+                Icons.edit,
+                color: appBarIcons,
+              ),
+              onPressed: () {
+                Navigator.pushNamed(context, '/editProfile');
+              },
             ),
           ),
         ],
@@ -34,7 +40,7 @@ class AccountPage extends StatelessWidget {
             children: [
               _buildProfileInfo(),
               const Divider(thickness: 2),
-              _buildStatInfo(),
+              _buildStatInfo(context),
               const Divider(thickness: 2),
               Expanded(
                 child: Column(
@@ -42,14 +48,18 @@ class AccountPage extends StatelessWidget {
                   children: [
                     _buildTextIcon(
                       Icons.location_on_outlined,
-                      "Manage Address",
-                      () {},
+                      "Change Password",
+                      () {
+                        Navigator.pushNamed(context, '/changePass');
+                      },
                     ),
                     const SizedBox(height: 12),
                     _buildTextIcon(
-                      Icons.handshake_outlined,
-                      "Register as Partner",
-                      () {},
+                      Icons.local_offer_outlined,
+                      "Notifications",
+                      () {
+                        Navigator.pushNamed(context, '/notifications');
+                      },
                     ),
                     const SizedBox(height: 12),
                     _buildTextIcon(
@@ -60,33 +70,18 @@ class AccountPage extends StatelessWidget {
                       },
                     ),
                     const SizedBox(height: 12),
-                    _buildTextIcon(
-                        Icons.group_add_outlined, "Refer & Earn", () {}),
+                    _buildTextIcon(Icons.group_add_outlined, "Refer & Earn",
+                        () {
+                      Navigator.pushNamed(context, '/referEarn');
+                    }),
                     const SizedBox(height: 12),
                     _buildTextIcon(
                       Icons.settings_outlined,
                       "Settings",
-                      () {},
-                    ),
-                    const SizedBox(height: 12),
-                    _buildTextIcon(
-                      Icons.star_rate,
-                      "Rate the app",
                       () {
-                        showModalBottomSheet(
-                          context: context,
-                          builder: (context) {
-                            return RatingPage(
-                              questionText:
-                                  "How satisfied are you with KaamChor?",
-                              onFeedbackSubmit: (feedback) {},
-                              extraText: '',
-                            );
-                          },
-                        );
+                        Navigator.pushNamed(context, '/aboutPage');
                       },
                     ),
-                    const SizedBox(height: 12),
                     const Divider(thickness: 2),
                     ListTile(
                       leading: const Icon(
@@ -94,15 +89,16 @@ class AccountPage extends StatelessWidget {
                         size: 45,
                         color: Colors.red,
                       ),
-                      title: const Text(
+                      title: Text(
                         "Log Out",
                         style: TextStyle(
+                          fontFamily: 'Serif',
                           fontSize: 18,
                         ),
                       ),
                       onTap: () {
                         Navigator.of(context)
-                            .pushReplacementNamed('/signinPage');
+                            .pushReplacementNamed('/splashScreen');
                       },
                     ),
                   ],
@@ -122,18 +118,18 @@ Widget _buildProfileInfo() {
     padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 5),
     child: Row(
       children: [
-        const CircleAvatar(
-          radius: 60,
+        CircleAvatar(
+          radius: 56,
           backgroundImage: AssetImage("assets/images/vectors/1.png"),
         ),
         const SizedBox(width: 20),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               "Umesh Yadav",
               style: TextStyle(
-                fontFamily: 'Roboto',
+                fontFamily: 'Serif',
                 fontWeight: FontWeight.bold,
                 fontSize: 26,
                 color: Colors.black,
@@ -141,11 +137,12 @@ Widget _buildProfileInfo() {
             ),
             Row(
               children: [
-                const Text(
+                Text(
                   "Customer Rating:",
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     color: Colors.black45,
-                    fontSize: 18,
+                    fontSize: 14,
                   ),
                 ),
                 RatingBar(
@@ -155,12 +152,12 @@ Widget _buildProfileInfo() {
                   itemCount: 5,
                   itemSize: 18,
                   ratingWidget: RatingWidget(
-                    full: const Icon(Icons.star, color: Colors.amberAccent),
-                    half: const Icon(
+                    full: Icon(Icons.star, color: Colors.amberAccent),
+                    half: Icon(
                       Icons.star_half,
                       color: Colors.amberAccent,
                     ),
-                    empty: const Icon(
+                    empty: Icon(
                       Icons.star_border,
                       color: Colors.black12,
                     ),
@@ -176,8 +173,8 @@ Widget _buildProfileInfo() {
   );
 }
 
-//Payment and Order
-Widget _buildStatInfo() {
+// Payment and Order
+Widget _buildStatInfo(BuildContext context) {
   return IntrinsicHeight(
     child: Row(
       children: [
@@ -189,6 +186,7 @@ Widget _buildStatInfo() {
                 "32",
                 textAlign: TextAlign.center,
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -198,11 +196,14 @@ Widget _buildStatInfo() {
                 "Orders",
                 textAlign: TextAlign.center,
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 18,
                   color: Colors.black54,
                 ),
               ),
-              onTap: () {},
+              onTap: () {
+                Navigator.pushNamed(context, '/userBooking');
+              },
             ),
           ),
         ),
@@ -217,6 +218,7 @@ Widget _buildStatInfo() {
                 "320",
                 textAlign: TextAlign.center,
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -226,11 +228,14 @@ Widget _buildStatInfo() {
                 "Wallet",
                 textAlign: TextAlign.center,
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 18,
                   color: Colors.black54,
                 ),
               ),
-              onTap: () {},
+              onTap: () {
+                Navigator.pushNamed(context, '/wallet');
+              },
             ),
           ),
         ),
@@ -239,17 +244,18 @@ Widget _buildStatInfo() {
   );
 }
 
-//ListTile Icon and Text
+// ListTile Icon and Text
 Widget _buildTextIcon(IconData icon, String text, VoidCallback? onTap) {
   return ListTile(
     leading: Icon(
       icon,
       size: 45,
-      color: const Color(0xFF94DAC1),
+      color: Colors.tealAccent,
     ),
     title: Text(
       text,
       style: const TextStyle(
+        fontFamily: 'Serif',
         fontSize: 18,
       ),
     ),
