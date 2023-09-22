@@ -1,20 +1,20 @@
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
 import 'package:flutter/material.dart';
 
-import 'Service Provider/account/profile.dart';
-import 'Service Provider/home/bookings.dart';
-import 'Service Provider/home/homepage.dart';
-import 'Service Provider/payments.dart';
-import 'constant/color.dart';
+import '../constant/color.dart';
+import 'account/profile.dart';
+import 'home/bookings.dart';
+import 'home/homepage.dart';
+import 'payments.dart';
 
-class NavBar extends StatefulWidget {
-  const NavBar({Key? key}) : super(key: key);
+class ServiceNavBar extends StatefulWidget {
+  const ServiceNavBar({Key? key}) : super(key: key);
 
   @override
-  State<NavBar> createState() => _NavBarState();
+  State<ServiceNavBar> createState() => _ServiceNavBarState();
 }
 
-class _NavBarState extends State<NavBar> {
+class _ServiceNavBarState extends State<ServiceNavBar> {
   int _pageIndex = 0;
   late PageController _pageController;
 
