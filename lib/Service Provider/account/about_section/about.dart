@@ -4,7 +4,7 @@ import 'package:kaamchor/constant/body.dart';
 import 'package:kaamchor/constant/color.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../completed/rating.dart';
+import '../../../rating.dart';
 
 class About extends StatefulWidget {
   const About({super.key});

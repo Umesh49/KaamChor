@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kaamchor/completed/rating.dart';
+import 'package:kaamchor/rating.dart';
 
 class CompletionPage extends StatefulWidget {
   const CompletionPage({Key? key});

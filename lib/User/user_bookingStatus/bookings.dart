@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
+import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/constant/color.dart';
 
 class UserBooking extends StatelessWidget {
   const UserBooking({Key? key}) : super(key: key);
@@ -8,20 +10,14 @@ class UserBooking extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           "Booking",
-          style: TextStyle(color: Colors.white),
+          style: appBarTextStyle,
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 20),
-            child: Icon(
-              Icons.doorbell,
-              color: Colors.white,
-            ),
-          ),
+        backgroundColor: appBarColor,
+        actions: [
+          buildBell(context),
         ],
       ),
       body: ListView(
