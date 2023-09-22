@@ -16,6 +16,7 @@ class Notifications extends StatelessWidget {
           "Notifications",
           style: appBarTextStyle,
         ),
+        centerTitle: true,
         backgroundColor: appBarColor,
         actions: const [
           Padding(

@@ -12,6 +12,7 @@ class Offers extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: appBarColor,
+        centerTitle: true,
         leading: buildBackButton(context),
         title: Text(
           "Offers",

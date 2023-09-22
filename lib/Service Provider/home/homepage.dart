@@ -21,9 +21,10 @@ class _SpHomePageState extends State<SpHomePage> {
         leading: Container(),
         backgroundColor: bgColor,
         title: Text(
-          "Service Provider Home",
+          "Provider Home",
           style: appBarTextStyle,
         ),
+        centerTitle: true,
         actions: [
           buildBell(context),
         ],

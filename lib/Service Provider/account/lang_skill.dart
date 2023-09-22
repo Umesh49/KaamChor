@@ -41,7 +41,7 @@ class _LanguageState extends State<Language> {
             const Text(
               'Known Languages',
               style: TextStyle(
-                fontSize: 14.0,
+                fontSize: 17.0,
                 fontWeight: FontWeight.bold,
                 fontFamily: 'Serif',
               ),
@@ -61,7 +61,7 @@ class _LanguageState extends State<Language> {
                 style: TextStyle(
                   color: langAddText,
                   fontWeight: FontWeight.bold,
-                  fontSize: 18,
+                  fontSize: 20,
                   fontFamily: 'Serif',
                 ),
               ),
@@ -104,14 +104,14 @@ class _SkillState extends State<Skill> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(12.0),
+      padding: const EdgeInsets.symmetric(vertical: 6.0, horizontal: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           const Text(
             'Essential Skills',
             style: TextStyle(
-              fontSize: 14.0,
+              fontSize: 17.0,
               fontWeight: FontWeight.bold,
               fontFamily: 'Serif',
             ),
@@ -132,7 +132,7 @@ class _SkillState extends State<Skill> {
                 fontFamily: 'Serif',
                 color: langAddText,
                 fontWeight: FontWeight.bold,
-                fontSize: 18,
+                fontSize: 20,
               ),
             ),
           ),

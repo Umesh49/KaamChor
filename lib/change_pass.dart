@@ -139,12 +139,13 @@ class _ChangePassState extends State<ChangePass> {
         backgroundColor: appBarColor,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(12.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             const Text(
               'Password should be at least 8 characters long, contain at least 1 special character, 1 uppercase letter, 1 lowercase letter, and 1 digit.',
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Serif',
                 color: Colors.black54,
@@ -220,6 +221,8 @@ class _ChangePassState extends State<ChangePass> {
     });
   }
 
+  // ...
+
   Widget _buildPasswordField({
     required TextEditingController controller,
     required String labelText,
@@ -229,8 +232,14 @@ class _ChangePassState extends State<ChangePass> {
     return TextFormField(
       controller: controller,
       obscureText: !isVisible,
+      style: const TextStyle(
+        fontFamily: 'Serif',
+      ),
       decoration: InputDecoration(
         labelText: labelText,
+        hintStyle: const TextStyle(
+          fontFamily: 'Serif',
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.0),
         ),

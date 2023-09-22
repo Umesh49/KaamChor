@@ -204,6 +204,9 @@ class _EditProfileState extends State<EditProfile> {
                 controller: aboutController,
                 maxLines: 3,
                 decoration: InputDecoration(
+                  hintStyle: const TextStyle(
+                    fontFamily: 'Serif',
+                  ),
                   labelText: 'About section',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10.0),
@@ -287,8 +290,15 @@ Widget buildTextField(
   return Padding(
     padding: const EdgeInsets.only(bottom: 10.0),
     child: TextField(
+      style: const TextStyle(
+        fontFamily: 'Serif',
+      ),
       controller: controller,
       decoration: InputDecoration(
+        hintStyle: const TextStyle(
+          fontFamily: 'Serif',
+          fontSize: 10,
+        ),
         labelText: labelText,
         suffixIcon: suffixIconData != null ? Icon(suffixIconData) : null,
         border: OutlineInputBorder(
