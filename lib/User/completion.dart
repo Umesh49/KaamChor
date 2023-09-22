@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kaamchor/rating.dart';
 
 class CompletionPage extends StatefulWidget {
-  const CompletionPage({Key? key});
+  const CompletionPage({super.key});
 
   @override
   State<CompletionPage> createState() => _CompletionPageState();
@@ -36,6 +36,7 @@ class _CompletionPageState extends State<CompletionPage> {
               title: Text(
                 "Hair Cut Service",
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                   fontSize: 24,
                 ),
@@ -43,6 +44,7 @@ class _CompletionPageState extends State<CompletionPage> {
               subtitle: Text(
                 "Job ID: 1212345",
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 18,
                 ),
               ),
@@ -52,6 +54,7 @@ class _CompletionPageState extends State<CompletionPage> {
               title: Text(
                 "19-March-2022  20:00",
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 18,
                 ),
               ),
@@ -61,6 +64,7 @@ class _CompletionPageState extends State<CompletionPage> {
               title: Text(
                 "Sewree X Road Wadala West",
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 16,
                 ),
               ),
@@ -102,6 +106,7 @@ class _CompletionPageState extends State<CompletionPage> {
             "Rate Provider",
             textAlign: TextAlign.center,
             style: TextStyle(
+              fontFamily: 'Serif',
               fontSize: 18,
               color: Colors.teal[400],
             ),

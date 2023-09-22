@@ -81,7 +81,10 @@ Widget _buildDocumentCard(String title, String imagePath) {
                   ),
                   child: const Text(
                     'Upload',
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontFamily: 'Serif',
+                    ),
                   ),
                 ),
               ],

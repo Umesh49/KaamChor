@@ -146,6 +146,7 @@ class _ChangePassState extends State<ChangePass> {
             const Text(
               'Password should be at least 8 characters long, contain at least 1 special character, 1 uppercase letter, 1 lowercase letter, and 1 digit.',
               style: TextStyle(
+                fontFamily: 'Serif',
                 color: Colors.black54,
                 fontSize: 16.0,
               ),
@@ -198,6 +199,7 @@ class _ChangePassState extends State<ChangePass> {
                     'Change Password',
                     textAlign: TextAlign.right,
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       fontSize: 16.0,
                     ),
                   ),

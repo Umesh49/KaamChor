@@ -217,13 +217,19 @@ class ChartWidget extends StatelessWidget {
             primaryXAxis: CategoryAxis(
               majorGridLines: const MajorGridLines(width: 0),
               axisLine: const AxisLine(width: 2, color: horizontalLineColor),
-              labelStyle: const TextStyle(color: horizontalTextColor),
+              labelStyle: const TextStyle(
+                color: horizontalTextColor,
+                fontFamily: 'Serif',
+              ),
             ),
             primaryYAxis: NumericAxis(
               numberFormat: NumberFormat.compact(),
               majorGridLines: const MajorGridLines(width: 1),
               axisLine: const AxisLine(width: 2, color: verticalLineColor),
-              labelStyle: const TextStyle(color: verticalTextColor),
+              labelStyle: const TextStyle(
+                color: verticalTextColor,
+                fontFamily: 'Serif',
+              ),
             ),
             tooltipBehavior: TooltipBehavior(
               enable: true,
@@ -252,7 +258,10 @@ class ChartWidget extends StatelessWidget {
                         children: [
                           Text(
                             '${data.value.toStringAsFixed(2)}',
-                            style: const TextStyle(color: spSubTitleColor),
+                            style: const TextStyle(
+                              color: spSubTitleColor,
+                              fontFamily: 'Serif',
+                            ),
                           ),
                           const Icon(
                             rupee,

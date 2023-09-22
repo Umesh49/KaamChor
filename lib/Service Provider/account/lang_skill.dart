@@ -40,7 +40,11 @@ class _LanguageState extends State<Language> {
           children: <Widget>[
             const Text(
               'Known Languages',
-              style: TextStyle(fontSize: 14.0, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 14.0,
+                fontWeight: FontWeight.bold,
+                fontFamily: 'Serif',
+              ),
             ),
             ItemList(
               items: languages,
@@ -58,6 +62,7 @@ class _LanguageState extends State<Language> {
                   color: langAddText,
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
+                  fontFamily: 'Serif',
                 ),
               ),
             ),
@@ -105,7 +110,11 @@ class _SkillState extends State<Skill> {
         children: <Widget>[
           const Text(
             'Essential Skills',
-            style: TextStyle(fontSize: 14.0, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 14.0,
+              fontWeight: FontWeight.bold,
+              fontFamily: 'Serif',
+            ),
           ),
           ItemList(
             items: essentialSkills,
@@ -120,6 +129,7 @@ class _SkillState extends State<Skill> {
             child: const Text(
               'Add Essential Skill',
               style: TextStyle(
+                fontFamily: 'Serif',
                 color: langAddText,
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
@@ -155,6 +165,7 @@ class _InputDialogState extends State<InputDialog> {
       title: Text(
         widget.title,
         style: const TextStyle(
+          fontFamily: 'Serif',
           color: alertBoxTitleColor,
         ),
       ),
@@ -206,6 +217,7 @@ class _InputDialogState extends State<InputDialog> {
             child: const Text(
               'Save',
               style: TextStyle(
+                fontFamily: 'Serif',
                 color: langAlertBackColor,
               ),
             ),
@@ -242,7 +254,10 @@ class ItemList extends StatelessWidget {
                   padding: const EdgeInsets.all(16.0),
                   child: Text(
                     items[index],
-                    style: const TextStyle(color: langskillsBoxText),
+                    style: const TextStyle(
+                      color: langskillsBoxText,
+                      fontFamily: 'Serif',
+                    ),
                   ),
                 ),
               ),

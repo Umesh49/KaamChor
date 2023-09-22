@@ -14,7 +14,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
       appBar: AppBar(
         title: const Text(
           "Checkout",
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            fontFamily: 'Serif',
+          ),
         ),
         centerTitle: true,
         leading: IconButton(
@@ -46,7 +50,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   padding: EdgeInsets.symmetric(horizontal: 8.0),
                   child: Text(
                     "Additional Info",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: 'Serif',
+                    ),
                   ),
                 ),
               ],
@@ -79,6 +87,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 Text(
                   "Schedule Date",
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -86,6 +95,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 Text(
                   "24",
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 18,
                   ),
                 ),
@@ -93,7 +103,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
             ),
             subtitle: Text(
               "Mar 2023",
-              style: TextStyle(fontSize: 18, color: Colors.black54),
+              style: TextStyle(
+                  fontFamily: 'Serif', fontSize: 18, color: Colors.black54),
             ),
           ),
         ),
@@ -105,6 +116,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 Text(
                   "Schedule time",
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -112,6 +124,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 Text(
                   "24:00",
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 18,
                   ),
                 ),
@@ -120,7 +133,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
             subtitle: Text(
               "Mar 2023",
               textAlign: TextAlign.end,
-              style: TextStyle(fontSize: 18, color: Colors.black54),
+              style: TextStyle(
+                  fontFamily: 'Serif', fontSize: 18, color: Colors.black54),
             ),
           ),
         ),
@@ -136,6 +150,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           Text(
             "Address",
             style: TextStyle(
+              fontFamily: 'Serif',
               fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
@@ -146,7 +161,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
         padding: EdgeInsets.only(left: 10),
         child: Text(
           "Sewree X Road, Badalaa West Mumbai 400022",
-          style: TextStyle(fontSize: 18, color: Colors.black54),
+          style: TextStyle(
+              fontFamily: 'Serif', fontSize: 18, color: Colors.black54),
         ),
       ),
       trailing: TextButton(
@@ -161,7 +177,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
               Icon(Icons.edit, size: 20),
               Text(
                 "Change",
-                style: TextStyle(fontSize: 16),
+                style: TextStyle(fontFamily: 'Serif', fontSize: 16),
               ),
             ],
           ),
@@ -175,6 +191,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       title: const Text(
         "Promo",
         style: TextStyle(
+          fontFamily: 'Serif',
           fontSize: 20,
           fontWeight: FontWeight.bold,
         ),
@@ -190,7 +207,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
               Icon(Icons.add, size: 20),
               Text(
                 "Add",
-                style: TextStyle(fontSize: 16),
+                style: TextStyle(fontFamily: 'Serif', fontSize: 16),
               ),
             ],
           ),
@@ -215,6 +232,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 child: Text(
                   'Total',
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontWeight: FontWeight.bold,
                     fontSize: 22,
                   ),
@@ -225,6 +243,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 child: Text(
                   '100 Rs',
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 17,
                   ),
                 ),

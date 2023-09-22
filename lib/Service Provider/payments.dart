@@ -74,13 +74,15 @@ Widget buildRow(String title, String content, IconData? iconData) {
       children: [
         Text(
           title,
-          style: const TextStyle(fontSize: 18, color: Colors.black54),
+          style: const TextStyle(
+              fontFamily: 'Serif', fontSize: 18, color: Colors.black54),
         ),
         Row(
           children: [
             Text(
               content,
-              style: const TextStyle(fontSize: 18, color: Colors.black54),
+              style: const TextStyle(
+                  fontFamily: 'Serif', fontSize: 18, color: Colors.black54),
             ),
             if (iconData != null)
               Padding(
@@ -114,6 +116,7 @@ Widget CustomerData() {
         Text(
           "Umesh Yadav",
           style: TextStyle(
+            fontFamily: 'Serif',
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -121,6 +124,7 @@ Widget CustomerData() {
         Text(
           "#54322",
           style: TextStyle(
+            fontFamily: 'Serif',
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: Colors.teal,

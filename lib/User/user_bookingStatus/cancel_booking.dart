@@ -71,6 +71,7 @@ class UserStatusCancel extends StatelessWidget {
         title: const Text(
           'Cancelled',
           style: TextStyle(
+            fontFamily: 'Serif',
             color: Colors.white,
           ),
         ),
@@ -80,7 +81,7 @@ class UserStatusCancel extends StatelessWidget {
             onPressed: () {},
             child: const Text(
               'Check Status',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(fontFamily: 'Serif', color: Colors.white),
             ),
           ),
         ],
@@ -97,6 +98,7 @@ class UserStatusCancel extends StatelessWidget {
                   const Text(
                     'Booking ID:',
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -104,6 +106,7 @@ class UserStatusCancel extends StatelessWidget {
                   Text(
                     cancellationData.bookingId,
                     style: const TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -122,6 +125,7 @@ class UserStatusCancel extends StatelessWidget {
                         Text(
                           cancellationData.serviceName,
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
                           ),
@@ -130,12 +134,14 @@ class UserStatusCancel extends StatelessWidget {
                         Text(
                           'Date: ${_extractDate(cancellationData.dateTime)}',
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontSize: 16,
                           ),
                         ),
                         Text(
                           'Time: ${_extractTime(cancellationData.dateTime)}',
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontSize: 16,
                           ),
                         ),
@@ -161,6 +167,7 @@ class UserStatusCancel extends StatelessWidget {
               const Text(
                 'About Service Provider',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                   color: Colors.teal,
                   fontSize: 18,
@@ -190,6 +197,7 @@ class UserStatusCancel extends StatelessWidget {
                             const Text(
                               'Provider Name:',
                               style: TextStyle(
+                                fontFamily: 'Serif',
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
                               ),
@@ -200,6 +208,7 @@ class UserStatusCancel extends StatelessWidget {
                             Text(
                               cancellationData.serviceProviderName,
                               style: const TextStyle(
+                                fontFamily: 'Serif',
                                 fontSize: 16,
                               ),
                             ),
@@ -213,6 +222,7 @@ class UserStatusCancel extends StatelessWidget {
                             Text(
                               cancellationData.serviceProviderEmail,
                               style: const TextStyle(
+                                fontFamily: 'Serif',
                                 fontSize: 16,
                               ),
                             ),
@@ -226,6 +236,7 @@ class UserStatusCancel extends StatelessWidget {
                             Text(
                               cancellationData.serviceProviderPhone,
                               style: const TextStyle(
+                                fontFamily: 'Serif',
                                 fontSize: 16,
                               ),
                             ),
@@ -240,6 +251,7 @@ class UserStatusCancel extends StatelessWidget {
               const Text(
                 'Price Detail',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                   color: Colors.teal,
                   fontSize: 18,
@@ -268,7 +280,11 @@ class UserStatusCancel extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Text("GST", style: TextStyle(fontSize: 16)),
+                              Text(
+                                "GST",
+                                style: TextStyle(
+                                    fontFamily: 'Serif', fontSize: 16),
+                              ),
                               SizedBox(width: 2),
                               Tooltip(
                                 message: 'Service Charge: 18%',
@@ -282,6 +298,7 @@ class UserStatusCancel extends StatelessWidget {
                           Text(
                             '\u20B9 180',
                             style: TextStyle(
+                              fontFamily: 'Serif',
                               fontSize: 16,
                               color: Colors.red,
                             ),
@@ -303,6 +320,7 @@ class UserStatusCancel extends StatelessWidget {
               const Text(
                 'Refund initiated:',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 16,
                   color: Colors.green,
                   fontWeight: FontWeight.bold,
@@ -313,6 +331,7 @@ class UserStatusCancel extends StatelessWidget {
                 child: Text(
                   'If you have paid any amount it will be returned to you in 5-7 working days.',
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 16,
                   ),
                 ),
@@ -333,12 +352,14 @@ class UserStatusCancel extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
+              fontFamily: 'Serif',
               fontSize: 16,
             ),
           ),
           Text(
             content,
             style: const TextStyle(
+              fontFamily: 'Serif',
               fontSize: 16,
             ),
           ),

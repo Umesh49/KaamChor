@@ -14,7 +14,10 @@ class Review extends StatelessWidget {
         leading: buildBackButton(context),
         title: const Text(
           "My Review",
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: Colors.white,
+            fontFamily: 'Serif',
+          ),
         ),
         centerTitle: true,
         backgroundColor: appBarColor,
@@ -60,7 +63,9 @@ class Review extends StatelessWidget {
                             child: Text(
                               "Cleaning Home",
                               style: TextStyle(
-                                  fontSize: 22, fontWeight: FontWeight.bold),
+                                  fontFamily: 'Serif',
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ),
                           RatingBar(
@@ -102,6 +107,7 @@ class Review extends StatelessWidget {
                       "Absolutely love my haircut! Skilled hands, great attention to detail, loved free massage provided. Highly recommended!",
                       style: TextStyle(
                         fontSize: 16,
+                        fontFamily: 'Serif',
                       ),
                     ),
                   ),

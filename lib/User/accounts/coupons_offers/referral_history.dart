@@ -46,6 +46,7 @@ class ReferralHistory extends StatelessWidget {
           friendName,
           style: const TextStyle(
             fontSize: 18,
+            fontFamily: 'Serif',
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -53,6 +54,7 @@ class ReferralHistory extends StatelessWidget {
           "Joined on: $joinedDate",
           style: const TextStyle(
             fontSize: 16,
+            fontFamily: 'Serif',
             color: Colors.grey,
           ),
         ),

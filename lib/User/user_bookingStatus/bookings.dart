@@ -125,6 +125,7 @@ Widget buildStatus() {
                   child: const Text(
                     "Pending",
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       fontSize: 17,
                       color: Colors.red,
                     ),
@@ -139,7 +140,11 @@ Widget buildStatus() {
                   padding: const EdgeInsets.all(5),
                   child: const Text(
                     "Package",
-                    style: TextStyle(fontSize: 17, color: Colors.tealAccent),
+                    style: TextStyle(
+                      fontSize: 17,
+                      color: Colors.tealAccent,
+                      fontFamily: 'Serif',
+                    ),
                   ),
                 ),
               ],
@@ -150,6 +155,7 @@ Widget buildStatus() {
                   "#2911",
                   style: TextStyle(
                     fontSize: 18,
+                    fontFamily: 'Serif',
                     color: Colors.teal,
                     fontWeight: FontWeight.bold,
                   ),
@@ -162,7 +168,11 @@ Widget buildStatus() {
           padding: EdgeInsets.symmetric(vertical: 2, horizontal: 5.0),
           child: Text(
             "Cleaning Home",
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              fontFamily: 'Serif',
+            ),
           ),
         ),
         Container(
@@ -170,6 +180,7 @@ Widget buildStatus() {
           child: const Text(
             "300.00 Rs",
             style: TextStyle(
+              fontFamily: 'Serif',
               fontSize: 18,
             ),
           ),
@@ -189,11 +200,13 @@ Widget buildRow(String title, String content) {
           title,
           style: const TextStyle(
             fontSize: 18,
+            fontFamily: 'Serif',
           ),
         ),
         Text(
           content,
           style: const TextStyle(
+            fontFamily: 'Serif',
             fontSize: 18,
           ),
         ),
@@ -242,7 +255,10 @@ class _CustomDropDownState extends State<CustomDropDown> {
             value: value,
             child: Text(
               value,
-              style: const TextStyle(fontSize: 18),
+              style: const TextStyle(
+                fontSize: 18,
+                fontFamily: 'Serif',
+              ),
             ),
           );
         }).toList(),

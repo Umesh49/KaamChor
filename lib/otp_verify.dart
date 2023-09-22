@@ -61,7 +61,8 @@ class _OTPState extends State<OTP> {
       appBar: AppBar(
         title: const Text(
           "OTP",
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(
+              fontFamily: 'Serif', fontSize: 18, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         leading: IconButton(
@@ -80,6 +81,7 @@ class _OTPState extends State<OTP> {
             const Text(
               "Verification Code",
               style: TextStyle(
+                fontFamily: 'Serif',
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
               ),
@@ -89,6 +91,7 @@ class _OTPState extends State<OTP> {
               "We have sent the code verification to \n +91 86918XXXXX",
               textAlign: TextAlign.center,
               style: TextStyle(
+                fontFamily: 'Serif',
                 color: Colors.black54,
                 fontSize: 16,
               ),
@@ -105,6 +108,7 @@ class _OTPState extends State<OTP> {
                   "Didn't receive code? Try again in ",
                   textAlign: TextAlign.center,
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 15,
                     color: Colors.black54,
                   ),
@@ -113,6 +117,7 @@ class _OTPState extends State<OTP> {
                   _isResendEnabled ? "0 s" : " $_timerCount s",
                   textAlign: TextAlign.center,
                   style: const TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 15,
                     color: Color(0xFF001FFF),
                   ),
@@ -141,7 +146,8 @@ class _OTPState extends State<OTP> {
                 ),
                 child: Text(
                   _isResendEnabled ? "Resend" : "Resend ($_timerCount)",
-                  style: const TextStyle(fontSize: 16, height: 3.5),
+                  style: const TextStyle(
+                      fontFamily: 'Serif', fontSize: 16, height: 3.5),
                 ),
               ),
             ),
@@ -161,7 +167,8 @@ class _OTPState extends State<OTP> {
                 ),
                 child: const Text(
                   "Submit",
-                  style: TextStyle(fontSize: 16, height: 3.5),
+                  style:
+                      TextStyle(fontFamily: 'Serif', fontSize: 16, height: 3.5),
                 ),
               ),
             ),
@@ -188,6 +195,7 @@ class OTPTextField extends StatelessWidget {
         ),
         child: TextFormField(
           style: const TextStyle(
+            fontFamily: 'Serif',
             fontSize: 24,
           ),
           decoration: const InputDecoration(

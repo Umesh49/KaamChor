@@ -232,6 +232,7 @@ class _EditProfileState extends State<EditProfile> {
                   'Save Changes',
                   style: TextStyle(
                     fontSize: 16.0,
+                    fontFamily: 'Serif',
                   ),
                 ),
               ),
@@ -269,6 +270,7 @@ Widget buildProfilePicture() {
             style: TextStyle(
               color: changeProfileTextColor,
               fontWeight: FontWeight.bold,
+              fontFamily: 'Serif',
             ),
           ),
         ),

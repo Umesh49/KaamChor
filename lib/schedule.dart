@@ -19,7 +19,8 @@ class _SchedulePageState extends State<SchedulePage> {
       appBar: AppBar(
         title: const Text(
           "Schedule Service",
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(
+              fontFamily: 'Serif', fontSize: 18, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         leading: IconButton(
@@ -60,6 +61,7 @@ class _SchedulePageState extends State<SchedulePage> {
         title,
         textAlign: TextAlign.center,
         style: TextStyle(
+          fontFamily: 'Serif',
           fontSize: fontSize,
         ),
       ),
@@ -97,6 +99,7 @@ class _SchedulePageState extends State<SchedulePage> {
                   Text(
                     dateText,
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       color: isSelected ? Colors.teal[400] : Colors.black,
                       fontWeight:
                           isSelected ? FontWeight.bold : FontWeight.normal,
@@ -105,6 +108,7 @@ class _SchedulePageState extends State<SchedulePage> {
                   Text(
                     monthText,
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       color: isSelected ? Colors.teal[400] : Colors.black,
                       fontWeight:
                           isSelected ? FontWeight.bold : FontWeight.normal,
@@ -113,6 +117,7 @@ class _SchedulePageState extends State<SchedulePage> {
                   Text(
                     dayText,
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       color: isSelected ? Colors.teal[400] : Colors.black,
                       fontWeight:
                           isSelected ? FontWeight.bold : FontWeight.normal,
@@ -159,6 +164,7 @@ class _SchedulePageState extends State<SchedulePage> {
                   timeSlot,
                   textAlign: TextAlign.center,
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     color: isSelected ? Colors.teal[400] : Colors.black54,
                     fontWeight: FontWeight.bold,
                   ),
@@ -184,6 +190,7 @@ class _SchedulePageState extends State<SchedulePage> {
               Text(
                 'Total',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                   fontSize: 20,
                 ),
@@ -191,6 +198,7 @@ class _SchedulePageState extends State<SchedulePage> {
               Text(
                 '100 Rs',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 17,
                 ),
               ),
@@ -213,6 +221,7 @@ class _SchedulePageState extends State<SchedulePage> {
                   child: Text(
                     "Checkout",
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                       color: Colors.white,

@@ -17,7 +17,10 @@ class EarningList extends StatelessWidget {
         ),
         title: const Text(
           "Earning List",
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: Colors.white,
+            fontFamily: 'Serif',
+          ),
         ),
         backgroundColor: Colors.teal,
       ),
@@ -84,7 +87,10 @@ class BuildRow extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-                fontSize: 18, color: Colors.grey), // Grey text color
+              fontSize: 18,
+              color: Colors.grey,
+              fontFamily: 'Serif',
+            ),
           ),
           Row(
             children: [
@@ -93,6 +99,7 @@ class BuildRow extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 18,
                   color: Colors.teal,
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -128,7 +135,8 @@ class PaymentData extends StatelessWidget {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: Colors.white, // Grey text color
+              color: Colors.white,
+              fontFamily: 'Serif',
             ),
           ),
           Text(
@@ -137,6 +145,7 @@ class PaymentData extends StatelessWidget {
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: Colors.teal,
+              fontFamily: 'Serif',
             ),
           ),
         ],

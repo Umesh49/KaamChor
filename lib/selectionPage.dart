@@ -25,6 +25,7 @@ class _SelectionPageState extends State<SelectionPage> {
             const Text(
               "Welcome!",
               style: TextStyle(
+                fontFamily: 'Serif',
                 fontSize: 36,
                 fontWeight: FontWeight.bold,
               ),
@@ -33,6 +34,7 @@ class _SelectionPageState extends State<SelectionPage> {
             Text(
               "Are you in search of employment opportunities or seeking specific services?",
               style: TextStyle(
+                fontFamily: 'Serif',
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.grey[700],
@@ -43,6 +45,7 @@ class _SelectionPageState extends State<SelectionPage> {
             Text(
               'Select your role',
               style: TextStyle(
+                fontFamily: 'Serif',
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: Colors.grey[700],
@@ -95,6 +98,7 @@ class _SelectionPageState extends State<SelectionPage> {
                 minimumSize: const Size(200, 60),
                 shape: const StadiumBorder(),
                 textStyle: const TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -138,6 +142,7 @@ class _SelectionPageState extends State<SelectionPage> {
           Text(
             label,
             style: const TextStyle(
+              fontFamily: 'Serif',
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),

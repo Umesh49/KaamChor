@@ -30,6 +30,7 @@ class InviteFriends extends StatelessWidget {
                   "Help your friends know about KaamChor and lead them on their KaamChor journey together. Become KaamChor!",
                   textAlign: TextAlign.center,
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 22,
                     color: Colors.teal,
                   ),
@@ -53,6 +54,7 @@ class InviteFriends extends StatelessWidget {
                       child: Text(
                         "Share",
                         style: TextStyle(
+                          fontFamily: 'Serif',
                           fontSize: 18,
                           color: Colors.white,
                         ),

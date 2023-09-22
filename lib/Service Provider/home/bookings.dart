@@ -135,6 +135,7 @@ Widget buildStatus() {
                     style: TextStyle(
                       fontSize: 17,
                       color: Colors.red,
+                      fontFamily: 'Serif',
                     ),
                   ),
                 ),
@@ -147,7 +148,11 @@ Widget buildStatus() {
                   padding: const EdgeInsets.all(5),
                   child: const Text(
                     "Package",
-                    style: TextStyle(fontSize: 17, color: Colors.tealAccent),
+                    style: TextStyle(
+                      fontSize: 17,
+                      color: Colors.tealAccent,
+                      fontFamily: 'Serif',
+                    ),
                   ),
                 ),
               ],

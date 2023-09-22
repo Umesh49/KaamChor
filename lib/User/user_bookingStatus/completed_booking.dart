@@ -65,6 +65,7 @@ class StatusCompleted extends StatelessWidget {
         title: const Text(
           'Completed',
           style: TextStyle(
+            fontFamily: 'Serif',
             color: Colors.white,
           ),
         ),
@@ -74,7 +75,7 @@ class StatusCompleted extends StatelessWidget {
             onPressed: () {},
             child: const Text(
               'Check Status',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(fontFamily: 'Serif', color: Colors.white),
             ),
           ),
         ],
@@ -91,6 +92,7 @@ class StatusCompleted extends StatelessWidget {
                   const Text(
                     'Booking ID:',
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -98,6 +100,7 @@ class StatusCompleted extends StatelessWidget {
                   Text(
                     completionData.bookingId,
                     style: const TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -116,6 +119,7 @@ class StatusCompleted extends StatelessWidget {
                         Text(
                           completionData.serviceName,
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
                           ),
@@ -124,12 +128,14 @@ class StatusCompleted extends StatelessWidget {
                         Text(
                           'Date: ${_extractDate(completionData.dateTime)}',
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontSize: 16,
                           ),
                         ),
                         Text(
                           'Time: ${_extractTime(completionData.dateTime)}',
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontSize: 16,
                           ),
                         ),
@@ -155,6 +161,7 @@ class StatusCompleted extends StatelessWidget {
               const Text(
                 'About Service Provider',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                   color: Colors.teal,
                   fontSize: 18,
@@ -184,6 +191,7 @@ class StatusCompleted extends StatelessWidget {
                             const Text(
                               'Provider Name:',
                               style: TextStyle(
+                                fontFamily: 'Serif',
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
                               ),
@@ -194,6 +202,7 @@ class StatusCompleted extends StatelessWidget {
                             Text(
                               completionData.serviceProviderName,
                               style: const TextStyle(
+                                fontFamily: 'Serif',
                                 fontSize: 16,
                               ),
                             ),
@@ -207,6 +216,7 @@ class StatusCompleted extends StatelessWidget {
                             Text(
                               completionData.serviceProviderEmail,
                               style: const TextStyle(
+                                fontFamily: 'Serif',
                                 fontSize: 16,
                               ),
                             ),
@@ -220,6 +230,7 @@ class StatusCompleted extends StatelessWidget {
                             Text(
                               completionData.serviceProviderPhone,
                               style: const TextStyle(
+                                fontFamily: 'Serif',
                                 fontSize: 16,
                               ),
                             ),
@@ -234,6 +245,7 @@ class StatusCompleted extends StatelessWidget {
               const Text(
                 'Price Detail',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                   color: Colors.teal,
                   fontSize: 18,
@@ -262,7 +274,9 @@ class StatusCompleted extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Text("GST", style: TextStyle(fontSize: 16)),
+                              Text("GST",
+                                  style: TextStyle(
+                                      fontFamily: 'Serif', fontSize: 16)),
                               SizedBox(width: 2),
                               Tooltip(
                                 message: 'Service Charge: 18%',
@@ -276,6 +290,7 @@ class StatusCompleted extends StatelessWidget {
                           Text(
                             '\u20B9 180',
                             style: TextStyle(
+                              fontFamily: 'Serif',
                               fontSize: 16,
                               color: Colors.red,
                             ),
@@ -309,12 +324,14 @@ class StatusCompleted extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
+              fontFamily: 'Serif',
               fontSize: 16,
             ),
           ),
           Text(
             content,
             style: const TextStyle(
+              fontFamily: 'Serif',
               fontSize: 16,
             ),
           ),

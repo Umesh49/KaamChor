@@ -48,12 +48,14 @@ class _EarnRewardsState extends State<EarnRewards> {
                 style: TextStyle(
                   fontSize: 20,
                   color: Colors.black,
+                  fontFamily: 'Serif',
                 ),
               ),
               const SizedBox(height: 20),
               Text(
                 "Earned Rewards: $rewardsPoints points",
                 style: const TextStyle(
+                  fontFamily: 'Serif',
                   fontSize: 18,
                   color: Colors.black,
                 ),

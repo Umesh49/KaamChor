@@ -113,7 +113,10 @@ class _CashBalanceState extends State<CashBalance> {
                       ),
                       child: Text(
                         DateFormat('dd MMM').format(dates[index]),
-                        style: const TextStyle(color: Colors.white),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontFamily: 'Serif',
+                        ),
                       ),
                     ),
                   );

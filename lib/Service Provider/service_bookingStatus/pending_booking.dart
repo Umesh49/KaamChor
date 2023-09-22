@@ -66,7 +66,7 @@ class StatusPending extends StatelessWidget {
             onPressed: () {},
             child: const Text(
               'Check Status',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(fontFamily: 'Serif', color: Colors.white),
             ),
           ),
         ],
@@ -83,6 +83,7 @@ class StatusPending extends StatelessWidget {
                   const Text(
                     'Booking ID:',
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -90,6 +91,7 @@ class StatusPending extends StatelessWidget {
                   Text(
                     pendingData.bookingId,
                     style: const TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -110,6 +112,7 @@ class StatusPending extends StatelessWidget {
                         Text(
                           pendingData.serviceName,
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
                           ),
@@ -118,12 +121,14 @@ class StatusPending extends StatelessWidget {
                         Text(
                           'Date: ${_extractDate(pendingData.dateTime)}',
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontSize: 16,
                           ),
                         ),
                         Text(
                           'Time: ${_extractTime(pendingData.dateTime)}',
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontSize: 16,
                           ),
                         ),
@@ -153,6 +158,7 @@ class StatusPending extends StatelessWidget {
                   const Text(
                     'About Customer',
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       color: Colors.teal,
                       fontSize: 18,
@@ -195,6 +201,7 @@ class StatusPending extends StatelessWidget {
                                 const Text(
                                   'Customer Name:',
                                   style: TextStyle(
+                                    fontFamily: 'Serif',
                                     fontWeight: FontWeight.bold,
                                     fontSize: 16,
                                   ),
@@ -205,6 +212,7 @@ class StatusPending extends StatelessWidget {
                                 Text(
                                   pendingData.customerName,
                                   style: const TextStyle(
+                                    fontFamily: 'Serif',
                                     fontSize: 16,
                                   ),
                                 ),
@@ -218,6 +226,7 @@ class StatusPending extends StatelessWidget {
                                 Text(
                                   pendingData.customerEmail,
                                   style: const TextStyle(
+                                    fontFamily: 'Serif',
                                     fontSize: 16,
                                   ),
                                 ),
@@ -231,6 +240,7 @@ class StatusPending extends StatelessWidget {
                                 Text(
                                   pendingData.customerPhone,
                                   style: const TextStyle(
+                                    fontFamily: 'Serif',
                                     fontSize: 16,
                                   ),
                                 ),
@@ -248,6 +258,7 @@ class StatusPending extends StatelessWidget {
               const Text(
                 'Price Detail',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                   color: Colors.teal,
                   fontSize: 18,
@@ -276,7 +287,9 @@ class StatusPending extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Text("GST", style: TextStyle(fontSize: 16)),
+                              Text("GST",
+                                  style: TextStyle(
+                                      fontFamily: 'Serif', fontSize: 16)),
                               SizedBox(width: 2),
                               Tooltip(
                                 message: 'Service Charge: 18%',
@@ -290,6 +303,7 @@ class StatusPending extends StatelessWidget {
                           Text(
                             '\u20B9 180',
                             style: TextStyle(
+                              fontFamily: 'Serif',
                               fontSize: 16,
                               color: Colors.red,
                             ),
@@ -312,6 +326,7 @@ class StatusPending extends StatelessWidget {
               const Text(
                 'Payment Status',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                   color: Colors.green,
                   fontSize: 18,
@@ -322,6 +337,7 @@ class StatusPending extends StatelessWidget {
                 child: Text(
                   'Payment is done in advance by the customer.',
                   style: TextStyle(
+                    fontFamily: 'Serif',
                     fontSize: 16,
                   ),
                 ),
@@ -342,12 +358,14 @@ class StatusPending extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
+              fontFamily: 'Serif',
               fontSize: 16,
             ),
           ),
           Text(
             content,
             style: const TextStyle(
+              fontFamily: 'Serif',
               fontSize: 16,
             ),
           ),

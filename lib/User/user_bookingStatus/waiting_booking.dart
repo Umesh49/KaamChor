@@ -74,6 +74,7 @@ class UserStatusWait extends StatelessWidget {
         title: const Text(
           'Pending',
           style: TextStyle(
+            fontFamily: 'Serif',
             color: Colors.white,
           ),
         ),
@@ -83,7 +84,7 @@ class UserStatusWait extends StatelessWidget {
             onPressed: () {},
             child: const Text(
               'Check Status',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(fontFamily: 'Serif', color: Colors.white),
             ),
           ),
         ],
@@ -100,6 +101,7 @@ class UserStatusWait extends StatelessWidget {
                   const Text(
                     'Booking ID:',
                     style: TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -107,6 +109,7 @@ class UserStatusWait extends StatelessWidget {
                   Text(
                     pendingData.bookingId,
                     style: const TextStyle(
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -127,6 +130,7 @@ class UserStatusWait extends StatelessWidget {
                         Text(
                           pendingData.serviceName,
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
                           ),
@@ -135,12 +139,14 @@ class UserStatusWait extends StatelessWidget {
                         Text(
                           'Date: ${_extractDate(pendingData.dateTime)}',
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontSize: 16,
                           ),
                         ),
                         Text(
                           'Time: ${_extractTime(pendingData.dateTime)}',
                           style: const TextStyle(
+                            fontFamily: 'Serif',
                             fontSize: 16,
                           ),
                         ),
@@ -172,6 +178,7 @@ class UserStatusWait extends StatelessWidget {
                       const Text(
                         'About Service Provider',
                         style: TextStyle(
+                          fontFamily: 'Serif',
                           fontWeight: FontWeight.bold,
                           color: Colors.teal,
                           fontSize: 18,
@@ -196,6 +203,7 @@ class UserStatusWait extends StatelessWidget {
                           child: const Text(
                             "Call",
                             style: TextStyle(
+                              fontFamily: 'Serif',
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
@@ -231,6 +239,7 @@ class UserStatusWait extends StatelessWidget {
                                     const Text(
                                       'Provider Name:',
                                       style: TextStyle(
+                                        fontFamily: 'Serif',
                                         fontWeight: FontWeight.bold,
                                         fontSize: 16,
                                       ),
@@ -241,6 +250,7 @@ class UserStatusWait extends StatelessWidget {
                                     Text(
                                       pendingData.serviceProviderName,
                                       style: const TextStyle(
+                                        fontFamily: 'Serif',
                                         fontSize: 16,
                                       ),
                                     ),
@@ -254,6 +264,7 @@ class UserStatusWait extends StatelessWidget {
                                     Text(
                                       pendingData.serviceProviderEmail,
                                       style: const TextStyle(
+                                        fontFamily: 'Serif',
                                         fontSize: 16,
                                       ),
                                     ),
@@ -267,6 +278,7 @@ class UserStatusWait extends StatelessWidget {
                                     Text(
                                       pendingData.serviceProviderPhone,
                                       style: const TextStyle(
+                                        fontFamily: 'Serif',
                                         fontSize: 16,
                                       ),
                                     ),
@@ -286,6 +298,7 @@ class UserStatusWait extends StatelessWidget {
               const Text(
                 'Price Detail',
                 style: TextStyle(
+                  fontFamily: 'Serif',
                   fontWeight: FontWeight.bold,
                   color: Colors.teal,
                   fontSize: 18,
@@ -314,7 +327,9 @@ class UserStatusWait extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Text("GST", style: TextStyle(fontSize: 16)),
+                              Text("GST",
+                                  style: TextStyle(
+                                      fontFamily: 'Serif', fontSize: 16)),
                               SizedBox(width: 2),
                               Tooltip(
                                 message: 'Service Charge: 18%',
@@ -328,6 +343,7 @@ class UserStatusWait extends StatelessWidget {
                           Text(
                             '\u20B9 180',
                             style: TextStyle(
+                              fontFamily: 'Serif',
                               fontSize: 16,
                               color: Colors.red,
                             ),
@@ -362,12 +378,14 @@ Widget twoText(String title, String content) {
         Text(
           title,
           style: const TextStyle(
+            fontFamily: 'Serif',
             fontSize: 18,
           ),
         ),
         Text(
           content,
           style: const TextStyle(
+            fontFamily: 'Serif',
             fontSize: 18,
           ),
         ),
