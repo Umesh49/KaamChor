@@ -35,6 +35,7 @@ flutter:
     - assets/splashscreen/Intro.mp4
     - assets/template/
     - assets/vector/
+    - assets/coupons/
 
 
 flutter_icons:
