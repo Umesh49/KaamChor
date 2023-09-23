@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SelectionPage extends StatefulWidget {
   const SelectionPage({super.key});
@@ -58,23 +59,25 @@ class _SelectionPageState extends State<SelectionPage> {
                 buildRoleButton(
                   icon: Icons.work,
                   label: 'Job Seeker',
-                  color: userType == 'jobSeeker' ? jobSeekerColor : Colors.grey,
+                  color: Provider.of<UserTypeProvider>(context).userType ==
+                          'jobSeeker'
+                      ? jobSeekerColor
+                      : Colors.grey,
                   onPressed: () {
-                    setState(() {
-                      userType = 'jobSeeker';
-                    });
+                    Provider.of<UserTypeProvider>(context, listen: false)
+                        .setUserType('jobSeeker');
                   },
                 ),
                 buildRoleButton(
                   icon: Icons.business,
                   label: 'Service Seeker',
-                  color: userType == 'serviceSeeker'
+                  color: Provider.of<UserTypeProvider>(context).userType ==
+                          'serviceSeeker'
                       ? serviceSeekerColor
                       : Colors.grey,
                   onPressed: () {
-                    setState(() {
-                      userType = 'serviceSeeker';
-                    });
+                    Provider.of<UserTypeProvider>(context, listen: false)
+                        .setUserType('serviceSeeker');
                   },
                 ),
               ],
@@ -82,15 +85,10 @@ class _SelectionPageState extends State<SelectionPage> {
             const SizedBox(height: 40),
             ElevatedButton(
               onPressed: () {
-                if (userType.isNotEmpty) {
-                  Navigator.pushNamed(
-                    context,
-                    '/userRegister',
-                    arguments: {
-                      'userType': userType,
-                    },
-                  );
-                }
+                Navigator.pushReplacementNamed(
+                  context,
+                  '/userLogin',
+                );
               },
               style: ElevatedButton.styleFrom(
                 foregroundColor: Colors.white,
@@ -150,5 +148,14 @@ class _SelectionPageState extends State<SelectionPage> {
         ],
       ),
     );
+  }
+}
+
+class UserTypeProvider extends ChangeNotifier {
+  String userType = '';
+
+  void setUserType(String type) {
+    userType = type;
+    notifyListeners();
   }
 }
