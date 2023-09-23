@@ -16,6 +16,7 @@ import 'package:kaamchor/User/user_login.dart';
 import 'package:kaamchor/User/user_navBar.dart';
 import 'package:kaamchor/User/user_register.dart';
 import 'package:kaamchor/change_pass.dart';
+import 'package:kaamchor/schedule.dart';
 import 'package:kaamchor/selectionPage.dart';
 import 'package:kaamchor/splash_screen.dart';
 import 'package:kaamchor/start_page.dart';
@@ -110,6 +111,8 @@ class RouteGenerator {
         return UserBooking();
       case '/taxesPage':
         return TaxesPage();
+      case '/schedulePage':
+        return SchedulePage();
       default:
         return _errorPage(routeName);
     }
