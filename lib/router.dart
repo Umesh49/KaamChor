@@ -13,9 +13,7 @@ import 'package:kaamchor/Service%20Provider/home/notification.dart';
 import 'package:kaamchor/User/accounts/user_profile.dart';
 import 'package:kaamchor/User/checkout.dart';
 import 'package:kaamchor/User/user_bookingStatus/bookings.dart';
-import 'package:kaamchor/User/user_login.dart';
 import 'package:kaamchor/User/user_navBar.dart';
-import 'package:kaamchor/User/user_register.dart';
 import 'package:kaamchor/change_pass.dart';
 import 'package:kaamchor/schedule.dart';
 import 'package:kaamchor/selectionPage.dart';
@@ -33,6 +31,8 @@ import 'User/accounts/coupons_offers/invite_friends.dart';
 import 'User/accounts/coupons_offers/refer_earn.dart';
 import 'User/accounts/coupons_offers/referral_history.dart';
 import 'User/coupon_offer.dart';
+import 'login_regis/login.dart';
+import 'login_regis/register.dart';
 import 'otp_verify.dart';
 
 class RouteGenerator {
@@ -51,9 +51,9 @@ class RouteGenerator {
       case '/startPage':
         return StartPage();
       case '/userRegister':
-        return UserRegister();
+        return RegistrationPage();
       case '/userLogin':
-        return const UserLogin();
+        return const LoginPage();
       case '/accountPage':
         return UserProfile();
       case '/todaysEarning':
