@@ -11,6 +11,7 @@ import 'package:kaamchor/Service%20Provider/home/history.dart';
 import 'package:kaamchor/Service%20Provider/home/homepage.dart';
 import 'package:kaamchor/Service%20Provider/home/notification.dart';
 import 'package:kaamchor/User/accounts/user_profile.dart';
+import 'package:kaamchor/User/checkout.dart';
 import 'package:kaamchor/User/user_bookingStatus/bookings.dart';
 import 'package:kaamchor/User/user_login.dart';
 import 'package:kaamchor/User/user_navBar.dart';
@@ -113,6 +114,8 @@ class RouteGenerator {
         return TaxesPage();
       case '/schedulePage':
         return SchedulePage();
+      case '/checkOutPage':
+        return CheckoutPage();
       default:
         return _errorPage(routeName);
     }

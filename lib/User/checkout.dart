@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/User/payment.dart';
 
 import '../constant/appbar.dart';
 import '../constant/color.dart';
@@ -9,6 +10,12 @@ class CheckoutPage extends StatefulWidget {
   @override
   State<CheckoutPage> createState() => _CheckoutPageState();
 }
+
+TotalPayment payment = TotalPayment(
+  amount: 282,
+);
+
+RazorPayment razorPayment = RazorPayment();
 
 class _CheckoutPageState extends State<CheckoutPage> {
   @override
@@ -317,7 +324,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
           ),
           const Spacer(),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              razorPayment.openCheckout(context, payment);
+            },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.transparent,
               elevation: 0,
@@ -410,6 +419,7 @@ class _PromoLogicState extends State<PromoLogic> {
                   ' Promo code $appliedText has been successfully applied',
                   style: const TextStyle(
                     fontSize: 14,
+                    fontFamily: 'Serif',
                     fontStyle: FontStyle.italic,
                     color: Colors.red,
                   ),
@@ -452,6 +462,7 @@ class _PromoLogicState extends State<PromoLogic> {
                     "Apply",
                     style: TextStyle(
                       fontSize: 18,
+                      fontFamily: 'Serif',
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -472,6 +483,8 @@ class _PromoLogicState extends State<PromoLogic> {
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     color: Colors.blue,
+                    fontFamily: 'Serif',
+                    fontSize: 16,
                   ),
                 ),
               ),
