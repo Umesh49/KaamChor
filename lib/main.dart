@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:kaamchor/router.dart';
+import 'package:kaamchor/selectionPage.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => UserTypeProvider(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -13,17 +20,14 @@ class MyApp extends StatelessWidget {
       title: 'KaamChor',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSwatch().copyWith(
-          secondary: const Color.fromRGBO(80, 88, 108, 0),
-        ),
         textTheme: const TextTheme(
-          bodyMedium: TextStyle(
-            color: Color.fromRGBO(220, 226, 240, 0),
+          bodyLarge: TextStyle(
+            color: Colors.black87,
           ),
         ),
         useMaterial3: true,
       ),
-      initialRoute: "/startPage",
+      initialRoute: "/splashScreen",
       onGenerateRoute: RouteGenerator.generateRoute,
     );
   }
