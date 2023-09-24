@@ -1,16 +1,23 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:kaamchor/constant/body.dart';
 import 'package:kaamchor/constant/color.dart';
+import 'package:provider/provider.dart';
 
-class UserLogin extends StatefulWidget {
-  const UserLogin({super.key});
+import '../api/login.dart';
+import '../selectionPage.dart';
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
 
   @override
-  State<UserLogin> createState() => _UserLoginState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
-class _UserLoginState extends State<UserLogin> {
+enum UserType { jobSeeker, serviceSeeker }
+
+class _LoginPageState extends State<LoginPage> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool isPasswordVisible = false;
@@ -20,6 +27,42 @@ class _UserLoginState extends State<UserLogin> {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
+  }
+
+  Future<void> login(BuildContext context) async {
+    final loginService = LoginService();
+    final userType =
+        Provider.of<UserTypeProvider>(context, listen: false).userType;
+    final email = emailController.text;
+    final password = passwordController.text;
+
+    try {
+      if (email.isEmpty || password.isEmpty) {
+        throw ('Please fill in both email and password fields.');
+      }
+      final response = await loginService.loginUser(userType, email, password);
+      if (response == 'Login successful') {
+        final routeName =
+            userType == UserType.jobSeeker ? '/userNavBar' : '/serviceNavBar';
+        Navigator.pushReplacementNamed(context, routeName);
+      } else {
+        throw (response);
+      }
+    } catch (error) {
+      String errorMessage = 'An error occurred';
+
+      if (error is String) {
+        errorMessage = error;
+      } else if (error is PlatformException) {
+        errorMessage = 'Platform Error: ${error.message}';
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(errorMessage),
+        ),
+      );
+    }
   }
 
   @override
@@ -51,7 +94,7 @@ class _UserLoginState extends State<UserLogin> {
               topLeft: Radius.circular(50.0),
               topRight: Radius.circular(50.0),
             ),
-            color: Colors.white60,
+            color: Colors.white10,
           ),
           child: Padding(
             padding: const EdgeInsets.all(20),
@@ -135,8 +178,8 @@ class _UserLoginState extends State<UserLogin> {
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, '/userHomePage');
+                    onPressed: () async {
+                      await login(context);
                     },
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
@@ -171,10 +214,11 @@ class _UserLoginState extends State<UserLogin> {
                           text: "Create account",
                           style: urlTextStyle,
                           recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              Navigator.pushNamed(context, '/userRegister');
+                            ..onTap = () async {
+                              Navigator.of(context)
+                                  .pushReplacementNamed('/userRegister');
                             },
-                        ),
+                        )
                       ],
                     ),
                   ),

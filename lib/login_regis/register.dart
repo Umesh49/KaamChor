@@ -1,18 +1,21 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../api/register.dart';
 import '../constant/appbar.dart';
 import '../constant/body.dart';
 import '../constant/color.dart';
+import '../selectionPage.dart';
 
-class UserRegister extends StatefulWidget {
-  const UserRegister({Key? key}) : super(key: key);
+class RegistrationPage extends StatefulWidget {
+  const RegistrationPage({Key? key}) : super(key: key);
 
   @override
-  State<UserRegister> createState() => _UserRegisterState();
+  State<RegistrationPage> createState() => _RegistrationPageState();
 }
 
-class _UserRegisterState extends State<UserRegister> {
+class _RegistrationPageState extends State<RegistrationPage> {
   final TextEditingController fullNameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController phoneNumberController = TextEditingController();
@@ -26,10 +29,6 @@ class _UserRegisterState extends State<UserRegister> {
   String? passwordError;
   String? confirmPasswordError;
 
-  void _sendToLogin(BuildContext context) {
-    Navigator.of(context).pushNamed('/userLogin');
-  }
-
   @override
   void dispose() {
     fullNameController.dispose();
@@ -40,12 +39,24 @@ class _UserRegisterState extends State<UserRegister> {
     super.dispose();
   }
 
+  Future<void> register(BuildContext context) async {
+    final fullName = fullNameController.text;
+    final email = emailController.text;
+    final phoneNumber = phoneNumberController.text;
+    final password = passwordController.text;
+    final userType =
+        Provider.of<UserTypeProvider>(context, listen: false).userType;
+    final registrationService = RegistrationService();
+    await registrationService.registerUser(
+        userType, fullName, email, phoneNumber, password);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
         backgroundColor: bgColor,
-        leading: buildBackButton(context),
         title: Text(
           "Create Account",
           style: appBarTextStyle,
@@ -65,7 +76,7 @@ class _UserRegisterState extends State<UserRegister> {
             ),
             GestureDetector(
               onTap: () {
-                Navigator.of(context).pushNamed('/userLogin');
+                Navigator.of(context).pushReplacementNamed('/userLogin');
               },
               child: const Text(
                 "Sign in",
@@ -201,9 +212,10 @@ class _UserRegisterState extends State<UserRegister> {
         borderRadius: BorderRadius.circular(30),
       ),
       child: ElevatedButton(
-        onPressed: () {
+        onPressed: () async {
           if (validateInputs(context)) {
-            _sendToLogin(context);
+            register(context);
+            Navigator.of(context).pushReplacementNamed('/userLogin');
           }
         },
         style: ElevatedButton.styleFrom(
@@ -268,6 +280,7 @@ class _UserRegisterState extends State<UserRegister> {
                   border: InputBorder.none,
                   hintText: hintText,
                   hintStyle: const TextStyle(
+                    fontFamily: 'Serif',
                     color: Colors.black54,
                   ),
                 ),
