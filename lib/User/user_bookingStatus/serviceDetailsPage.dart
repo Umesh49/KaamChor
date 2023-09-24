@@ -377,6 +377,7 @@ class ReviewCard extends StatelessWidget {
                   RatingGenerator(
                     rating: double.parse(rating),
                     size: 24,
+                    star: Colors.amber,
                   ),
                 ],
               ),

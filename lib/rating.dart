@@ -156,12 +156,13 @@ class RatingGenerator extends StatelessWidget {
   final double rating;
   final double size;
   final int starCount;
-
+  final Color star;
   const RatingGenerator({
     super.key,
     required this.rating,
     this.size = 24.0,
     this.starCount = 5,
+    required this.star,
   });
 
   @override
@@ -175,7 +176,7 @@ class RatingGenerator extends StatelessWidget {
               ? Icons.star
               : (index - rating < 0.5 ? Icons.star_half : Icons.star_border),
           size: size,
-          color: Colors.amber,
+          color: star,
         ),
       ),
     );

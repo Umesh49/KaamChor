@@ -23,8 +23,7 @@ class CategoryPage extends StatelessWidget {
         shrinkWrap: true,
         padding: const EdgeInsets.all(16.0),
         children: const [
-          CategoryItemWidget(
-              title: 'AC Repair', imageAsset: 'assets/icons/ac.png'),
+          CategoryItemWidget(title: 'AC', imageAsset: 'assets/icons/ac.png'),
           CategoryItemWidget(
               title: 'Carpenter', imageAsset: 'assets/icons/carpenter.png'),
           CategoryItemWidget(

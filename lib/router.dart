@@ -13,6 +13,7 @@ import 'package:kaamchor/Service%20Provider/home/notification.dart';
 import 'package:kaamchor/User/accounts/user_profile.dart';
 import 'package:kaamchor/User/checkout.dart';
 import 'package:kaamchor/User/user_bookingStatus/bookings.dart';
+import 'package:kaamchor/User/user_bookingStatus/serviceDetailsPage.dart';
 import 'package:kaamchor/User/user_navBar.dart';
 import 'package:kaamchor/change_pass.dart';
 import 'package:kaamchor/schedule.dart';
@@ -53,7 +54,7 @@ class RouteGenerator {
       case '/userRegister':
         return RegistrationPage();
       case '/userLogin':
-        return const LoginPage();
+        return LoginPage();
       case '/accountPage':
         return UserProfile();
       case '/todaysEarning':
@@ -114,6 +115,8 @@ class RouteGenerator {
         return TaxesPage();
       case '/schedulePage':
         return SchedulePage();
+      case '/serviceDetails':
+        return ServiceDetailsPage();
       case '/checkOutPage':
         return CheckoutPage();
       default:
