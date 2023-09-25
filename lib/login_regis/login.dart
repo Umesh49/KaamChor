@@ -1,10 +1,12 @@
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:kaamchor/constant/body.dart';
 import 'package:kaamchor/constant/color.dart';
 import 'package:provider/provider.dart';
 
+import '../Service Provider/navigationbar.dart';
+import '../User/user_navBar.dart';
 import '../api/login.dart';
 import '../selectionPage.dart';
 
@@ -14,8 +16,6 @@ class LoginPage extends StatefulWidget {
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
-
-enum UserType { jobSeeker, serviceSeeker }
 
 class _LoginPageState extends State<LoginPage> {
   final TextEditingController emailController = TextEditingController();
@@ -31,38 +31,69 @@ class _LoginPageState extends State<LoginPage> {
 
   Future<void> login(BuildContext context) async {
     final loginService = LoginService();
-    final userType =
-        Provider.of<UserTypeProvider>(context, listen: false).userType;
     final email = emailController.text;
     final password = passwordController.text;
+    UserTypeProvider userTypeProvider =
+        Provider.of<UserTypeProvider>(context, listen: false);
+    String userType = userTypeProvider.userType;
 
     try {
-      if (email.isEmpty || password.isEmpty) {
-        throw ('Please fill in both email and password fields.');
-      }
-      final response = await loginService.loginUser(userType, email, password);
-      if (response == 'Login successful') {
-        final routeName =
-            userType == UserType.jobSeeker ? '/userNavBar' : '/serviceNavBar';
-        Navigator.pushReplacementNamed(context, routeName);
+      final response =
+          await loginService.loginUser(userType.toString(), email, password);
+      print("The reponse message is: +$response");
+      if (response['message'] == 'Login successful') {
+        final userUuid = response['user_uuid'];
+
+        Widget destinationScreen;
+        if (userType == "jobSeeker") {
+          destinationScreen = ServiceNavBar(
+            userUuid: userUuid,
+            userType: userType,
+          );
+        } else if (userType == "serviceSeeker") {
+          destinationScreen = UserNavBar(
+            userUuid: userUuid,
+            userType: userType,
+          );
+        } else {
+          throw 'Invalid userType';
+        }
+
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => destinationScreen),
+        );
       } else {
-        throw (response);
+        throw response['message'];
       }
     } catch (error) {
-      String errorMessage = 'An error occurred';
-
-      if (error is String) {
-        errorMessage = error;
-      } else if (error is PlatformException) {
-        errorMessage = 'Platform Error: ${error.message}';
-      }
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(errorMessage),
-        ),
+      _showSnackBar(
+        title: 'Invalid Credentials',
+        message: 'The email or password you entered is incorrect.',
+        backgroundColor: Colors.red,
+        contentType: ContentType.failure,
       );
     }
+  }
+
+  Future<void> handleLogin(BuildContext context) async {
+    final isValid = _validateInputs(context);
+    if (isValid) {
+      await login(context);
+    }
+  }
+
+  bool _validateInputs(BuildContext context) {
+    if (emailController.text.isEmpty || passwordController.text.isEmpty) {
+      _showSnackBar(
+        title: 'Validation Error',
+        message: 'Please fill in all fields.',
+        backgroundColor: Colors.orange,
+        contentType: ContentType.failure,
+      );
+      return false;
+    }
+    return true;
   }
 
   @override
@@ -179,7 +210,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   child: ElevatedButton(
                     onPressed: () async {
-                      await login(context);
+                      handleLogin(context);
                     },
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
@@ -229,5 +260,27 @@ class _LoginPageState extends State<LoginPage> {
         ),
       ),
     );
+  }
+
+  void _showSnackBar({
+    required String title,
+    required String message,
+    required ContentType contentType,
+    required Color backgroundColor,
+  }) {
+    final snackBar = SnackBar(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      content: AwesomeSnackbarContent(
+        title: title,
+        message: message,
+        contentType: contentType,
+      ),
+    );
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(snackBar);
   }
 }

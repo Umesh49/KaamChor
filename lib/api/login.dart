@@ -2,18 +2,20 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import '../api/mainUrl.dart';
+import 'mainUrl.dart';
 
 class LoginService {
-  Future<String> loginUser(
+  final String url = '$apiUrl/login/';
+
+  Future<Map<String, dynamic>> loginUser(
       String userType, String email, String password) async {
-    final baseUrl = Uri.parse('$apiUrl/login/');
+    final Uri baseUrl = Uri.parse(url);
 
     try {
       final Map<String, dynamic> data = {
-        'user_type': userType, // Dynamic value
-        'email': email, // Dynamic value
-        'password': password, // Dynamic value
+        'email': email,
+        'password': password,
+        'user_type': userType,
       };
 
       final response = await http.post(
@@ -27,13 +29,17 @@ class LoginService {
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
         final String message = responseData['message'];
-
-        return message;
-      } else {
-        return 'An error occurred. Please try again later.';
+        final String userUuid = responseData['user_uuid'];
+        return {'message': message, 'user_uuid': userUuid};
       }
     } catch (error) {
-      return 'An error occurred. Please check your internet connection and try again.';
+      return {
+        'message':
+            'An error occurred. Please check your internet connection and try again.'
+      };
     }
+    return {
+      'message': 'An unexpected error occurred.',
+    };
   }
 }
