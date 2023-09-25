@@ -39,7 +39,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
     super.dispose();
   }
 
-  Future<void> register(BuildContext context) async {
+  Future<bool> register(BuildContext context) async {
     final fullName = fullNameController.text;
     final email = emailController.text;
     final phoneNumber = phoneNumberController.text;
@@ -47,8 +47,54 @@ class _RegistrationPageState extends State<RegistrationPage> {
     final userType =
         Provider.of<UserTypeProvider>(context, listen: false).userType;
     final registrationService = RegistrationService();
-    await registrationService.registerUser(
-        userType, fullName, email, phoneNumber, password);
+
+    try {
+      final response = await registrationService.registerUser(
+          userType, fullName, email, phoneNumber, password);
+
+      if (response['message'] == 'Registration successful') {
+        final userUuid = response['user_uuid'];
+        Provider.of<UserUuidProvider>(context, listen: false)
+            .setUserUuid(userUuid);
+
+        _showSnackBar(
+          title: 'Success',
+          message: 'Registration successful.',
+          contentType: ContentType.success,
+          backgroundColor: Colors.green,
+        );
+
+        return true;
+      } else {
+        _showSnackBar(
+          title: 'Account Already Exists',
+          message: '${response['error']}',
+          contentType: ContentType.warning,
+          backgroundColor: Colors.red,
+        );
+
+        return false;
+      }
+    } catch (error) {
+      _showSnackBar(
+        title: 'Error',
+        message: 'An error occurred: $error',
+        contentType: ContentType.failure,
+        backgroundColor: Colors.red,
+      );
+
+      return false;
+    }
+  }
+
+  Future<void> handleRegistration(BuildContext context) async {
+    final isValid = validateInputs(context);
+    if (isValid) {
+      final success = await register(context);
+      if (success) {
+        Navigator.of(context).pushReplacementNamed('/userLogin');
+      }
+    }
   }
 
   @override
@@ -213,9 +259,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
       ),
       child: ElevatedButton(
         onPressed: () async {
-          if (validateInputs(context)) {
-            register(context);
-            Navigator.of(context).pushReplacementNamed('/userLogin');
+          final isValid = validateInputs(context);
+          if (isValid) {
+            await handleRegistration(context);
           }
         },
         style: ElevatedButton.styleFrom(
@@ -408,5 +454,16 @@ class _RegistrationPageState extends State<RegistrationPage> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(snackBar);
+  }
+}
+
+class UserUuidProvider with ChangeNotifier {
+  String? _userUuid;
+
+  String? get userUuid => _userUuid;
+
+  void setUserUuid(String uuid) {
+    _userUuid = uuid;
+    notifyListeners();
   }
 }

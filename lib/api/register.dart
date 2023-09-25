@@ -1,10 +1,12 @@
+import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 
 import 'mainUrl.dart';
 
 class RegistrationService {
-  Future<void> registerUser(String? userType, String name, String email,
-      String phone, String password) async {
+  Future<Map<String, dynamic>> registerUser(String? userType, String name,
+      String email, String phone, String password) async {
     try {
       var response = await http.post(
         Uri.parse('$apiUrl/signup/'),
@@ -18,12 +20,16 @@ class RegistrationService {
       );
 
       if (response.statusCode == 201) {
-        print("Register successfully");
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        final String message = responseData['message'];
+        final String userUuid = responseData['user_uuid'];
+
+        return {'message': message, 'user_uuid': userUuid};
       } else {
-        print('Register failed');
+        return {'error': 'Register failed'};
       }
     } catch (e) {
-      print('Error occurred: $e');
+      return {'error': 'Error occurred: $e'};
     }
   }
 }
