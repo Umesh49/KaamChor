@@ -68,7 +68,7 @@ class _AboutState extends State<About> {
                 },
               ),
               _buildCard(
-                "Helpline Number",
+                "Helpline No.",
                 Icons.phone,
                 () {
                   _launchHelpline();

@@ -27,10 +27,12 @@ class TermsCondition extends StatelessWidget {
               "Last updated: 26-09-2023",
               style: bodyTitleStyle,
             ),
-            const SizedBox(height: 16.0),
-            const Text(
-              "Welcome to KaamChor (the 'Service'). By accessing or using the Service, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, please do not use the Service.",
-              style: bodyTextStyle,
+            const Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Text(
+                "Welcome to KaamChor (the 'Service'). By accessing or using the Service, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, please do not use the Service.",
+                style: bodyTextStyle,
+              ),
             ),
             const SizedBox(height: 16.0),
             _buildSection(
