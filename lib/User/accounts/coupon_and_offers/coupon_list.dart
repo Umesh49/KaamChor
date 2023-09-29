@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+
+import 'coupon_card_UI.dart';
+
+class CouponList extends StatelessWidget {
+  const CouponList({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      children: const [
+        CouponCard(
+          title: '15% off on digital payment',
+          couponCode: 'DIGITALSAVE',
+          image: 'assets/coupons/DigitalSave.png',
+        ),
+        CouponCard(
+          title: '100 Rs off on your first Repair',
+          couponCode: 'FIRSTREPAIR',
+          image: 'assets/coupons/FirstRepair.png',
+        ),
+        CouponCard(
+          title: 'First repair is free',
+          couponCode: 'FIRSTFREE',
+          image: 'assets/coupons/FirstTime.png',
+        ),
+        CouponCard(
+          title: 'Refer app to friend and get 20% off',
+          couponCode: 'REFER20',
+          image: 'assets/coupons/Refer20.png',
+        ),
+        CouponCard(
+          title: '10% off on any repair service',
+          couponCode: 'REPAIR10',
+          image: 'assets/coupons/Repair10.png',
+        ),
+        CouponCard(
+          title: '20% off instantly on any repair',
+          couponCode: 'SAVE20NOW',
+          image: 'assets/coupons/Save20Now.png',
+        ),
+      ],
+    );
+  }
+}
