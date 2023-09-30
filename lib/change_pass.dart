@@ -1,10 +1,22 @@
-import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:kaamchor/constant/appbar.dart';
 import 'package:kaamchor/constant/color.dart';
+import 'package:kaamchor/splash_screen.dart';
+
+import 'api/mainUrl.dart';
 
 class ChangePass extends StatefulWidget {
-  const ChangePass({super.key});
+  final String userType;
+  final String uuid;
+
+  const ChangePass({
+    super.key,
+    required this.userType,
+    required this.uuid,
+  });
 
   @override
   State<ChangePass> createState() => _ChangePassState();
@@ -27,97 +39,76 @@ class _ChangePassState extends State<ChangePass> {
   bool _newPasswordVisible = false;
   bool _confirmPasswordVisible = false;
 
-  void _showSnackBar({
-    required String title,
-    required String message,
-    required ContentType contentType,
-    required Color backgroundColor,
-    required Color textColor,
-  }) {
-    final snackBar = SnackBar(
-      elevation: 0,
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: Colors.transparent,
-      content: AwesomeSnackbarContent(
-        title: title,
-        message: message,
-        contentType: contentType,
-      ),
-    );
-
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(snackBar);
+  void _toggleVisibility(PasswordField field) {
+    setState(() {
+      _currentPasswordVisible = field == PasswordField.current;
+      _newPasswordVisible = field == PasswordField.newPassword;
+      _confirmPasswordVisible = field == PasswordField.confirmPassword;
+    });
   }
 
-  void _changePassword() {
+  Future<void> _changePassword() async {
     final currentPassword = _currentPasswordController.text;
     final newPassword = _newPasswordController.text;
     final confirmPassword = _confirmPasswordController.text;
-
-    final passwordRegExp = RegExp(
-      r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$',
-    );
+    const complexityPattern =
+        r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$';
+    final RegExp regex = RegExp(complexityPattern);
 
     if (currentPassword.isEmpty ||
         newPassword.isEmpty ||
         confirmPassword.isEmpty) {
-      _showSnackBar(
-        title: 'Empty Password Field',
-        message: 'Please fill in all password fields.',
-        contentType: ContentType.failure,
-        backgroundColor: Colors.red,
-        textColor: Colors.white,
-      );
-
-      _clearPasswordFields();
-    } else if (newPassword == currentPassword) {
-      _showSnackBar(
-        title: 'Invalid Password',
-        message: 'New password cannot be the same as the current password.',
-        contentType: ContentType.failure,
-        backgroundColor: Colors.red,
-        textColor: Colors.white,
-      );
-      _clearPasswordFields();
-    } else if (newPassword != confirmPassword) {
-      _showSnackBar(
-        title: 'Password Mismatch',
-        message:
-            'The new passwords you entered do not match. Please try again.',
-        contentType: ContentType.failure,
-        backgroundColor: Colors.redAccent,
-        textColor: Colors.white,
-      );
-      _clearPasswordFields();
-    } else if (!passwordRegExp.hasMatch(newPassword)) {
-      _showSnackBar(
-        title: 'Invalid Password',
-        message:
-            'Password should be at least 8 characters, contain at least 1 special character, 1 uppercase letter, 1 lowercase letter, and 1 digit.',
-        contentType: ContentType.failure,
-        backgroundColor: Colors.red,
-        textColor: Colors.white,
-      );
-      _clearPasswordFields();
-    } else {
-      _showSnackBar(
-        title: 'Password Changed',
-        message: 'Your password has been successfully changed!',
-        contentType: ContentType.success,
-        backgroundColor: Colors.green,
-        textColor: Colors.white,
-      );
-      _clearPasswordFields();
+      _showSnackBar('Error', 'Please fill in all password fields', Colors.red);
+      return;
     }
-  }
 
-  void _closePasswordFields() {
-    setState(() {
-      _currentPasswordVisible = false;
-      _newPasswordVisible = false;
-      _confirmPasswordVisible = false;
-    });
+    if (!regex.hasMatch(newPassword)) {
+      _showSnackBar(
+        'Error',
+        'Password must be at least 8 characters long and contain at least 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character',
+        Colors.red,
+      );
+      return;
+    }
+
+    if (newPassword != confirmPassword) {
+      _showSnackBar('Error', 'New password and confirm password do not match',
+          Colors.red);
+      return;
+    }
+
+    const baseUrl = '$apiUrl/change_password/';
+    final response = await http.post(
+      Uri.parse(baseUrl),
+      body: {
+        'uuid': widget.uuid,
+        'user_type': widget.userType,
+        'current_password': currentPassword,
+        'new_password': newPassword,
+      },
+    );
+
+    if (response.statusCode == 200) {
+      _showSnackBar(
+          'Success',
+          'Password changed successfully.\n Please log in again.',
+          Colors.green);
+      _clearPasswordFields();
+
+      await Future.delayed(const Duration(seconds: 3));
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => SplashScreen(),
+        ),
+      );
+    } else if (response.statusCode == 400 || response.statusCode == 401) {
+      final responseData = json.decode(response.body);
+      final message = responseData['message'];
+      _showSnackBar('Error', message, Colors.red);
+    } else {
+      _showSnackBar('Error', 'An error occurred', Colors.red);
+    }
   }
 
   void _clearPasswordFields() {
@@ -126,17 +117,37 @@ class _ChangePassState extends State<ChangePass> {
     _confirmPasswordController.clear();
   }
 
+  void _showSnackBar(String title, String message, Color backgroundColor) {
+    final snackBar = SnackBar(
+      elevation: 0,
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: backgroundColor,
+      content: Text(
+        message,
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          color: Colors.white,
+          fontFamily: 'Serif',
+        ),
+      ),
+    );
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(snackBar);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         leading: buildBackButton(context),
+        centerTitle: true,
+        backgroundColor: appBarColor,
         title: Text(
           'Change Password',
           style: appBarTextStyle,
         ),
-        centerTitle: true,
-        backgroundColor: appBarColor,
       ),
       body: Padding(
         padding: const EdgeInsets.all(12.0),
@@ -184,13 +195,10 @@ class _ChangePassState extends State<ChangePass> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 ElevatedButton(
-                  onPressed: () {
-                    _closePasswordFields();
-                    _changePassword();
-                  },
+                  onPressed: _changePassword,
                   style: ElevatedButton.styleFrom(
-                    foregroundColor: changePassForColor,
-                    backgroundColor: changePassBackColor,
+                    foregroundColor: Colors.white,
+                    backgroundColor: appBarColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30.0),
                     ),
@@ -212,16 +220,6 @@ class _ChangePassState extends State<ChangePass> {
       ),
     );
   }
-
-  void _toggleVisibility(PasswordField field) {
-    setState(() {
-      _currentPasswordVisible = field == PasswordField.current;
-      _newPasswordVisible = field == PasswordField.newPassword;
-      _confirmPasswordVisible = field == PasswordField.confirmPassword;
-    });
-  }
-
-  // ...
 
   Widget _buildPasswordField({
     required TextEditingController controller,
