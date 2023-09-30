@@ -3,6 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:kaamchor/constant/body.dart';
 import 'package:kaamchor/constant/color.dart';
+import 'package:kaamchor/login_regis/register.dart';
 import 'package:provider/provider.dart';
 
 import '../Service Provider/navigationbar.dart';
@@ -18,29 +19,55 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  bool isPasswordVisible = false;
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  bool _isPasswordVisible = false;
 
   @override
   void dispose() {
-    emailController.dispose();
-    passwordController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
 
-  Future<void> login(BuildContext context) async {
+  Future<void> _handleLogin(BuildContext context) async {
+    final isValid = _validateInputs();
+    if (isValid) {
+      await _login(context);
+    }
+  }
+
+  void _navigateToDestinationPage(
+      BuildContext context, Widget destinationScreen) {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => destinationScreen),
+    );
+  }
+
+  bool _validateInputs() {
+    if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
+      _showSnackBar(
+        title: 'Validation Error',
+        message: 'Please fill in all fields.',
+        backgroundColor: Colors.orange,
+        contentType: ContentType.failure,
+      );
+      return false;
+    }
+    return true;
+  }
+
+  Future<void> _login(BuildContext context) async {
     final loginService = LoginService();
-    final email = emailController.text;
-    final password = passwordController.text;
-    UserTypeProvider userTypeProvider =
+    final email = _emailController.text;
+    final password = _passwordController.text;
+    final userTypeProvider =
         Provider.of<UserTypeProvider>(context, listen: false);
-    String userType = userTypeProvider.userType;
+    final userType = userTypeProvider.userType;
 
     try {
-      final response =
-          await loginService.loginUser(userType.toString(), email, password);
-      print("The reponse message is: +$response");
+      final response = await loginService.loginUser(userType, email, password);
       if (response['message'] == 'Login successful') {
         final userUuid = response['user_uuid'];
 
@@ -58,11 +85,7 @@ class _LoginPageState extends State<LoginPage> {
         } else {
           throw 'Invalid userType';
         }
-
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => destinationScreen),
-        );
+        _navigateToDestinationPage(context, destinationScreen);
       } else {
         throw response['message'];
       }
@@ -76,24 +99,26 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
-  Future<void> handleLogin(BuildContext context) async {
-    final isValid = _validateInputs(context);
-    if (isValid) {
-      await login(context);
-    }
-  }
+  void _showSnackBar({
+    required String title,
+    required String message,
+    required ContentType contentType,
+    required Color backgroundColor,
+  }) {
+    final snackBar = SnackBar(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      content: AwesomeSnackbarContent(
+        title: title,
+        message: message,
+        contentType: contentType,
+      ),
+    );
 
-  bool _validateInputs(BuildContext context) {
-    if (emailController.text.isEmpty || passwordController.text.isEmpty) {
-      _showSnackBar(
-        title: 'Validation Error',
-        message: 'Please fill in all fields.',
-        backgroundColor: Colors.orange,
-        contentType: ContentType.failure,
-      );
-      return false;
-    }
-    return true;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(snackBar);
   }
 
   @override
@@ -143,7 +168,7 @@ class _LoginPageState extends State<LoginPage> {
                     padding: const EdgeInsets.all(10),
                     color: textBoxColor,
                     child: TextField(
-                      controller: emailController,
+                      controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(
                         contentPadding: EdgeInsets.fromLTRB(5, 10, 20, 10),
@@ -162,9 +187,9 @@ class _LoginPageState extends State<LoginPage> {
                     padding: const EdgeInsets.all(10),
                     color: textBoxColor,
                     child: TextFormField(
-                      controller: passwordController,
+                      controller: _passwordController,
                       keyboardType: TextInputType.text,
-                      obscureText: !isPasswordVisible,
+                      obscureText: !_isPasswordVisible,
                       decoration: InputDecoration(
                         contentPadding:
                             const EdgeInsets.fromLTRB(20, 10, 10, 10),
@@ -173,11 +198,11 @@ class _LoginPageState extends State<LoginPage> {
                         suffixIcon: GestureDetector(
                           onTap: () {
                             setState(() {
-                              isPasswordVisible = !isPasswordVisible;
+                              _isPasswordVisible = !_isPasswordVisible;
                             });
                           },
                           child: Icon(
-                            isPasswordVisible
+                            _isPasswordVisible
                                 ? Icons.visibility
                                 : Icons.visibility_off,
                             color: Colors.black54,
@@ -210,7 +235,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   child: ElevatedButton(
                     onPressed: () async {
-                      handleLogin(context);
+                      _handleLogin(context);
                     },
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
@@ -246,8 +271,12 @@ class _LoginPageState extends State<LoginPage> {
                           style: urlTextStyle,
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {
-                              Navigator.of(context)
-                                  .pushReplacementNamed('/userRegister');
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => RegistrationPage(),
+                                ),
+                              );
                             },
                         )
                       ],
@@ -260,27 +289,5 @@ class _LoginPageState extends State<LoginPage> {
         ),
       ),
     );
-  }
-
-  void _showSnackBar({
-    required String title,
-    required String message,
-    required ContentType contentType,
-    required Color backgroundColor,
-  }) {
-    final snackBar = SnackBar(
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      content: AwesomeSnackbarContent(
-        title: title,
-        message: message,
-        contentType: contentType,
-      ),
-    );
-
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(snackBar);
   }
 }
