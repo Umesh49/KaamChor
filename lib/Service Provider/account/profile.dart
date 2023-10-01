@@ -1,11 +1,47 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:kaamchor/Service%20Provider/account/about_section/about.dart';
+import 'package:kaamchor/Service%20Provider/account/document.dart';
+import 'package:kaamchor/Service%20Provider/account/edit_profile.dart';
+import 'package:kaamchor/Service%20Provider/account/offers.dart';
+import 'package:kaamchor/Service%20Provider/account/service_address.dart';
+import 'package:kaamchor/Service%20Provider/account/taxes.dart';
+import 'package:kaamchor/Service%20Provider/home/history.dart';
+import 'package:kaamchor/Service%20Provider/home/notification.dart';
+import 'package:kaamchor/api/mainUrl.dart';
+import 'package:kaamchor/change_pass.dart';
 import 'package:kaamchor/constant/appbar.dart';
 import 'package:kaamchor/constant/color.dart';
 
 import '../../constant/body.dart';
+import '../../splash_screen.dart';
 
-class ServiceProfile extends StatelessWidget {
-  const ServiceProfile({super.key});
+class ServiceProfile extends StatefulWidget {
+  final String userUuid;
+  final String userType;
+
+  const ServiceProfile({
+    required this.userUuid,
+    required this.userType,
+    Key? key,
+  }) : super(key: key);
+
+  @override
+  State<ServiceProfile> createState() => _ServiceProfileState();
+}
+
+class _ServiceProfileState extends State<ServiceProfile> {
+  Future<Map<String, dynamic>> fetchUserData(String userUuid) async {
+    final response = await http.get(Uri.parse('$apiUrl/jobseeker/$userUuid/'));
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception('Failed to load user data');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +63,12 @@ class ServiceProfile extends StatelessWidget {
                 color: appBarIcons,
               ),
               onPressed: () {
-                Navigator.pushNamed(context, '/editProfile');
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const EditProfile(),
+                  ),
+                );
               },
             ),
           ),
@@ -39,21 +80,68 @@ class ServiceProfile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              buildProfileInfo(),
+              FutureBuilder<Map<String, dynamic>>(
+                future: fetchUserData(widget.userUuid),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const CircularProgressIndicator();
+                  } else if (snapshot.hasError || snapshot.data == null) {
+                    return const Text('Error: Failed to load user data');
+                  } else {
+                    final userData = snapshot.data!;
+                    final userName = userData['name'];
+                    final userPhone = userData['phone'];
+                    final userImagePath = userData['profileImage'];
+                    final userImageUrl = '$apiUrl$userImagePath';
+
+                    return SizedBox(
+                      height: 200,
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: CircleAvatar(
+                              radius: 100,
+                              backgroundImage:
+                                  const AssetImage("assets/template/user.png"),
+                              foregroundImage: NetworkImage(userImageUrl),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(userName, style: profileNameTextStyle),
+                          Text(userPhone, style: profileNumTextStyle),
+                        ],
+                      ),
+                    );
+                  }
+                },
+              ),
               const Divider(),
               buildSection("General", [
                 dataContainer(
                   Icons.document_scanner,
                   "Verify Your ID",
                   () {
-                    Navigator.pushNamed(context, '/documentPage');
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => VerifyDocument(
+                          uuid: widget.userUuid,
+                        ),
+                      ),
+                    );
                   },
                 ),
                 dataContainer(
                   Icons.lock,
                   "Change Password",
                   () {
-                    Navigator.pushNamed(context, '/changePass');
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => ChangePass(
+                          userType: widget.userType,
+                          uuid: widget.userUuid,
+                        ),
+                      ),
+                    );
                   },
                 ),
               ]),
@@ -63,14 +151,22 @@ class ServiceProfile extends StatelessWidget {
                   Icons.money,
                   "Taxes",
                   () {
-                    Navigator.pushNamed(context, '/taxesPage');
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const TaxesPage(),
+                      ),
+                    );
                   },
                 ),
                 dataContainer(
                   Icons.history,
                   "Wallet History",
                   () {
-                    Navigator.pushNamed(context, '/wallet');
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const WalletHistory(),
+                      ),
+                    );
                   },
                 ),
               ]),
@@ -80,7 +176,12 @@ class ServiceProfile extends StatelessWidget {
                   Icons.notifications,
                   "Notifications",
                   () {
-                    Navigator.pushNamed(context, '/notifications');
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => Notifications(
+                            userType: widget.userType, uuid: widget.userUuid),
+                      ),
+                    );
                   },
                 ),
               ]),
@@ -90,7 +191,11 @@ class ServiceProfile extends StatelessWidget {
                   Icons.local_offer,
                   "Offers",
                   () {
-                    Navigator.pushNamed(context, '/offersPage');
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const Offers(),
+                      ),
+                    );
                   },
                 ),
               ]),
@@ -100,7 +205,11 @@ class ServiceProfile extends StatelessWidget {
                   Icons.location_on,
                   "Service Address",
                   () {
-                    Navigator.pushNamed(context, '/serviceAddress');
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const ServiceAddress(),
+                      ),
+                    );
                   },
                 ),
               ]),
@@ -110,7 +219,11 @@ class ServiceProfile extends StatelessWidget {
                   Icons.info_sharp,
                   "About",
                   () {
-                    Navigator.pushNamed(context, '/aboutPage');
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const About(),
+                      ),
+                    );
                   },
                 ),
               ]),
@@ -120,7 +233,9 @@ class ServiceProfile extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Navigator.pushNamed(context, '/splashScreen');
+          Navigator.of(context).pushReplacement(MaterialPageRoute(
+            builder: (context) => const SplashScreen(),
+          ));
         },
         backgroundColor: Colors.red,
         elevation: 10,
@@ -132,27 +247,6 @@ class ServiceProfile extends StatelessWidget {
       ),
     );
   }
-}
-
-Widget buildProfileInfo() {
-  return Container(
-    height: 200,
-    child: const Column(
-      children: [
-        Expanded(
-          child: CircleAvatar(
-            radius: 100,
-            backgroundImage: AssetImage(
-              "assets/images/vectors/aadhar.png",
-            ),
-          ),
-        ),
-        SizedBox(height: 16),
-        Text("Umesh Yadav", style: profileNameTextStyle),
-        Text("+91 8691847468", style: profileNumTextStyle),
-      ],
-    ),
-  );
 }
 
 Widget buildSection(String sectionTitle, List<Widget> items) {

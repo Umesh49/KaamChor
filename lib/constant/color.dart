@@ -55,10 +55,10 @@ const Color changePassForColor = Colors.white;
 const Color changePassBackColor = Colors.teal;
 
 //Documents
-const Color documentTextColor = Colors.teal;
-const Color documentCardColor = Colors.white;
+const Color documentTextColor = Colors.black54;
+const Color documentCardColor = Colors.teal;
 const Color documentForColor = Colors.white;
-const Color documentBackColor = Colors.teal;
+const Color documentBackColor = Colors.tealAccent;
 
 //Edit Profile
 const Color editCircleColor = bgColor;

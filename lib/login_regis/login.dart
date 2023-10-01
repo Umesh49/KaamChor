@@ -6,7 +6,7 @@ import 'package:kaamchor/constant/color.dart';
 import 'package:kaamchor/login_regis/register.dart';
 import 'package:provider/provider.dart';
 
-import '../Service Provider/navigationbar.dart';
+import '../Service Provider/service_navBar.dart';
 import '../User/user_navBar.dart';
 import '../api/login.dart';
 import '../selectionPage.dart';

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:kaamchor/selectionPage.dart';
 
 class StartPage extends StatefulWidget {
   const StartPage({Key? key}) : super(key: key);
@@ -97,7 +98,7 @@ class _StartPageState extends State<StartPage> {
                         color: Colors.black,
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
+                            offset: const Offset(2.0, 2.0),
                             blurRadius: 6.0,
                             color: Colors.black.withOpacity(0.3),
                           ),
@@ -114,7 +115,7 @@ class _StartPageState extends State<StartPage> {
                         color: Colors.black,
                         shadows: [
                           Shadow(
-                            offset: Offset(2.0, 2.0),
+                            offset: const Offset(2.0, 2.0),
                             blurRadius: 6.0,
                             color: Colors.black.withOpacity(0.3),
                           ),
@@ -141,7 +142,11 @@ class _StartPageState extends State<StartPage> {
             size: 35,
           ),
           onPressed: () {
-            Navigator.of(context).pushReplacementNamed('/selectionPage');
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (context) => const SelectionPage(),
+              ),
+            );
           },
           color: Colors.white,
         ),

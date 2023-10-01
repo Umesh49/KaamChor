@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'login_regis/login.dart';
+
 class SelectionPage extends StatefulWidget {
   const SelectionPage({super.key});
 
@@ -85,9 +87,11 @@ class _SelectionPageState extends State<SelectionPage> {
             const SizedBox(height: 40),
             ElevatedButton(
               onPressed: () {
-                Navigator.pushReplacementNamed(
+                Navigator.pushReplacement(
                   context,
-                  '/userLogin',
+                  MaterialPageRoute(
+                    builder: (context) => LoginPage(),
+                  ),
                 );
               },
               style: ElevatedButton.styleFrom(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kaamchor/constant/color.dart';
 
 const TextStyle bodyTextStyle = TextStyle(
-  fontSize: 18,
+  fontSize: 17,
   fontFamily: 'Serif',
 );
 
@@ -54,8 +54,9 @@ const TextStyle aboutTextStyle = TextStyle(
 
 //Terms and Condition
 const TextStyle termsTitleText = TextStyle(
+  fontSize: 20,
   fontWeight: FontWeight.bold,
-  fontSize: 16.0,
+  color: Colors.black,
   fontFamily: 'Serif',
 );
 

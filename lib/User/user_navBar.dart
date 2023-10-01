@@ -3,11 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:kaamchor/User/accounts/user_profile.dart';
 import 'package:kaamchor/User/user_bookingStatus/bookings.dart';
 
-import 'category.dart';
+import 'category/category.dart';
 import 'home/homepage.dart';
 
 class UserNavBar extends StatefulWidget {
-  const UserNavBar({Key? key}) : super(key: key);
+  final String userUuid;
+  final String userType;
+
+  const UserNavBar({
+    Key? key,
+    required this.userUuid,
+    required this.userType,
+  }) : super(key: key);
 
   @override
   State<UserNavBar> createState() => _UserNavBarState();
@@ -32,10 +39,22 @@ class _UserNavBarState extends State<UserNavBar> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
-      const UserHomePage(),
-      const UserBooking(),
-      const CategoryPage(),
-      const UserProfile(),
+      UserHomePage(
+        userUuid: widget.userUuid,
+        userType: widget.userType,
+      ),
+      UserBooking(
+        userUuid: widget.userUuid,
+        userType: widget.userType,
+      ),
+      CategoryPage(
+        userUuid: widget.userUuid,
+        userType: widget.userType,
+      ),
+      UserProfile(
+        userUuid: widget.userUuid,
+        userType: widget.userType,
+      ),
     ];
 
     return Scaffold(

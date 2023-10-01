@@ -8,8 +8,10 @@ import 'home/homepage.dart';
 import 'payments.dart';
 
 class ServiceNavBar extends StatefulWidget {
-  const ServiceNavBar({Key? key}) : super(key: key);
-
+  final String userUuid;
+  final String userType;
+  const ServiceNavBar(
+      {super.key, required this.userUuid, required this.userType});
   @override
   State<ServiceNavBar> createState() => _ServiceNavBarState();
 }
@@ -33,10 +35,10 @@ class _ServiceNavBarState extends State<ServiceNavBar> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
-      const SpHomePage(),
-      const ServiceBooking(),
-      const Payments(),
-      const ServiceProfile(),
+      SpHomePage(userUuid: widget.userUuid, userType: widget.userType),
+      ServiceBooking(userUuid: widget.userUuid, userType: widget.userType),
+      Payments(userUuid: widget.userUuid, userType: widget.userType),
+      ServiceProfile(userUuid: widget.userUuid, userType: widget.userType),
     ];
 
     return Scaffold(
