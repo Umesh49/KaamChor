@@ -12,10 +12,10 @@ class FilteredListCards extends StatelessWidget {
   final int? filterCommonServiceId;
 
   const FilteredListCards({
-    super.key,
+    Key? key,
     required this.service,
     this.filterCommonServiceId,
-  });
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,121 +23,133 @@ class FilteredListCards extends StatelessWidget {
         service.commonServiceId != filterCommonServiceId) {
       return Container();
     }
+
+    final reviewCount = generateRandomReviewCount();
+
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => ServiceDetailsPage(service: service),
-          ),
-        );
-      },
+      onTap: () => navigateToServiceDetails(context),
       child: Container(
-        margin: const EdgeInsets.all(5),
-        padding: const EdgeInsets.all(2),
+        margin: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.8),
-              spreadRadius: 1,
-              blurRadius: 2,
-              offset: const Offset(0, 1),
+              color: Colors.grey.withOpacity(0.5),
+              spreadRadius: 2,
+              blurRadius: 5,
+              offset: const Offset(0, 2),
             ),
           ],
         ),
         child: Column(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Stack(
-                children: [
-                  Image.network(
-                    service.imageUrl,
-                    width: double.infinity,
-                    height: 200,
-                    fit: BoxFit.cover,
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(15),
+                    topRight: Radius.circular(15),
                   ),
-                  Positioned(
-                    top: 8,
-                    left: 8,
-                    child: Container(
+                  child: AspectRatio(
+                    aspectRatio: 16 / 12,
+                    child: Image.network(
+                      service.imageUrl,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 8,
+                  left: 8,
+                  child: Container(
+                    decoration: BoxDecoration(
                       color: Colors.black54,
-                      padding: const EdgeInsets.all(4),
-                      child: Text(
-                        service.commonServiceName,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontFamily: 'Serif',
-                        ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: Text(
+                      service.commonServiceName,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontFamily: 'Serif',
                       ),
                     ),
                   ),
-                ],
-              ),
-            ),
-            Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.teal,
-                    appBarColor,
-                  ],
                 ),
+              ],
+            ),
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(15),
+                bottomRight: Radius.circular(15),
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          service.serviceName,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'Serif',
-                            color: Colors.white,
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.teal, appBarColor],
+                  ),
+                ),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              service.serviceName,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: 'Serif',
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
-                        ),
-                        Text(
-                          "Based on ${Random().nextInt(100)} reviews",
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'Serif',
-                            color: Colors.white,
+                          Text(
+                            "Based on $reviewCount reviews",
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: 'Serif',
+                              color: Colors.white,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const Divider(
-                      color: Colors.white,
-                    ),
-                    const Row(
-                      children: [
-                        Text(
-                          "Ratings: ",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'Serif',
-                            color: Colors.white,
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      const Divider(
+                        color: Colors.white,
+                        height: 4,
+                      ),
+                      Row(
+                        children: [
+                          const Text(
+                            "Ratings: ",
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: 'Serif',
+                              color: Colors.white,
+                            ),
                           ),
-                        ),
-                        RatingGenerator(
-                          rating: 4.6,
-                          star: Colors.amberAccent,
-                          size: 30,
-                        ),
-                      ],
-                    ),
-                  ],
+                          RatingGenerator(
+                            rating: service.rating.toDouble(),
+                            star: Colors.amberAccent,
+                            size: 24,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -145,5 +157,18 @@ class FilteredListCards extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void navigateToServiceDetails(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ServiceDetailsPage(service: service),
+      ),
+    );
+  }
+
+  int generateRandomReviewCount() {
+    return Random().nextInt(100);
   }
 }

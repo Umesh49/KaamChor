@@ -157,13 +157,14 @@ class RatingGenerator extends StatelessWidget {
   final double size;
   final int starCount;
   final Color star;
+
   const RatingGenerator({
-    super.key,
+    Key? key,
     required this.rating,
     this.size = 24.0,
     this.starCount = 5,
     required this.star,
-  });
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -171,13 +172,31 @@ class RatingGenerator extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: List.generate(
         starCount,
-        (index) => Icon(
-          index < rating
-              ? Icons.star
-              : (index - rating < 0.5 ? Icons.star_half : Icons.star_border),
-          size: size,
-          color: star,
-        ),
+        (index) {
+          IconData iconData;
+          Color iconColor;
+
+          if (index < rating) {
+            iconData = Icons.star;
+            iconColor = star;
+          } else {
+            double difference = index - rating;
+
+            if (difference < 0.25) {
+              iconData = Icons.star_half;
+            } else {
+              iconData = Icons.star_border;
+            }
+
+            iconColor = star.withOpacity(0.6);
+          }
+
+          return Icon(
+            iconData,
+            size: size,
+            color: iconColor,
+          );
+        },
       ),
     );
   }

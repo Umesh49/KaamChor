@@ -1,106 +1,102 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/User/user_bookingStatus/serviceDetailsPage.dart';
 
-class ServicesCard extends StatelessWidget {
-  const ServicesCard({Key? key}) : super(key: key);
+import '../../model/ServiceModel.dart';
+
+class ServiceCard extends StatelessWidget {
+  final ServiceModel service;
+
+  const ServiceCard({
+    super.key,
+    required this.service,
+  });
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth = MediaQuery.of(context).size.width;
-
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ServiceDetailsPage(service: service),
+          ),
+        );
+      },
       child: Container(
-        width: screenWidth / 2.2,
+        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.5),
+              color: Colors.grey.withOpacity(0.3),
               spreadRadius: 2,
-              blurRadius: 5,
+              blurRadius: 8,
               offset: const Offset(0, 2),
             ),
           ],
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image Section
-            Container(
-              height: 150,
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(12),
-                  topRight: Radius.circular(12),
-                ),
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.teal, Colors.greenAccent],
-                ),
-              ),
-              child: Image.asset(
-                "assets/logo/KaamChor.png",
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-            // Text Section
-            Container(
-              width: double.infinity,
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(12),
-                  topRight: Radius.circular(12),
-                ),
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.greenAccent, Colors.teal],
-                ),
-              ),
-              child: const Text(
-                "Ac Maintainence",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Serif',
+            AspectRatio(
+              aspectRatio: 16 / 12,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  service.imageUrl,
+                  fit: BoxFit.cover,
                 ),
               ),
             ),
-            // Price Section
-            Container(
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(12),
-                  bottomRight: Radius.circular(12),
-                ),
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.teal, Colors.greenAccent],
-                ),
+            const SizedBox(height: 12),
+            Text(
+              service.serviceName,
+              style: const TextStyle(
+                fontSize: 18,
+                fontFamily: 'Serif',
+                fontWeight: FontWeight.bold,
               ),
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.attach_money,
-                    size: 16,
-                    color: Colors.white,
+            ),
+            Row(
+              children: [
+                const Text(
+                  "Based on 99 reviews",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontFamily: 'Serif',
+                    color: Colors.grey,
                   ),
-                  Text(
-                    ' 100',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      fontFamily: 'Serif',
+                ),
+                const Spacer(),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.star,
+                      color: Colors.amber,
+                      size: 18,
                     ),
-                  ),
-                ],
+                    Text(
+                      service.rating.toString(),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                        fontFamily: 'Serif',
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            Text(
+              '₹ ${service.price}',
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+                fontFamily: 'Serif',
               ),
             ),
           ],

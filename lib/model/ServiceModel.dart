@@ -7,6 +7,7 @@ class ServiceModel {
   final String imageUrl;
   final int commonServiceId;
   final String commonServiceName;
+  final double rating;
 
   ServiceModel({
     required this.serviceId,
@@ -17,6 +18,7 @@ class ServiceModel {
     required this.imageUrl,
     required this.commonServiceId,
     required this.commonServiceName,
+    required this.rating,
   });
 
   factory ServiceModel.fromJson(Map<String, dynamic> json) {
@@ -29,6 +31,7 @@ class ServiceModel {
       imageUrl: json['image_url'],
       commonServiceId: json['common_service_id'],
       commonServiceName: json['common_service_name'],
+      rating: json['rating'] ?? 0.0,
     );
   }
 }

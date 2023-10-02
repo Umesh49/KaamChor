@@ -11,7 +11,8 @@ class CategoryItem {
 }
 
 final List<CategoryItem> categories = [
-  CategoryItem(title: 'AC', imageAsset: 'assets/icons/ac.png', id: 1),
+  CategoryItem(
+      title: 'Air Conditioner', imageAsset: 'assets/icons/ac.png', id: 1),
   CategoryItem(
       title: 'Carpenter', imageAsset: 'assets/icons/carpenter.png', id: 2),
   CategoryItem(

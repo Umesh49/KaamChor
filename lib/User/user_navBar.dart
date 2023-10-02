@@ -1,5 +1,6 @@
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:kaamchor/Service%20Provider/payments.dart';
 import 'package:kaamchor/User/accounts/user_profile.dart';
 import 'package:kaamchor/User/user_bookingStatus/bookings.dart';
 
@@ -30,6 +31,17 @@ class _UserNavBarState extends State<UserNavBar> {
     _pageController = PageController(initialPage: _pageIndex);
   }
 
+  void handlePageChange(int index) {
+    setState(() {
+      _pageIndex = index;
+    });
+    _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -42,6 +54,7 @@ class _UserNavBarState extends State<UserNavBar> {
       UserHomePage(
         userUuid: widget.userUuid,
         userType: widget.userType,
+        onPageChange: handlePageChange,
       ),
       UserBooking(
         userUuid: widget.userUuid,
@@ -51,6 +64,7 @@ class _UserNavBarState extends State<UserNavBar> {
         userUuid: widget.userUuid,
         userType: widget.userType,
       ),
+      Payments(userUuid: widget.userUuid, userType: widget.userType),
       UserProfile(
         userUuid: widget.userUuid,
         userType: widget.userType,
@@ -89,6 +103,12 @@ class _UserNavBarState extends State<UserNavBar> {
           BottomNavyBarItem(
             icon: const Icon(Icons.book),
             title: const Text('Bookings'),
+            activeColor: Colors.teal,
+            inactiveColor: Colors.grey,
+          ),
+          BottomNavyBarItem(
+            icon: const Icon(Icons.category_outlined),
+            title: const Text('Categories'),
             activeColor: Colors.teal,
             inactiveColor: Colors.grey,
           ),

@@ -44,8 +44,11 @@ class CategoryPage extends StatelessWidget {
       itemCount: categories.length,
       itemBuilder: (BuildContext context, int index) {
         final category = categories[index];
-        return CategoryItemWidget(
-          category: category,
+        return Padding(
+          padding: const EdgeInsets.all(6.0),
+          child: CategoryItemWidget(
+            category: category,
+          ),
         );
       },
     );
@@ -62,51 +65,48 @@ class CategoryItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(6.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Expanded(
-            child: ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => CategoryFilter(
-                      categoryId: category.id,
-                      title: category.title,
-                    ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Expanded(
+          child: ElevatedButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => CategoryFilter(
+                    categoryId: category.id,
+                    title: category.title,
                   ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                shape: const CircleBorder(),
-                backgroundColor: Colors.black,
-                padding: EdgeInsets.zero,
-              ),
-              child: CircleAvatar(
-                backgroundColor: Colors.white,
-                radius: 60,
-                child: Image.asset(
-                  category.imageAsset,
-                  fit: BoxFit.contain,
                 ),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              shape: const CircleBorder(),
+              backgroundColor: Colors.black,
+              padding: EdgeInsets.zero,
+            ),
+            child: CircleAvatar(
+              backgroundColor: Colors.white,
+              radius: 60,
+              child: Image.asset(
+                category.imageAsset,
+                fit: BoxFit.contain,
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          Text(
-            category.title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-              fontFamily: 'Serif',
-            ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          category.title,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+            fontFamily: 'Serif',
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
