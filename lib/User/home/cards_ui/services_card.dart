@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../model/ServiceModel.dart';
-import '../../orders & payments/serviceDetails/serviceDetailsPage.dart';
+import '../../orders & payments/serviceDetails/service_details_page.dart';
 
 class ServiceCard extends StatelessWidget {
   final ServiceModel service;

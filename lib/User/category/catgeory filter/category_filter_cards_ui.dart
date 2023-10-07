@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../constant/color.dart';
 import '../../../model/ServiceModel.dart';
 import '../../../rating.dart';
-import '../../orders & payments/serviceDetails/serviceDetailsPage.dart';
+import '../../orders & payments/serviceDetails/service_details_page.dart';
 
 class CategoryFilterCardUi extends StatefulWidget {
   final ServiceModel service;
