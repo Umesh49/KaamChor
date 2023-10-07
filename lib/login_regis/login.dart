@@ -1,15 +1,15 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:kaamchor/User/navigation_bar/user_navBar.dart';
 import 'package:kaamchor/constant/body.dart';
 import 'package:kaamchor/constant/color.dart';
 import 'package:kaamchor/login_regis/register.dart';
 import 'package:provider/provider.dart';
 
 import '../Service Provider/service_navBar.dart';
-import '../User/user_navBar.dart';
 import '../api/login.dart';
-import '../selectionPage.dart';
+import '../notifiers/usertype.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -69,17 +69,16 @@ class _LoginPageState extends State<LoginPage> {
     try {
       final response = await loginService.loginUser(userType, email, password);
       if (response['message'] == 'Login successful') {
-        final userUuid = response['user_uuid'];
-
+        final serverUuid = response['user_uuid'];
         Widget destinationScreen;
         if (userType == "jobSeeker") {
           destinationScreen = ServiceNavBar(
-            userUuid: userUuid,
+            uuid: serverUuid,
             userType: userType,
           );
         } else if (userType == "serviceSeeker") {
           destinationScreen = UserNavBar(
-            userUuid: userUuid,
+            uuid: serverUuid,
             userType: userType,
           );
         } else {
@@ -274,7 +273,8 @@ class _LoginPageState extends State<LoginPage> {
                               Navigator.pushReplacement(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => RegistrationPage(),
+                                  builder: (context) =>
+                                      const RegistrationPage(),
                                 ),
                               );
                             },

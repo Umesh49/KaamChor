@@ -1,15 +1,14 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'package:kaamchor/User/home/servicesCard.dart';
 import 'package:kaamchor/constant/appbar.dart';
 
-import '../../constant/color.dart';
-import '../../model/ServiceModel.dart';
+import '../../../api/fetch_services.dart';
+import '../../../constant/color.dart';
+import '../../../model/ServiceModel.dart';
+import '../cards_ui/services_card.dart';
 
 class ServicesPage extends StatefulWidget {
-  const ServicesPage({super.key});
+  final String uuid;
+  const ServicesPage({super.key, required this.uuid});
 
   @override
   State<ServicesPage> createState() => _ServicesPageState();
@@ -21,22 +20,7 @@ class _ServicesPageState extends State<ServicesPage> {
   @override
   void initState() {
     super.initState();
-    services = _fetchServices();
-  }
-
-  Future<List<ServiceModel>> _fetchServices() async {
-    const baseUrl = 'http://192.168.141.83:8000/api/services/';
-    final response = await http.get(Uri.parse(baseUrl));
-
-    if (response.statusCode == 200) {
-      final List<dynamic> data = jsonDecode(response.body);
-      final List<ServiceModel> serviceList =
-          data.map((json) => ServiceModel.fromJson(json)).toList();
-      serviceList.shuffle();
-      return serviceList;
-    } else {
-      throw Exception('Server Error');
-    }
+    services = ServiceApi.fetchServices();
   }
 
   @override
@@ -67,7 +51,10 @@ class _ServicesPageState extends State<ServicesPage> {
               itemCount: serviceList.length,
               itemBuilder: (BuildContext context, int index) {
                 final service = serviceList[index];
-                return ServiceCard(service: service);
+                return ServiceCard(
+                  service: service,
+                  uuid: widget.uuid,
+                );
               },
             );
           }

@@ -1,43 +1,55 @@
-class JobSeekerUser {
-  final String name;
-  final String email;
-  final String phone;
-  final double rating;
-  final String roomNo;
-  final String societyName;
-  final String roadName;
-  final String pincode;
-  final String landmark;
-  final String about;
-  final String profileImage;
+import 'ServiceModel.dart';
 
-  JobSeekerUser({
-    required this.profileImage,
-    required this.name,
-    required this.email,
-    required this.phone,
+class JobSeeker {
+  final String userUuid;
+  final String email;
+  final String password;
+  final String name;
+  final String phone;
+  final String aadharCardUrl;
+  final String panCardUrl;
+  final String professionalCertificateUrl;
+  final String profileImageUrl;
+  final String about;
+  final String jobcompleted;
+  final String rating;
+  final List<ServiceModel> selectedServices;
+
+  JobSeeker({
     required this.rating,
-    required this.roomNo,
-    required this.societyName,
-    required this.roadName,
-    required this.pincode,
-    required this.landmark,
+    required this.userUuid,
+    required this.email,
+    required this.password,
+    required this.name,
+    required this.phone,
+    required this.aadharCardUrl,
+    required this.panCardUrl,
+    required this.professionalCertificateUrl,
+    required this.profileImageUrl,
     required this.about,
+    required this.jobcompleted,
+    required this.selectedServices,
   });
 
-  factory JobSeekerUser.fromJson(Map<String, dynamic> json) {
-    return JobSeekerUser(
-      name: json['name'],
+  factory JobSeeker.fromJson(Map<String, dynamic> json) {
+    final List<dynamic> selectedServicesJson = json['selected_services'];
+
+    return JobSeeker(
+      userUuid: json['user_uuid'],
       email: json['email'],
+      password: json['password'],
+      name: json['name'],
       phone: json['phone'],
-      rating: json['rating'],
-      roomNo: json['room_no'],
-      societyName: json['society_name'],
-      roadName: json['road_name'],
-      pincode: json['pincode'],
-      landmark: json['landmark'],
+      aadharCardUrl: json['aadhar_card'],
+      panCardUrl: json['pan_card'],
+      professionalCertificateUrl: json['professional_certificate'],
+      profileImageUrl: json['profileImage'],
       about: json['about'],
-      profileImage: json['profileImage'],
+      selectedServices: selectedServicesJson
+          .map((serviceJson) => ServiceModel.fromJson(serviceJson))
+          .toList(),
+      jobcompleted: json['jobcompleted'],
+      rating: json['rating'],
     );
   }
 }

@@ -30,7 +30,7 @@ class ServiceSeeker {
       name: json['name'],
       email: json['email'],
       phone: json['phone'],
-      rating: json['rating'],
+      rating: json['rating'] ?? 0.0,
       roomNo: json['room_no'],
       societyName: json['society_name'],
       roadName: json['road_name'],
