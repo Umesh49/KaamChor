@@ -1,14 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:kaamchor/constant/body.dart';
 
-import '../../model/ServiceModel.dart';
-import '../user_bookingStatus/serviceDetailsPage.dart';
+import '../../../constant/body.dart';
+import '../../../model/ServiceModel.dart';
+import '../../orders & payments/serviceDetails/serviceDetailsPage.dart';
 
-class PopularCard extends StatelessWidget {
+class PopularCard extends StatefulWidget {
+  final String uuid;
   final ServiceModel service;
 
-  const PopularCard({super.key, required this.service});
+  const PopularCard({
+    super.key,
+    required this.service,
+    required this.uuid,
+  });
 
+  @override
+  State<PopularCard> createState() => _PopularCardState();
+}
+
+class _PopularCardState extends State<PopularCard> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -16,7 +26,10 @@ class PopularCard extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => ServiceDetailsPage(service: service),
+            builder: (context) => ServiceDetailsPage(
+              service: widget.service,
+              uuid: widget.uuid,
+            ),
           ),
         );
       },
@@ -41,7 +54,7 @@ class PopularCard extends StatelessWidget {
               Stack(
                 children: [
                   Image.network(
-                    service.imageUrl,
+                    widget.service.imageUrl,
                     width: double.infinity,
                     height: 150,
                     fit: BoxFit.cover,
@@ -55,7 +68,7 @@ class PopularCard extends StatelessWidget {
                         color: Colors.black54,
                         padding: const EdgeInsets.all(4),
                         child: Text(
-                          service.commonServiceName,
+                          widget.service.commonServiceName,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
@@ -72,7 +85,7 @@ class PopularCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    service.serviceName,
+                    widget.service.serviceName,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 14,
@@ -92,7 +105,7 @@ class PopularCard extends StatelessWidget {
                       children: [
                         const Icon(rupee, color: Colors.white),
                         Text(
-                          service.price,
+                          widget.service.price,
                           style: const TextStyle(
                             fontSize: 18,
                             color: Colors.white,

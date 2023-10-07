@@ -4,12 +4,12 @@ import 'package:flutter/services.dart';
 
 import '../../../constant/color.dart';
 
-class CouponCard extends StatelessWidget {
+class CouponCardUi extends StatelessWidget {
   final String title;
   final String couponCode;
   final String image;
 
-  const CouponCard({
+  const CouponCardUi({
     super.key,
     required this.title,
     required this.couponCode,

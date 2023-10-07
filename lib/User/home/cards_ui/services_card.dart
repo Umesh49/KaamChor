@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:kaamchor/User/user_bookingStatus/serviceDetailsPage.dart';
 
-import '../../model/ServiceModel.dart';
+import '../../../model/ServiceModel.dart';
+import '../../orders & payments/serviceDetails/serviceDetailsPage.dart';
 
 class ServiceCard extends StatelessWidget {
   final ServiceModel service;
+  final String uuid;
 
   const ServiceCard({
     super.key,
     required this.service,
+    required this.uuid,
   });
 
   @override
@@ -18,7 +20,10 @@ class ServiceCard extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => ServiceDetailsPage(service: service),
+            builder: (context) => ServiceDetailsPage(
+              service: service,
+              uuid: uuid,
+            ),
           ),
         );
       },
@@ -61,9 +66,9 @@ class ServiceCard extends StatelessWidget {
             ),
             Row(
               children: [
-                const Text(
-                  "Based on 99 reviews",
-                  style: TextStyle(
+                Text(
+                  "Based on ${service.reviewCount} reviews",
+                  style: const TextStyle(
                     fontSize: 14,
                     fontFamily: 'Serif',
                     color: Colors.grey,
@@ -78,7 +83,7 @@ class ServiceCard extends StatelessWidget {
                       size: 18,
                     ),
                     Text(
-                      service.rating.toString(),
+                      '${service.ratingCount}',
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,

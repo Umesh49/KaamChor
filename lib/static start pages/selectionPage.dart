@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'login_regis/login.dart';
+import '../login_regis/login.dart';
+import '../notifiers/usertype.dart';
 
 class SelectionPage extends StatefulWidget {
   const SelectionPage({super.key});
@@ -90,7 +91,7 @@ class _SelectionPageState extends State<SelectionPage> {
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => LoginPage(),
+                    builder: (context) => const LoginPage(),
                   ),
                 );
               },
@@ -152,14 +153,5 @@ class _SelectionPageState extends State<SelectionPage> {
         ],
       ),
     );
-  }
-}
-
-class UserTypeProvider extends ChangeNotifier {
-  String userType = '';
-
-  void setUserType(String type) {
-    userType = type;
-    notifyListeners();
   }
 }

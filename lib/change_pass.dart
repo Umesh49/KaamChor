@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:kaamchor/constant/appbar.dart';
 import 'package:kaamchor/constant/color.dart';
-import 'package:kaamchor/splash_screen.dart';
+import 'package:kaamchor/static%20start%20pages/splash_screen.dart';
 
 import 'api/mainUrl.dart';
 

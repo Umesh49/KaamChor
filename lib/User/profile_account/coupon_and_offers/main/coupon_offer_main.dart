@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../constant/appbar.dart';
-import '../../../constant/color.dart';
-import 'coupon_list.dart';
+import '../../../../constant/appbar.dart';
+import '../../../../constant/color.dart';
+import '../coupon_list.dart';
 
 class CouponAndOffer extends StatelessWidget {
   const CouponAndOffer({Key? key}) : super(key: key);

@@ -6,12 +6,12 @@ import '../api/register.dart';
 import '../constant/appbar.dart';
 import '../constant/body.dart';
 import '../constant/color.dart';
-import '../selectionPage.dart';
+import '../notifiers/usertype.dart';
+import '../notifiers/uuid.dart';
 import 'login.dart';
 
 class RegistrationPage extends StatefulWidget {
-  const RegistrationPage({Key? key}) : super(key: key);
-
+  const RegistrationPage({super.key});
   @override
   State<RegistrationPage> createState() => _RegistrationPageState();
 }
@@ -47,7 +47,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
       if (success) {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (BuildContext context) => const LoginPage(),
+            builder: (BuildContext context) => LoginPage(),
           ),
         );
       }
@@ -55,9 +55,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
   }
 
   Future<bool> _register(BuildContext context) async {
-    final fullName = _fullNameController.text;
+    final name = _fullNameController.text;
     final email = _emailController.text;
-    final phoneNumber = _phoneNumberController.text;
+    final phone = _phoneNumberController.text;
     final password = _passwordController.text;
     final userType =
         Provider.of<UserTypeProvider>(context, listen: false).userType;
@@ -65,13 +65,12 @@ class _RegistrationPageState extends State<RegistrationPage> {
 
     try {
       final response = await registrationService.registerUser(
-          userType, fullName, email, phoneNumber, password);
-
-      if (response['message'] == 'Registration successful') {
+          userType, name, email, phone, password);
+      if (response.containsKey('message') &&
+          response['message'] == 'Registration successful') {
         final userUuid = response['user_uuid'];
         Provider.of<UserUuidProvider>(context, listen: false)
             .setUserUuid(userUuid);
-
         _showSnackBar(
           title: 'Success',
           message: 'Registration successful.',
@@ -159,7 +158,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
     }
 
     final passwordRegex = RegExp(
-        r'^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*()_+])[A-Za-z0-9!@#$%^&*()_+]{8,}$');
+        r'^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*()_+])[A-Za-z0-9!@#$%^&*()_+]{8,}$');
+
     if (_passwordController.text.isEmpty) {
       _passwordError = "Password is required";
       _showSnackBar(
@@ -456,16 +456,5 @@ class _RegistrationPageState extends State<RegistrationPage> {
         ),
       ),
     );
-  }
-}
-
-class UserUuidProvider with ChangeNotifier {
-  String? _userUuid;
-
-  String? get userUuid => _userUuid;
-
-  void setUserUuid(String uuid) {
-    _userUuid = uuid;
-    notifyListeners();
   }
 }

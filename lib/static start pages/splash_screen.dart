@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kaamchor/start_page.dart';
+import 'package:kaamchor/static%20start%20pages/start_page.dart';
 import 'package:video_player/video_player.dart';
 
 class SplashScreen extends StatefulWidget {

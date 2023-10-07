@@ -10,32 +10,32 @@ class CouponList extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
       children: const [
-        CouponCard(
+        CouponCardUi(
           title: '15% off on digital payment',
           couponCode: 'DIGITALSAVE',
           image: 'assets/coupons/DigitalSave.png',
         ),
-        CouponCard(
+        CouponCardUi(
           title: '100 Rs off on your first Repair',
           couponCode: 'FIRSTREPAIR',
           image: 'assets/coupons/FirstRepair.png',
         ),
-        CouponCard(
+        CouponCardUi(
           title: 'First repair is free',
           couponCode: 'FIRSTFREE',
           image: 'assets/coupons/FirstTime.png',
         ),
-        CouponCard(
+        CouponCardUi(
           title: 'Refer app to friend and get 20% off',
           couponCode: 'REFER20',
           image: 'assets/coupons/Refer20.png',
         ),
-        CouponCard(
+        CouponCardUi(
           title: '10% off on any repair service',
           couponCode: 'REPAIR10',
           image: 'assets/coupons/Repair10.png',
         ),
-        CouponCard(
+        CouponCardUi(
           title: '20% off instantly on any repair',
           couponCode: 'SAVE20NOW',
           image: 'assets/coupons/Save20Now.png',
