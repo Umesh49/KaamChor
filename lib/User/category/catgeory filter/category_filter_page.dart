@@ -1,43 +1,34 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'package:kaamchor/constant/appbar.dart';
+import 'package:kaamchor/api/fetch_services.dart';
 
-import '../../constant/color.dart';
-import '../../model/ServiceModel.dart';
-import 'filtered_cards_UI.dart';
+import '../../../constant/appbar.dart';
+import '../../../constant/color.dart';
+import '../../../model/ServiceModel.dart';
+import 'category_filter_cards_ui.dart';
 
-class CategoryFilter extends StatefulWidget {
+class CategoryFilterPage extends StatefulWidget {
+  final String uuid;
   final int categoryId;
   final String title;
-  const CategoryFilter(
-      {super.key, required this.categoryId, required this.title});
+
+  const CategoryFilterPage({
+    Key? key,
+    required this.categoryId,
+    required this.title,
+    required this.uuid,
+  }) : super(key: key);
 
   @override
-  State<CategoryFilter> createState() => _CategoryFilterState();
+  State<CategoryFilterPage> createState() => _CategoryFilterPageState();
 }
 
-class _CategoryFilterState extends State<CategoryFilter> {
+class _CategoryFilterPageState extends State<CategoryFilterPage> {
   late Future<List<ServiceModel>> services;
 
   @override
   void initState() {
     super.initState();
-    services = _fetchServices(widget.categoryId);
-  }
-
-  Future<List<ServiceModel>> _fetchServices(int categoryId) async {
-    const baseUrl = 'http://192.168.141.83:8000/api/services/';
-    final Uri uri = Uri.parse('$baseUrl?common_service_id=$categoryId');
-    final response = await http.get(uri);
-
-    if (response.statusCode == 200) {
-      final List<dynamic> data = jsonDecode(response.body);
-      return data.map((json) => ServiceModel.fromJson(json)).toList();
-    } else {
-      throw Exception('Server Error');
-    }
+    services = CategoryApi.fetchServicesByCategory(widget.categoryId);
   }
 
   @override
@@ -68,7 +59,8 @@ class _CategoryFilterState extends State<CategoryFilter> {
               itemCount: serviceList.length,
               itemBuilder: (BuildContext context, int index) {
                 final service = serviceList[index];
-                return FilteredListCards(
+                return CategoryFilterCardUi(
+                  uuid: widget.uuid,
                   service: service,
                   filterCommonServiceId: widget.categoryId,
                 );
