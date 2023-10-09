@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constant/body.dart';
 import '../../../model/ServiceModel.dart';
-import '../../orders & payments/serviceDetails/serviceDetailsPage.dart';
+import '../../orders & payments/serviceDetails/service_details_page.dart';
 
 class PopularCard extends StatefulWidget {
   final String uuid;

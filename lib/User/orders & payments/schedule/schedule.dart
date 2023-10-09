@@ -39,7 +39,7 @@ class _SchedulePageState extends State<SchedulePage> {
 
   void navigateToCheckOutPage() {
     if (selectedTimeSlot.isEmpty || currentAddress.isEmpty) {
-      _showAddressErrorPopup();
+      _showAddressErrorPopup(context);
     } else {
       final selectedDate = _selectedDate.add(Duration(days: selectedDateIndex));
       final dayFormat = DateFormat('dd');
@@ -84,85 +84,149 @@ class _SchedulePageState extends State<SchedulePage> {
     }
   }
 
-  void _showTimeSlotErrorPopup() {
+  void _showTimeSlotErrorPopup(BuildContext context) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text(
-            "Time Slot Not Selected",
-            style: TextStyle(
-              fontFamily: 'Serif',
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.teal,
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: Colors.white,
             ),
-          ),
-          content: const Text(
-            "Please select a time slot before proceeding.",
-            style: TextStyle(
-              fontFamily: 'Serif',
-              fontSize: 16,
-              color: Colors.black,
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text(
-                'OK',
-                style: TextStyle(
-                  fontFamily: 'Serif',
-                  fontSize: 16,
-                  color: Colors.teal,
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                const Icon(
+                  Icons.error_outline,
+                  color: Colors.red,
+                  size: 48,
                 ),
-              ),
+                const SizedBox(height: 16),
+                const Text(
+                  "Time Slot Selection Required",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Serif',
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.red,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  "Please ensure you have selected a time slot before proceeding with your request.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Serif',
+                    fontSize: 18,
+                    color: Colors.black,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    primary: Colors.teal,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    child: Text(
+                      'OK',
+                      style: TextStyle(
+                        fontFamily: 'Serif',
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         );
       },
     );
   }
 
-  void _showAddressErrorPopup() {
+  void _showAddressErrorPopup(BuildContext context) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text(
-            "Address Not Entered",
-            style: TextStyle(
-              fontFamily: 'Serif',
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.teal,
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: Colors.white,
             ),
-          ),
-          content: const Text(
-            "Please enter your address before proceeding.",
-            style: TextStyle(
-              fontFamily: 'Serif',
-              fontSize: 16,
-              color: Colors.black,
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text(
-                'OK',
-                style: TextStyle(
-                  fontFamily: 'Serif',
-                  fontSize: 16,
-                  color: Colors.teal,
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                const Icon(
+                  Icons.error_outline,
+                  color: Colors.red,
+                  size: 48,
                 ),
-              ),
+                const SizedBox(height: 16),
+                const Text(
+                  "Address Not Provided",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Serif',
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.red,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  "Please make sure you have entered your complete address before proceeding with your request.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Serif',
+                    fontSize: 18,
+                    color: Colors.black,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.teal,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    child: Text(
+                      'OK',
+                      style: TextStyle(
+                        fontFamily: 'Serif',
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         );
       },
     );
@@ -176,7 +240,7 @@ class _SchedulePageState extends State<SchedulePage> {
         child: GestureDetector(
           onTap: () {
             if (currentAddress.isEmpty) {
-              _showAddressErrorPopup();
+              _showAddressErrorPopup(context);
             }
           },
           child: Text(
@@ -354,9 +418,9 @@ class _SchedulePageState extends State<SchedulePage> {
                 ElevatedButton(
                   onPressed: () {
                     if (selectedTimeSlot.isEmpty) {
-                      _showTimeSlotErrorPopup();
+                      _showTimeSlotErrorPopup(context);
                     } else if (currentAddress.isEmpty) {
-                      _showAddressErrorPopup();
+                      _showAddressErrorPopup(context);
                     } else {
                       navigateToCheckOutPage();
                     }
@@ -364,6 +428,8 @@ class _SchedulePageState extends State<SchedulePage> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.transparent,
                     elevation: 0,
+                    shadowColor: Colors.transparent,
+                    surfaceTintColor: Colors.transparent,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -388,7 +454,7 @@ class _SchedulePageState extends State<SchedulePage> {
                       ),
                     ),
                   ),
-                ),
+                )
               ],
             ),
           ),

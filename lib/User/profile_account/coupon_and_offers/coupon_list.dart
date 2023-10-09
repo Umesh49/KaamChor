@@ -21,8 +21,8 @@ class CouponList extends StatelessWidget {
           image: 'assets/coupons/FirstRepair.png',
         ),
         CouponCardUi(
-          title: 'First repair is free',
-          couponCode: 'FIRSTFREE',
+          title: 'First repair gets 50% off',
+          couponCode: 'FIRST50',
           image: 'assets/coupons/FirstTime.png',
         ),
         CouponCardUi(

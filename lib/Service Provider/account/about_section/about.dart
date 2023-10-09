@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/Service%20Provider/account/about_section/privacy_policy.dart';
+import 'package:kaamchor/Service%20Provider/account/about_section/terms_conditions.dart';
 import 'package:kaamchor/constant/appbar.dart';
 import 'package:kaamchor/constant/body.dart';
 import 'package:kaamchor/constant/color.dart';
@@ -42,14 +44,22 @@ class _AboutState extends State<About> {
                 "T&C",
                 Icons.book_outlined,
                 () {
-                  Navigator.of(context).pushReplacementNamed('/termsPage');
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const TermsCondition(),
+                    ),
+                  );
                 },
               ),
               _buildCard(
                 "Privacy",
                 Icons.lock_outline,
                 () {
-                  Navigator.of(context).pushReplacementNamed('/privacyPage');
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(
+                      builder: (context) => const PrivacyPolicy(),
+                    ),
+                  );
                 },
               ),
             ],
