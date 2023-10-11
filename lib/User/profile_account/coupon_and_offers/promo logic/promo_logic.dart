@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kaamchor/User/profile_account/coupon_and_offers/main/coupon_offer_main.dart';
 import 'package:kaamchor/model/ServicePaymentData.dart';
 
 class PromoLogic extends StatefulWidget {
@@ -117,6 +118,26 @@ class _PromoLogicState extends State<PromoLogic> {
             ],
           ),
           const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                onPressed: _checkAvailableCoupons,
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.blue,
+                ),
+                child: const Text(
+                  "Check Available Coupons",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontFamily: 'Serif',
+                    color: Colors.blue,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -141,5 +162,16 @@ class _PromoLogicState extends State<PromoLogic> {
         });
       }
     }
+  }
+
+  void _checkAvailableCoupons() {
+    Navigator.push(context,
+        MaterialPageRoute(builder: (context) => const CouponAndOffer()));
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _promoCodeController.dispose();
   }
 }
