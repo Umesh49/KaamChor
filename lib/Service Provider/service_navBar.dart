@@ -1,17 +1,18 @@
-import 'package:bottom_navy_bar/bottom_navy_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:kaamchor/constant/color.dart';
 
-import '../constant/color.dart';
 import 'account/profile.dart';
-import 'home/bookings.dart';
 import 'home/homepage.dart';
+import 'job_apply/job_application.dart';
+import 'map.dart';
 import 'payments.dart';
 
 class ServiceNavBar extends StatefulWidget {
-  final String userUuid;
+  final String uuid;
   final String userType;
-  const ServiceNavBar(
-      {super.key, required this.userUuid, required this.userType});
+
+  const ServiceNavBar({super.key, required this.uuid, required this.userType});
+
   @override
   State<ServiceNavBar> createState() => _ServiceNavBarState();
 }
@@ -35,10 +36,17 @@ class _ServiceNavBarState extends State<ServiceNavBar> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
-      SpHomePage(userUuid: widget.userUuid, userType: widget.userType),
-      ServiceBooking(userUuid: widget.userUuid, userType: widget.userType),
-      Payments(userUuid: widget.userUuid, userType: widget.userType),
-      ServiceProfile(userUuid: widget.userUuid, userType: widget.userType),
+      SpHomePage(userUuid: widget.uuid, userType: widget.userType),
+      StaticMap(),
+      Container(),
+      Payments(
+        userUuid: widget.uuid,
+        userType: widget.userType,
+        paymentId: '',
+        totalAmount: 0,
+        isSuccess: true,
+      ),
+      ServiceProfile(userUuid: widget.uuid, userType: widget.userType),
     ];
 
     return Scaffold(
@@ -51,49 +59,70 @@ class _ServiceNavBarState extends State<ServiceNavBar> {
           });
         },
       ),
-      bottomNavigationBar: BottomNavyBar(
-        selectedIndex: _pageIndex,
-        onItemSelected: (int index) {
-          setState(() {
-            _pageIndex = index;
-          });
-          _pageController.animateToPage(
-            index,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
-          );
-        },
-        items: [
-          BottomNavyBarItem(
-            icon: const Icon(Icons.home),
-            title: const Text('Home'),
-            activeColor: NavBarColor.activeColor,
-            inactiveColor: NavBarColor.inactiveColor,
-          ),
-          BottomNavyBarItem(
-            icon: const Icon(Icons.book),
-            title: const Text('Bookings'),
-            activeColor: NavBarColor.activeColor,
-            inactiveColor: NavBarColor.inactiveColor,
-          ),
-          BottomNavyBarItem(
-            icon: const Icon(Icons.payment),
-            title: const Text('Payments'),
-            activeColor: NavBarColor.activeColor,
-            inactiveColor: NavBarColor.inactiveColor,
-          ),
-          BottomNavyBarItem(
-            icon: const Icon(Icons.person),
-            title: const Text('Account'),
-            activeColor: NavBarColor.activeColor,
-            inactiveColor: NavBarColor.inactiveColor,
-          ),
-        ],
-        backgroundColor: NavBarColor.navBgcolor,
-        showElevation: true,
-        itemCornerRadius: 24,
-        curve: Curves.easeInOut,
-        iconSize: 24,
+      bottomNavigationBar: Theme(
+        data: Theme.of(context).copyWith(
+          canvasColor: appBarColor,
+          primaryColor: Colors.white,
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _pageIndex,
+          selectedItemColor: Colors.teal,
+          unselectedItemColor: Colors.white70,
+          onTap: (int index) {
+            if (index == 2) {
+              Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => JobApplication(
+                  userUuid: widget.uuid,
+                ),
+              ));
+            } else {
+              setState(() {
+                _pageIndex = index;
+              });
+              _pageController.animateToPage(
+                index,
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeInOut,
+              );
+            }
+          },
+          items: <BottomNavigationBarItem>[
+            const BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            const BottomNavigationBarItem(
+              icon: Icon(Icons.map_outlined),
+              label: 'Maps',
+            ),
+            BottomNavigationBarItem(
+              icon: Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.teal,
+                ),
+                child: Center(
+                  child: Icon(
+                    Icons.add,
+                    size: 30,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              label: 'Job Application',
+            ),
+            const BottomNavigationBarItem(
+              icon: Icon(Icons.payment),
+              label: 'Payments',
+            ),
+            const BottomNavigationBarItem(
+              icon: Icon(Icons.person),
+              label: 'Account',
+            ),
+          ],
+        ),
       ),
     );
   }

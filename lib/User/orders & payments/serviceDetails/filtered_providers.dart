@@ -4,7 +4,6 @@ import 'package:kaamchor/constant/color.dart';
 import 'package:kaamchor/rating.dart';
 
 import '../../../api/fetch_services.dart';
-import '../../../api/mainUrl.dart';
 import '../../../model/JobSeekerHalfData.dart';
 
 class ServiceProviderPage extends StatefulWidget {
@@ -25,7 +24,7 @@ class ServiceProviderPage extends StatefulWidget {
 
 class _ServiceProviderPageState extends State<ServiceProviderPage> {
   late JobSeekerHalfData currentJobSeekerData;
-  final filteredApi = FilterProviderApi(apiUrl);
+  final filteredApi = FilterProviderApi();
   late Future<List<JobSeekerHalfData>> futureJobSeekers =
       filteredApi.fetchFilteredJobSeekers(widget.selectedServiceName);
 

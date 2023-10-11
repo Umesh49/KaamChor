@@ -25,4 +25,23 @@ class ServicePaymentData {
     required this.selectedMonth,
     required this.selectedYear,
   });
+
+  factory ServicePaymentData.fromJson(Map<String, dynamic> json) {
+    final service = ServiceModel.fromJson(json['service'] ?? {});
+    final jobSeekerData =
+        JobSeekerHalfData.fromJson(json['jobSeekerData'] ?? {});
+
+    return ServicePaymentData(
+      service: service,
+      jobSeekerData: jobSeekerData,
+      uuid: json['uuid'] ?? '',
+      selectedTimeSlot: json['selectedTimeSlot'] ?? '',
+      selectedAddress: json['selectedAddress'] ?? '',
+      selectedDate: json['selectedDate'] ?? '',
+      selectedDay: json['selectedDay'] ?? 0,
+      selectedDayOfWeek: json['selectedDayOfWeek'] ?? '',
+      selectedMonth: json['selectedMonth'] ?? '',
+      selectedYear: json['selectedYear'] ?? 0,
+    );
+  }
 }

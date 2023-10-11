@@ -33,6 +33,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
     double subtotal = normalPrice - couponPrice + tax;
     double onlineServiceTax = 0.05 * normalPrice;
     double total = subtotal + visitingCharge + onlineServiceTax;
+    total = double.parse(total.toStringAsFixed(2));
 
     return Scaffold(
       appBar: AppBar(
@@ -61,7 +62,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 });
               },
             ),
-            const SizedBox(height: 16),
             _buildRepairCosts(
               "Normal Price",
               "\u20B9 $normalPrice",
@@ -292,7 +292,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => RazorPayment(
+                  builder: (context) => PaymentScreen(
                     servicePaymentData: widget.servicePaymentData,
                     uuid: widget.uuid,
                     totalAmount: total,

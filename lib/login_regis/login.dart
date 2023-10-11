@@ -270,7 +270,7 @@ class _LoginPageState extends State<LoginPage> {
                           style: urlTextStyle,
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {
-                              Navigator.pushReplacement(
+                              Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) =>

@@ -47,7 +47,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
       if (success) {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (BuildContext context) => LoginPage(),
+            builder: (BuildContext context) => const LoginPage(),
           ),
         );
       }
@@ -221,6 +221,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: buildBackButton(context),
         centerTitle: true,
         backgroundColor: bgColor,
         title: Text(
@@ -334,7 +335,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
           ],
         ),
       ),
-      bottomSheet: Container(
+      bottomNavigationBar: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         color: Colors.teal,
@@ -349,7 +350,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
               onTap: () {
                 Navigator.of(context).pushReplacement(
                   MaterialPageRoute(
-                    builder: (BuildContext context) => LoginPage(),
+                    builder: (BuildContext context) => const LoginPage(),
                   ),
                 );
               },

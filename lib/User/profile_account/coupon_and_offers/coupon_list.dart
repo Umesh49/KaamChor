@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'coupon_card_UI.dart';
 
 class CouponList extends StatelessWidget {
-  const CouponList({Key? key}) : super(key: key);
+  const CouponList(
+      {Key? key, required Null Function(dynamic couponCode) onCouponSelected})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

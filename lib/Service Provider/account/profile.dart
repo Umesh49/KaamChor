@@ -1,22 +1,20 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:kaamchor/Service%20Provider/account/about_section/about.dart';
 import 'package:kaamchor/Service%20Provider/account/document.dart';
-import 'package:kaamchor/Service%20Provider/account/edit_profile.dart';
 import 'package:kaamchor/Service%20Provider/account/offers.dart';
 import 'package:kaamchor/Service%20Provider/account/service_address.dart';
 import 'package:kaamchor/Service%20Provider/account/taxes.dart';
 import 'package:kaamchor/Service%20Provider/home/history.dart';
 import 'package:kaamchor/Service%20Provider/home/notification.dart';
-import 'package:kaamchor/api/mainUrl.dart';
 import 'package:kaamchor/change_pass.dart';
 import 'package:kaamchor/constant/appbar.dart';
 import 'package:kaamchor/constant/color.dart';
 
+import '../../api/fetch_services.dart';
+import '../../api/mainUrl.dart';
 import '../../constant/body.dart';
-import '../../splash_screen.dart';
+import '../../model/ServicePaymentData.dart';
+import '../../static start pages/splash_screen.dart';
 
 class ServiceProfile extends StatefulWidget {
   final String userUuid;
@@ -33,18 +31,27 @@ class ServiceProfile extends StatefulWidget {
 }
 
 class _ServiceProfileState extends State<ServiceProfile> {
-  Future<Map<String, dynamic>> fetchUserData(String userUuid) async {
-    final response = await http.get(Uri.parse('$apiUrl/jobseeker/$userUuid/'));
+  Map<String, dynamic> userData = {};
+  late ServicePaymentData servicePaymentData;
 
-    if (response.statusCode == 200) {
-      return jsonDecode(response.body);
-    } else {
-      throw Exception('Failed to load user data');
-    }
+  @override
+  void initState() {
+    super.initState();
+    fetchData();
+  }
+
+  void fetchData() async {
+    final userDataFetcher = UserDataFetcher();
+    final fetchedData = await userDataFetcher.fetchUserData(widget.userUuid);
+
+    setState(() {
+      userData = fetchedData;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    String profileImageData = "$apiUrl/${userData['profileImage'] ?? ''}";
     return Scaffold(
       appBar: AppBar(
         leading: Container(),
@@ -54,25 +61,6 @@ class _ServiceProfileState extends State<ServiceProfile> {
           style: appBarTextStyle,
         ),
         centerTitle: true,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 5.0),
-            child: IconButton(
-              icon: const Icon(
-                Icons.mode_edit,
-                color: appBarIcons,
-              ),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const EditProfile(),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -80,40 +68,32 @@ class _ServiceProfileState extends State<ServiceProfile> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              FutureBuilder<Map<String, dynamic>>(
-                future: fetchUserData(widget.userUuid),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const CircularProgressIndicator();
-                  } else if (snapshot.hasError || snapshot.data == null) {
-                    return const Text('Error: Failed to load user data');
-                  } else {
-                    final userData = snapshot.data!;
-                    final userName = userData['name'];
-                    final userPhone = userData['phone'];
-                    final userImagePath = userData['profileImage'];
-                    final userImageUrl = '$apiUrl$userImagePath';
-
-                    return SizedBox(
-                      height: 200,
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: CircleAvatar(
-                              radius: 100,
-                              backgroundImage:
-                                  const AssetImage("assets/template/user.png"),
-                              foregroundImage: NetworkImage(userImageUrl),
-                            ),
+              SizedBox(
+                height: 220,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Colors.tealAccent,
+                            width: 4,
                           ),
-                          const SizedBox(height: 16),
-                          Text(userName, style: profileNameTextStyle),
-                          Text(userPhone, style: profileNumTextStyle),
-                        ],
+                        ),
+                        child: CircleAvatar(
+                          radius: 80,
+                          backgroundImage:
+                              const AssetImage("assets/template/user.png"),
+                          foregroundImage: NetworkImage(profileImageData),
+                        ),
                       ),
-                    );
-                  }
-                },
+                    ),
+                    const SizedBox(height: 16),
+                    Text(userData['name'] ?? '', style: profileNameTextStyle),
+                    Text(userData['phone'] ?? '', style: profileNumTextStyle),
+                  ],
+                ),
               ),
               const Divider(),
               buildSection("General", [
