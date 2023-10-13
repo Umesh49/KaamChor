@@ -34,6 +34,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
     double onlineServiceTax = 0.05 * normalPrice;
     double total = subtotal + visitingCharge + onlineServiceTax;
     total = double.parse(total.toStringAsFixed(2));
+    tax = double.parse(tax.toStringAsFixed(2));
 
     return Scaffold(
       appBar: AppBar(
@@ -289,16 +290,13 @@ class _CheckoutPageState extends State<CheckoutPage> {
           const Spacer(),
           ElevatedButton(
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => PaymentScreen(
-                    servicePaymentData: widget.servicePaymentData,
-                    uuid: widget.uuid,
-                    totalAmount: total,
-                  ),
-                ),
+              final PaymentScreen paymentScreen = PaymentScreen(
+                servicePaymentData: widget.servicePaymentData,
+                uuid: widget.uuid,
+                totalAmount: total,
+                context: context,
               );
+              paymentScreen.processPayment();
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.transparent,

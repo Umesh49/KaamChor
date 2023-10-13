@@ -4,6 +4,7 @@ import 'package:kaamchor/constant/color.dart';
 import 'package:kaamchor/rating.dart';
 
 import '../../../api/fetch_services.dart';
+import '../../../api/mainUrl.dart';
 import '../../../model/JobSeekerHalfData.dart';
 
 class ServiceProviderPage extends StatefulWidget {
@@ -33,6 +34,7 @@ class _ServiceProviderPageState extends State<ServiceProviderPage> {
     super.initState();
     futureJobSeekers = futureJobSeekers;
     currentJobSeekerData = widget.jobSeekerData;
+    print(currentJobSeekerData);
   }
 
   void _goBackWithData(JobSeekerHalfData provider) {
@@ -163,6 +165,7 @@ class ProviderInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String providerImage = ('$apiUrl/${provider.profileImage}');
     return GestureDetector(
       onTap: () {
         _showConfirmationDialog(context);
@@ -178,7 +181,8 @@ class ProviderInfoCard extends StatelessWidget {
             contentPadding: const EdgeInsets.all(5),
             leading: CircleAvatar(
               radius: 40,
-              backgroundImage: AssetImage(provider.imagePath),
+              backgroundImage: AssetImage("assets/template/user.png"),
+              foregroundImage: NetworkImage(providerImage),
             ),
             title: Text(
               provider.name,
@@ -209,7 +213,7 @@ class ProviderInfoCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Job Completed: ${provider.jobCompleted}',
+                  'Job Completed: ${provider.jobcompleted}',
                   style: const TextStyle(
                     fontSize: 16,
                     fontFamily: 'Serif',

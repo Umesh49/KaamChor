@@ -6,8 +6,8 @@ import 'package:kaamchor/model/ServicePaymentData.dart';
 
 import '../../../Service Provider/account/about_section/about.dart';
 import '../../../Service Provider/account/edit_profile.dart';
-import '../../../Service Provider/home/history.dart';
 import '../../../Service Provider/home/notification.dart';
+import '../../../Service Provider/home/wallet_history.dart';
 import '../../../api/mainUrl.dart';
 import '../../../change_pass.dart';
 import '../../../constant/appbar.dart';
@@ -61,6 +61,7 @@ class _UserProfileState extends State<UserProfile> {
 
   @override
   Widget build(BuildContext context) {
+    String profileImageData = "$apiUrl/${userData['profileImage'] ?? ''}";
     return Scaffold(
       appBar: AppBar(
         leading: Container(),
@@ -82,7 +83,7 @@ class _UserProfileState extends State<UserProfile> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const EditProfile(),
+                    builder: (context) => EditProfile(uuid: widget.uuid),
                   ),
                 );
               },
@@ -104,11 +105,10 @@ class _UserProfileState extends State<UserProfile> {
                 child: Row(
                   children: [
                     CircleAvatar(
-                      radius: 56,
+                      radius: 50,
                       backgroundImage:
                           const AssetImage('assets/template/user.png'),
-                      foregroundImage:
-                          NetworkImage(userData['profileImage'] ?? ''),
+                      foregroundImage: NetworkImage(profileImageData),
                     ),
                     const SizedBox(width: 20),
                     Column(
@@ -155,7 +155,7 @@ class _UserProfileState extends State<UserProfile> {
                         padding: const EdgeInsets.symmetric(vertical: 5),
                         child: ListTile(
                           title: Text(
-                            userData['orderCount']?.toString() ?? '0',
+                            userData['orders']?.toString() ?? '0',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontFamily: 'Serif',
@@ -284,8 +284,6 @@ class _UserProfileState extends State<UserProfile> {
         builder: (context) => UserBooking(
           userType: widget.userType,
           userUuid: widget.uuid,
-          servicePaymentData: servicePaymentData,
-          paymentId: '',
         ),
       ),
     );
@@ -294,7 +292,9 @@ class _UserProfileState extends State<UserProfile> {
   void navigateToWalletHistory() {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (context) => const WalletHistory(),
+        builder: (context) => WalletHistory(
+          uuid: widget.uuid,
+        ),
       ),
     );
   }

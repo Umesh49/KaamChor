@@ -2,15 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../../category/category items/category_items_list.dart';
 import '../../category/category items/category_items_ui.dart';
+import '../services page/services_page.dart';
 
 class CategorySection extends StatelessWidget {
   final String uuid;
-  final Function(int) onPageChange;
 
   const CategorySection({
     Key? key,
     required this.uuid,
-    required this.onPageChange,
   }) : super(key: key);
 
   @override
@@ -33,7 +32,12 @@ class CategorySection extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  onPageChange(2);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ServicesPage(uuid: uuid),
+                    ),
+                  );
                 },
                 child: const Text(
                   "View all",

@@ -51,7 +51,6 @@ class _UserHomePageState extends State<UserHomePage> {
         body: BodyWidget(
           services: services,
           uuid: widget.uuid,
-          onPageChange: widget.onPageChange,
         ),
       ),
     );
@@ -136,13 +135,11 @@ class _HeaderWidgetState extends State<HeaderWidget> {
 class BodyWidget extends StatefulWidget {
   final Future<List<ServiceModel>> services;
   final String uuid;
-  final Function(int) onPageChange;
 
   const BodyWidget({
     super.key,
     required this.services,
     required this.uuid,
-    required this.onPageChange,
   });
 
   @override
@@ -156,7 +153,9 @@ class _BodyWidgetState extends State<BodyWidget> {
       shrinkWrap: true,
       scrollDirection: Axis.vertical,
       children: [
-        CategorySection(uuid: widget.uuid, onPageChange: widget.onPageChange),
+        CategorySection(
+          uuid: widget.uuid,
+        ),
         const Divider(
           height: 1,
           thickness: 1,

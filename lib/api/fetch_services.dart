@@ -9,10 +9,10 @@ import '../model/ServiceSeekerModel.dart';
 import 'mainUrl.dart';
 
 class ServiceApi {
-  static const baseUrl = 'http://192.168.141.83:8000/api/services/';
-
   static Future<List<ServiceModel>> fetchServices() async {
-    final response = await http.get(Uri.parse(baseUrl));
+    final response = await http.get(
+      Uri.parse('$apiUrl/services/'),
+    );
 
     if (response.statusCode == 200) {
       final List<dynamic> data = jsonDecode(response.body);
@@ -29,8 +29,8 @@ class ServiceApi {
 class CategoryApi {
   static Future<List<ServiceModel>> fetchServicesByCategory(
       int categoryId) async {
-    const baseUrl = 'http://192.168.141.83:8000/api/services/';
-    final Uri uri = Uri.parse('$baseUrl?common_service_id=$categoryId');
+    final Uri uri =
+        Uri.parse('$apiUrl/services/?common_service_id=$categoryId');
     final response = await http.get(uri);
 
     if (response.statusCode == 200) {
