@@ -32,24 +32,26 @@ class JobSeeker {
   });
 
   factory JobSeeker.fromJson(Map<String, dynamic> json) {
-    final List<dynamic> selectedServicesJson = json['selected_services'];
+    final List<dynamic>? selectedServicesJson = json['selected_services'];
 
     return JobSeeker(
-      userUuid: json['user_uuid'],
-      email: json['email'],
-      password: json['password'],
-      name: json['name'],
-      phone: json['phone'],
-      aadharCardUrl: json['aadhar_card'],
-      panCardUrl: json['pan_card'],
-      professionalCertificateUrl: json['professional_certificate'],
-      profileImageUrl: json['profileImage'],
-      about: json['about'],
-      selectedServices: selectedServicesJson
-          .map((serviceJson) => ServiceModel.fromJson(serviceJson))
-          .toList(),
-      jobcompleted: json['jobcompleted'],
-      rating: json['rating'],
+      userUuid: json['user_uuid'] ?? '',
+      email: json['email'] ?? '',
+      password: json['password'] ?? '',
+      name: json['name'] ?? '',
+      phone: json['phone'] ?? '',
+      aadharCardUrl: json['aadhar_card'] ?? '',
+      panCardUrl: json['pan_card'] ?? '',
+      professionalCertificateUrl: json['professional_certificate'] ?? '',
+      profileImageUrl: json['profileImage'] ?? '',
+      about: json['about'] ?? '',
+      selectedServices: selectedServicesJson != null
+          ? selectedServicesJson
+              .map((serviceJson) => ServiceModel.fromJson(serviceJson))
+              .toList()
+          : [],
+      jobcompleted: json['jobcompleted'] ?? '',
+      rating: json['rating'] ?? '',
     );
   }
 }

@@ -1,16 +1,43 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:kaamchor/constant/appbar.dart';
-import 'package:kaamchor/constant/body.dart';
-import 'package:kaamchor/constant/color.dart';
+
+import '../api/mainUrl.dart';
+import '../constant/color.dart';
+import '../model/PaymentData.dart';
 
 class Payments extends StatefulWidget {
-  const Payments({Key? key}) : super(key: key);
+  final String userUuid;
+  final String userType;
+
+  Payments({
+    Key? key,
+    required this.userUuid,
+    required this.userType,
+  });
 
   @override
   State<Payments> createState() => _PaymentsState();
 }
 
 class _PaymentsState extends State<Payments> {
+  Future<List<PaymentData>> fetchPaymentData(String userUuid) async {
+    final response = await http.get(Uri.parse('$apiUrl/payment/$userUuid/'));
+
+    if (response.statusCode == 200) {
+      final List<dynamic> data = jsonDecode(response.body);
+      print('Received data from API: $data');
+      final paymentDataList =
+          data.map((item) => PaymentData.fromJson(item)).toList();
+      return paymentDataList;
+    } else {
+      print('Failed to fetch booking data: ${response.statusCode}');
+      throw Exception('Failed to fetch booking data');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,38 +49,64 @@ class _PaymentsState extends State<Payments> {
         ),
         centerTitle: true,
         backgroundColor: appBarColor,
-        actions: [
-          buildBell(context),
-        ],
       ),
-      body: ListView(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Card(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: const BorderSide(),
-              ),
-              child: Column(
-                children: [
-                  CustomerData(),
-                  const Divider(
-                    height: 2,
-                    color: Colors.black,
-                  ),
-                  buildRow("Payment ID", "#598", null),
-                  horizontalDivider(),
-                  buildRow("Payment Status", "Paid", null),
-                  horizontalDivider(),
-                  buildRow("Payment Method", "Wallet", null),
-                  horizontalDivider(),
-                  buildRow("Amount", "10", rupee),
-                ],
-              ),
+      body: FutureBuilder<List<PaymentData>>(
+        future: fetchPaymentData(widget.userUuid),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          } else if (snapshot.hasError) {
+            return Center(child: Text('Error: ${snapshot.error}'));
+          } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+            return const Center(child: Text('No payment data found.'));
+          } else {
+            final paymentDataList = snapshot.data!;
+            return ListView.builder(
+              itemCount: paymentDataList.length,
+              itemBuilder: (context, index) {
+                final paymentData = paymentDataList[index];
+                return PaymentCard(paymentData);
+              },
+            );
+          }
+        },
+      ),
+    );
+  }
+}
+
+class PaymentCard extends StatelessWidget {
+  final PaymentData paymentData;
+
+  PaymentCard(this.paymentData);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(10),
+      child: Card(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: const BorderSide(),
+        ),
+        child: Column(
+          children: [
+            CustomerData(
+                paymentData.serviceName, paymentData.orderID.toString()),
+            const Divider(
+              height: 2,
+              color: Colors.black,
             ),
-          ),
-        ],
+            buildRow("Payment ID", paymentData.paymentId),
+            horizontalDivider(),
+            buildRow("Payment Status", paymentData.status),
+            horizontalDivider(),
+            buildRow(
+              "Amount",
+              "\u20B9 ${paymentData.amount}",
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -66,7 +119,7 @@ Widget horizontalDivider() {
   );
 }
 
-Widget buildRow(String title, String content, IconData? iconData) {
+Widget buildRow(String title, String content) {
   return Padding(
     padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 16),
     child: Row(
@@ -77,30 +130,17 @@ Widget buildRow(String title, String content, IconData? iconData) {
           style: const TextStyle(
               fontFamily: 'Serif', fontSize: 18, color: Colors.black54),
         ),
-        Row(
-          children: [
-            Text(
-              content,
-              style: const TextStyle(
-                  fontFamily: 'Serif', fontSize: 18, color: Colors.black54),
-            ),
-            if (iconData != null)
-              Padding(
-                padding: const EdgeInsets.only(left: 4),
-                child: Icon(
-                  iconData,
-                  color: Colors.black54,
-                  size: 20,
-                ),
-              ),
-          ],
+        Text(
+          content,
+          style: const TextStyle(
+              fontFamily: 'Serif', fontSize: 18, color: Colors.black54),
         ),
       ],
     ),
   );
 }
 
-Widget CustomerData() {
+Widget CustomerData(String name, String orderID) {
   return Container(
     decoration: const BoxDecoration(
       color: Colors.tealAccent,
@@ -110,20 +150,20 @@ Widget CustomerData() {
       ),
     ),
     padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-    child: const Row(
+    child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          "Umesh Yadav",
-          style: TextStyle(
+          name,
+          style: const TextStyle(
             fontFamily: 'Serif',
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
         ),
         Text(
-          "#54322",
-          style: TextStyle(
+          'Order ID: $orderID',
+          style: const TextStyle(
             fontFamily: 'Serif',
             fontSize: 18,
             fontWeight: FontWeight.bold,

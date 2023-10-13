@@ -59,8 +59,9 @@ class _SchedulePageState extends State<SchedulePage> {
         jobSeekerData: JobSeekerHalfData(
           name: widget.jobSeekerHalfData.name,
           rating: widget.jobSeekerHalfData.rating,
-          imagePath: widget.jobSeekerHalfData.imagePath,
-          jobCompleted: widget.jobSeekerHalfData.jobCompleted,
+          profileImage: widget.jobSeekerHalfData.profileImage,
+          jobcompleted: widget.jobSeekerHalfData.jobcompleted,
+          user_uuid: widget.jobSeekerHalfData.user_uuid,
         ),
         uuid: widget.uuid,
         selectedTimeSlot: selectedTime,
@@ -132,7 +133,7 @@ class _SchedulePageState extends State<SchedulePage> {
                     Navigator.of(context).pop();
                   },
                   style: ElevatedButton.styleFrom(
-                    primary: Colors.teal,
+                    backgroundColor: Colors.teal,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -528,8 +529,7 @@ class _SchedulePageState extends State<SchedulePage> {
           ],
         ),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: bottomCheckout(),
+      bottomNavigationBar: bottomCheckout(),
     );
   }
 }

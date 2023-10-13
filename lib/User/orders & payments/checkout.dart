@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kaamchor/User/orders%20&%20payments/razorPayment.dart';
+import 'package:kaamchor/User/orders%20&%20payments/razor_payment.dart';
 
 import '../../constant/appbar.dart';
 import '../../constant/color.dart';

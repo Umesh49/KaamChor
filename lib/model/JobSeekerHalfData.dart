@@ -1,22 +1,25 @@
 class JobSeekerHalfData {
   final String name;
   final double rating;
-  final int jobCompleted;
-  final String imagePath;
+  final int jobcompleted;
+  final String profileImage;
+  final String user_uuid;
 
   JobSeekerHalfData({
     required this.name,
     required this.rating,
-    required this.jobCompleted,
-    required this.imagePath,
+    required this.jobcompleted,
+    required this.profileImage,
+    required this.user_uuid,
   });
 
   factory JobSeekerHalfData.fromJson(Map<String, dynamic> json) {
     return JobSeekerHalfData(
       name: json['name'] ?? '',
       rating: json['rating'] ?? 0.0,
-      jobCompleted: json['jobCompleted'] ?? 0,
-      imagePath: json['imagePath'] ?? '',
+      jobcompleted: json['jobcompleted'] ?? 0,
+      profileImage: json['profileImage'] ?? '',
+      user_uuid: json['user_uuid'] ?? '',
     );
   }
 
@@ -24,8 +27,9 @@ class JobSeekerHalfData {
     return {
       'name': name,
       'rating': rating,
-      'jobCompleted': jobCompleted,
-      'imagePath': imagePath,
+      'jobcompleted': jobcompleted,
+      'profileImage': profileImage,
+      'user_uuid': user_uuid,
     };
   }
 }

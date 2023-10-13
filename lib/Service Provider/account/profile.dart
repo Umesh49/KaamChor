@@ -4,8 +4,8 @@ import 'package:kaamchor/Service%20Provider/account/document.dart';
 import 'package:kaamchor/Service%20Provider/account/offers.dart';
 import 'package:kaamchor/Service%20Provider/account/service_address.dart';
 import 'package:kaamchor/Service%20Provider/account/taxes.dart';
-import 'package:kaamchor/Service%20Provider/home/history.dart';
 import 'package:kaamchor/Service%20Provider/home/notification.dart';
+import 'package:kaamchor/Service%20Provider/home/wallet_history.dart';
 import 'package:kaamchor/change_pass.dart';
 import 'package:kaamchor/constant/appbar.dart';
 import 'package:kaamchor/constant/color.dart';
@@ -144,7 +144,8 @@ class _ServiceProfileState extends State<ServiceProfile> {
                   () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (context) => const WalletHistory(),
+                        builder: (context) =>
+                            WalletHistory(uuid: widget.userUuid),
                       ),
                     );
                   },

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../api/fetch_services.dart';
+import '../../../api/mainUrl.dart';
 import '../../../constant/body.dart';
 import '../../../constant/color.dart';
 import '../../../model/JobSeekerHalfData.dart';
@@ -35,8 +36,9 @@ class _ServiceDetailsPageState extends State<ServiceDetailsPage> {
   JobSeekerHalfData jobSeekerData = JobSeekerHalfData(
     name: '',
     rating: 0.0,
-    jobCompleted: 0,
-    imagePath: '',
+    jobcompleted: 0,
+    profileImage: '',
+    user_uuid: '',
   );
 
   @override
@@ -242,6 +244,7 @@ class _ServiceDetailsPageState extends State<ServiceDetailsPage> {
   }
 
   Widget _buildSelectedServiceProviderInfo(JobSeekerHalfData jobSeekerData) {
+    String providerImage = ('$apiUrl/${jobSeekerData.profileImage}');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -265,7 +268,8 @@ class _ServiceDetailsPageState extends State<ServiceDetailsPage> {
               children: [
                 CircleAvatar(
                   radius: 30,
-                  backgroundImage: NetworkImage(jobSeekerData.imagePath),
+                  backgroundImage: const AssetImage("assets/template/user.png"),
+                  foregroundImage: NetworkImage(providerImage),
                 ),
                 const SizedBox(width: 16),
                 Column(
@@ -288,7 +292,7 @@ class _ServiceDetailsPageState extends State<ServiceDetailsPage> {
                       ),
                     ),
                     Text(
-                      'Jobs Completed: ${jobSeekerData.jobCompleted}',
+                      'Jobs Completed: ${jobSeekerData.jobcompleted}',
                       style: const TextStyle(
                         fontFamily: 'Serif',
                         fontSize: 16,
